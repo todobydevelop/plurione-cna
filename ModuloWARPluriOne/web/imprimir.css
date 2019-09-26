@@ -1,0 +1,15 @@
+/* CSS Document */
+
+.imprimir_titulos {
+	font-size : 8px;
+	font-weight: bold;
+	font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color:#FFFFFF;
+	line-height : 8px;
+}
+.imprimir_campos {
+	font-size : 8px;
+	font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color:#000000;
+	line-height : 8px;
+}

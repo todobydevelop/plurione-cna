@@ -1,0 +1,131 @@
+<%@page contentType="text/html" import="sis.obj.*,sis.neg.*,java.util.*" session="true" %>
+<%@ include file="../clientes/menu.jsp" %>
+<%
+int idUsuario = Integer.parseInt(request.getParameter("idUsuario"));
+boolean bandera = false;
+String banderaAux = request.getParameter("bandera");
+
+if(banderaAux != null && banderaAux.equals("1")){
+	bandera = true;
+}
+if(!bandera){
+	ObjUsuario objUsuarioAux = new sis.ejb.AccesoEJB().inicializaEjbUsuarios().buscaUsuario(idUsuario);
+%>
+<BR><BR>
+<CENTER>
+<TABLE width="60%" BGCOLOR="#0089CF">
+	<TR><TD CLASS="Subseccion">&nbsp;&nbsp;<B>MODIFICAR CLIENTE B</B></TD></TR>
+	<TR>
+		<TD BGCOLOR="#FFFFFF">
+			<BR>
+			<FORM METHOD=POST ACTION="modificarUsuarioAceptado4.jsp?idUsuario=<%=idUsuario%>" name="modificar">
+			<CENTER>
+			<TABLE CELLSPACING="2" CELLPADDING="1" BORDER="0" WIDTH="80%">
+				<TR>
+					<TD CLASS="campo">nombre:</TD>
+					<TD><input name="nombre" type="text" size="50" value="<%=objUsuarioAux.getNombre()%>"></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">login:</TD>
+					<TD><input name="login" type="text" size="10" value="<%=objUsuarioAux.getLogin()%>"></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">password:</TD>
+					<TD><input name="password" type="password" size="10" value="<%=objUsuarioAux.getPassword()%>"></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">direcci&oacute;n de correo:</TD>
+					<TD><input name="direccionCorreo" type="text" size="25" value="<%=objUsuarioAux.getDireccionCorreo()%>"></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">tel&eacute;fono:</TD>
+					<TD><input name="telefono" type="text" size="25" value="<%=objUsuarioAux.getTelefono()%>"></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">tipo</TD>
+					<TD>Cliente A<input name="tipo" type="hidden" value="4"></TD>
+				</TR>
+				<TR>
+					<TD CLASS="texto"> </TD>
+					<TD ALIGN="RIGHT">
+						<A HREF="javascript:document.modificar.submit();"><img src="../imagenes/botonModificar.gif" border="0" /></A>&nbsp;&nbsp;&nbsp;&nbsp;
+						<A HREF="administracionUsuarios4.jsp"><img src="../imagenes/botonRegresar.gif" border="0" /></A>
+					</TD>
+				</TR>
+			</TABLE>
+			</CENTER>
+			</FORM>
+			<BR>
+		</TD>
+	</TR>
+</TABLE>
+</CENTER>
+<%}else if(bandera){
+	ObjUsuario objUsuarioAux = new sis.ejb.AccesoEJB().inicializaEjbUsuarios().buscaUsuario(idUsuario);
+	String nombre = request.getParameter("nombre");
+	String login = request.getParameter("login");
+	String direccionCorreo = request.getParameter("direccionCorreo");
+	String telefono = request.getParameter("telefono");
+	String mensaje = request.getParameter("mensaje");
+
+	if(nombre == null) nombre="";
+	if(login == null) login="";
+	if(direccionCorreo == null) direccionCorreo="";
+	if(telefono == null) telefono="";
+	if(mensaje == null) mensaje="";
+
+%>
+<BR><BR>
+<CENTER>
+<TABLE width="60%" BGCOLOR="#0089CF">
+	<TR><TD CLASS="Subseccion">&nbsp;&nbsp;<B>MODIFICAR CLIENTE B</B></TD></TR>
+	<TR>
+		<TD BGCOLOR="#FFFFFF">
+			<BR>
+			<FORM METHOD=POST ACTION="modificarUsuarioAceptado4.jsp?idUsuario=<%=idUsuario%>" name="modificar">
+			<CENTER>
+			<TABLE CELLSPACING="2" CELLPADDING="1" BORDER="0" WIDTH="80%">
+				<TR>
+						<TD CLASS="instruccion" colspan="2"><%=mensaje%></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">nombre:</TD>
+					<TD><input name="nombre" type="text" size="50" value="<%=nombre%>"></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">login:</TD>
+					<TD><input name="login" type="text" size="10" value="<%=login%>"></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">password:</TD>
+					<TD><input name="password" type="password" size="10" value=""></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">direcci&oacute;n de correo:</TD>
+					<TD><input name="direccionCorreo" type="text" size="25" value="<%=direccionCorreo%>"></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">tel&eacute;fono:</TD>
+					<TD><input name="telefono" type="text" size="25" value="<%=telefono%>"></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">tipo</TD>
+					<TD>Superusuario<input name="tipo" type="hidden" value="4"></TD>
+				</TR>
+				<TR>
+					<TD CLASS="texto"> </TD>
+					<TD ALIGN="RIGHT">
+						<A HREF="javascript:document.modificar.submit();"><img src="../imagenes/botonModificar.gif" border="0" /></A>&nbsp;&nbsp;&nbsp;&nbsp;
+						<A HREF="administracionUsuarios4.jsp"><img src="../imagenes/botonRegresar.gif" border="0" /></A>
+					</TD>
+				</TR>
+			</TABLE>
+			</CENTER>
+			</FORM>
+			<BR>
+		</TD>
+	</TR>
+</TABLE>
+</CENTER>
+<%}%>
+<%@ include file="../clientes/base.jsp" %>

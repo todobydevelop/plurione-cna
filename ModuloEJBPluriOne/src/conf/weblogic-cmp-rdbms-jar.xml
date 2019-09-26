@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE weblogic-rdbms-jar PUBLIC "-//BEA Systems, Inc.//DTD WebLogic 6.0.0 EJB 1.1 RDBMS Persistence//EN" "http://www.bea.com/servers/wls600/dtd/weblogic-rdbms11-persistence-600.dtd">
+
+<weblogic-rdbms-jar />
+

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/1"/>
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group name="Vitalis">
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/src/java/filters/GatewaySession.java</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/web/WEB-INF/web.xml</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/src/java/filters/sessionActiveFilter.java</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/src/java/filters/logOffFilter.java</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/web/operacionHerramientas/verificaVersion.jsp</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/src/java/filters/authenticationFilter.java</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/web/participantes/accesar.jsp</file>
+        </group>
+        <group>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/src/java/filters/GatewaySession.java</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/web/WEB-INF/web.xml</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/src/java/filters/sessionActiveFilter.java</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/src/java/filters/logOffFilter.java</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/src/java/sis/neg/NegAportacionPensiones.java</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/src/java/sis/neg/NegEntrar.java</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/web/operacionHerramientas/verificaVersion.jsp</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/web/participantes/index.jsp</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/src/java/filters/authenticationFilter.java</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/test/plurione/test/PruebasReportes.java</file>
+            <file>file:/C:/Users/Luis/Documents/NetBeansProjects/trunk/ModuloWARPluriOne/web/participantes/accesar.jsp</file>
+        </group>
+        <group name="PluriOneMonex">
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloWARPluriOne/web/participantesPrestamo/solicitarPrestamoConfirmado.jsp</file>
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloWARPluriOne/web/participantesPrestamo/solicitarPrestamo.jsp</file>
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloWARPluriOne/web/operacionHerramientas/verificaVersion.jsp</file>
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloWARPluriOne/web/participantesPrestamo/enviaSolicitudPrestamo.jsp</file>
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloWARPluriOne/src/java/log4j.properties</file>
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloWARPluriOne/web/participantesReportes/pagReporteFiniquitoSource.jsp</file>
+        </group>
+        <group name="Monex">
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloWARPluriOne/web/operacionReportes/pagDatosParticipantesIndividual.jsp</file>
+        </group>
+    </open-files>
+</project-private>

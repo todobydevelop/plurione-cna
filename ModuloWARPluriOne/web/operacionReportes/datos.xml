@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<universidades>
+	<universidad>
+			<laUniversidad nombre='Universidad 3 (Costo promedio/Bajo)' colegiaturaText=' $300,000' colegiatura='300000' gastos='0' incremento='0.04' duracion='5'/>
+			<laUniversidad nombre='Universidad 2 (Costo promedio/Medio)'  colegiaturaText=' $400,000' colegiatura='400000' gastos='0' incremento='0.04' duracion='5'/>
+			<laUniversidad nombre='Universidad 1 (Costo promedio/Alto)' colegiaturaText=' $500,000' colegiatura='500000' gastos='0' incremento='0.04' duracion='5'/>
+	</universidad>
+</universidades>

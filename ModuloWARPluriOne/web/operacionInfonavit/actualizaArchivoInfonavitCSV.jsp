@@ -1,0 +1,156 @@
+<%@ page contentType="text/html;charset=ISO-8859-1" pageEncoding="ISO-8859-1" language="java" import="java.io.*,sis.obj.*,sis.dat.*,sis.neg.*,com.oreilly.servlet.MultipartRequest, java.util.*,java.text.*"%>
+<%
+if (((String) session.getAttribute("plan")).equals("1")||((String) session.getAttribute("plan")).equals("3")||((String) session.getAttribute("plan")).equals("4")) {request.setAttribute("swf", "../operacion/menuOperacionesFA.swf");}
+if (((String) session.getAttribute("plan")).equals("2")) {request.setAttribute("swf", "../operacion/menuOperacionesPP.swf");}
+%>
+<%@ include file="../operacion/menu.jsp" %>
+<%
+	boolean archivoRepetido = false;
+	Vector nombresArchivos = new sis.ejb.AccesoEJB().inicializaEjbBitacoraArchivos().traerNombresArchivos(objUsuario.getIdUsuario(),objGrupo.getIdGrupo());
+
+	String mensajeArchivo = "Falta especificar el nombre del archivo.";
+	String rutaArchivosAportaciones = ResourceBundle.getBundle("sis.pro.rutas").getString("rutaArchivosAportaciones");
+	MultipartRequest multi = new MultipartRequest(request,rutaArchivosAportaciones,10 * 1024 * 1024, "ISO-8859-1");
+
+	String fechaActualizacion	= multi.getParameter("fechaActualizacion");
+	String tipoArchivo		= multi.getParameter("tipoArchivo");
+	File archivoActualizacion	= multi.getFile("archivo");
+	if(!(archivoActualizacion==null)){
+
+	boolean hayErrores = true;
+        boolean hayErrores2 = true;
+        boolean existe = false;
+	String nombreArchivo = "";
+	String nombreArchivoAux = "";
+	String erroresNumeroCampos = "";
+        String erroresModificaCampos = "";
+	String mensaje = "";
+
+	NumberFormat nf = NumberFormat.getNumberInstance(Locale.ENGLISH);
+	DecimalFormat df = (DecimalFormat) nf;
+	df.applyPattern("$###,###,###,##0.00");
+
+        Vector elementosArchivo = new Vector();
+
+	if(archivoActualizacion != null && objGrupo !=null)
+    {
+		nombreArchivo = new String(archivoActualizacion.getAbsolutePath().getBytes("ISO-8859-1"));
+
+		nombreArchivoAux = new String(archivoActualizacion.getName().getBytes("ISO-8859-1"));
+
+        if(nombresArchivos.contains(nombreArchivoAux))
+        {
+            archivoRepetido = true;
+        }
+
+		NegVerificadorAportacion negVerificadorAportacion = new NegVerificadorAportacion();
+		erroresNumeroCampos = negVerificadorAportacion.verificarNumeroCampos(nombreArchivo,objGrupo.getIdGrupo(),plan,tipoArchivo);
+
+		if(erroresNumeroCampos.equals("") || erroresNumeroCampos.equals("\n")){
+			hayErrores = false;
+			elementosArchivo = HerramientasArchivo.obtenElementosArchivoInfonavit(nombreArchivo);
+
+                        DatAportacionInfonavit datAportacionInfonavit = new DatAportacionInfonavit();
+                        for(int i=0;i<elementosArchivo.size();i++){
+                            datAportacionInfonavit = (DatAportacionInfonavit) elementosArchivo.get(i);
+                            existe = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().buscaClaveParticipante(datAportacionInfonavit.getNumeroDePrestamo(),objGrupo.getIdGrupo());
+                            if (existe != true){
+                                erroresModificaCampos = erroresModificaCampos + "El Participante con Id Prestamo/Clave '"+datAportacionInfonavit.getNumeroDePrestamo()+"' NO se encuentra almacenado en la Base de Datos.\n";
+                            }
+                            existe = false;
+                        }
+                        if(erroresModificaCampos.equals("") || erroresModificaCampos.equals("\n")){
+                            hayErrores2 = false;
+                            session.setAttribute("Modificados",elementosArchivo);
+                            File nuevoArchivo = new File(nombreArchivo);
+                            byte[] archivoEnBytes = HerramientasArchivo.getBytesFromFile(new File(nombreArchivo));
+                            ObjArchivo objArchivo = new ObjArchivo(new String(nuevoArchivo.getName().getBytes("ISO-8859-1")), archivoEnBytes);
+                            session.setAttribute("ObjArchivo",objArchivo);
+                            nuevoArchivo.delete();
+                        }
+		}
+	}
+%>
+<BR><BR>
+<CENTER>
+<FORM method="POST" action="actualizaArchivoInfonavitConfirmadoCSV.jsp" name="apo">
+<TABLE width="60%" BGCOLOR="#0089CF">
+	<TR><TD CLASS="Subseccion">&nbsp;&nbsp;<B>Actualizar Participantes</B></TD></TR>
+	<TR>
+		<TD BGCOLOR="#FFFFFF">
+			<CENTER>
+			<TABLE CELLSPACING="2" CELLPADDING="1" BORDER="0" WIDTH="80%">
+				<TR>
+					<TD CLASS="campo">Fecha</TD>
+					<TD><input type="hidden" name="fechaActualizacion" value="<%=fechaActualizacion%>"><%=fechaActualizacion%></TD>
+				</TR>
+				<TR>
+					<TD CLASS="campo">Archivo de Actualización</TD>
+					<input type="hidden" name="tipoArchivo" value="<%=tipoArchivo%>">
+					<TD><input type="hidden" name="nombreArchivo" value="<%=nombreArchivo%>"><%=new String(archivoActualizacion.getName().getBytes("ISO-8859-1"))%></TD>
+				</TR>
+				<%if(hayErrores){%>
+				<TR>
+					<TD CLASS="campo">errores</TD>
+					<TD><BR><textarea rows="20" cols="100"><%=erroresNumeroCampos%></textarea></TD>
+				</TR>
+
+                                <%}else if(hayErrores2){%>
+				<TR>
+					<TD CLASS="campo">errores</TD>
+					<TD><BR><textarea rows="20" cols="100"><%=erroresModificaCampos%></textarea></TD>
+				</TR>
+				<%}else{
+                                if(elementosArchivo.size()>0){
+
+                                %>
+
+
+                                <TR>
+					<TD colspan="3" BGCOLOR="#FFFFFF">
+						<BR>
+							<CENTER>
+								<TABLE CELLSPACING="2" CELLPADDING="1" BORDER="0" WIDTH="100%">
+									<TR>
+										<TD BGCOLOR="#0089CF" class="Subseccion">No</TD>
+										<TD BGCOLOR="#0089CF" class="Subseccion">Participantes Nuevos</TD>
+										<TD BGCOLOR="#0089CF" class="Subseccion">Identificador</TD>
+									</TR>
+									<%
+									for(int i = 0; i < elementosArchivo.size(); i++){
+										DatAportacionInfonavit datAportacionInfonavit = (DatAportacionInfonavit)elementosArchivo.elementAt(i);
+									%>
+									<TR>
+										<TD BGCOLOR="#C9E0ED" class="lista"><%=i+1%></TD>
+										<TD BGCOLOR="#C9E0ED" class="lista"><%=datAportacionInfonavit.getNombre()%></TD>
+										<TD BGCOLOR="#C9E0ED" class="lista"><%=datAportacionInfonavit.getNumeroDePrestamo()%></TD>
+									</TR>
+									<%}%>
+								</TABLE>
+							</CENTER>
+							<BR>
+					</TD>
+				</TR>
+                                <%}%>
+
+			<TR>
+					<TD colspan="2">&nbsp;</TD>
+			</TR>
+			<TR>
+                                <td colspan="2"><A HREF="javascript:document.apo.submit();"><img id="botonActualizar" name="botonActualizar" src="../imagenes/botonActualizar.gif" border="0" alt=""/></A></td>
+			</TR>
+			<%}%>
+			</TABLE>
+			</CENTER>
+			<BR>
+		</TD>
+	</TR>
+</TABLE>
+</FORM>
+</CENTER>
+<%}else{%>
+<jsp:forward page="../operacionInfonavit/actualizaInfonavitCSV.jsp">
+	<jsp:param name="mensajeArchivo" value="<%=mensajeArchivo%>"/>
+</jsp:forward>
+<%}%>
+<%@ include file="../operacion/base.jsp" %>

@@ -1,0 +1,361 @@
+/* GENERAL STYLE DEFINITIONS */
+P  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : black;
+	line-height : 11px;
+}
+.home  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : black;
+	line-height : 11px;
+}
+
+.TextGral {
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, sans-serif;
+ font-size:  11px;
+	color: black;
+	line-height: 16px;
+	letter-spacing:  0.1px;
+}
+
+.white  {
+	font-size : 12px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : white;
+	line-height : 13px;
+}
+.red {
+	font-size : 12px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : red;
+	line-height : 13px;
+}
+
+.header
+{
+	font-size: 14px;
+	line-height: 16px;
+	font-weight : bold;
+}
+H1  {font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : black;}
+
+H2  {font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : black;}
+
+H3  {
+		font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+		color : black;
+	}
+A  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	text-decoration : none;
+	color : #1369A2;
+}
+
+A:Visited  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : #0089CF;
+	text-decoration : none;
+}
+
+A:Active  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : #1369A2;
+	text-decoration : none;
+}
+
+A:Hover  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : #0089CF;
+	text-decoration : none;
+}
+
+BODY {
+	margin-left: 0px;
+	margin-right: 0px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, sans-serif;
+	color : black;
+	background-color : #FFFFFF;
+	text-decoration : none;
+	border : none;
+}
+.home {
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, sans-serif;
+	color : black;
+	background-color :white;
+	text-decoration : none;
+	border : none;
+}
+
+.Titulos {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: 000000;
+	padding: 3px;
+}
+
+.TitulosBlancos {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: #FFFFFF;
+	padding: 3px;
+}
+.Subseccion {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: #FFFFFF;
+	padding: 3px;
+}
+.texto {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: 000000;
+	padding: 3px;
+}
+
+.textoError {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: #FF0000;
+	padding: 3px;
+}
+
+.textoMensaje {
+	font-size : 14px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: 000000;
+	padding: 3px;
+}
+.textoMensajeRepetidos {
+	font-size : 14px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: 000000;
+        background-color: #D8D8D8;
+	padding: 3px;
+}
+
+.textoAzul {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: #1369A2;
+	padding: 3px;
+}
+
+.instruccion {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: #1369A2;
+	padding: 3px;
+}
+
+.campo {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: #1369A2;
+	padding: 3px;
+}
+
+.campoReporte {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: #000000;
+	padding: 3px;
+}
+
+
+
+.listaReporte {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: #000000;
+	padding: 3px;
+}
+
+.lista {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color: #1369A2;
+	padding: 3px;
+}
+.lista:Visited  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : #0089CF;
+	text-decoration : none;
+}
+.lista:Active  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : #1369A2;
+	text-decoration : none;
+}
+.lista:Hover  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : #0089CF;
+	text-decoration : none;
+}
+.listaMensaje  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : #00141e;
+	text-decoration : none;
+}
+.listaMensajeAlerta  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : #FF0000;
+	text-decoration : none;
+}
+
+.Contenidos {
+	font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: normal;
+	color: #000000;
+	padding: 3px;
+	background-color: C9E0ED;
+
+}
+
+.Contenidos2 {
+	font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: normal;
+	color: #FFFFFF;
+	padding: 3px;
+	background-color: 1369A2;
+
+}
+
+.Nota {
+	font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: normal;
+	color: #000000;
+	padding: 5px;
+	background-color: #F8F7D8;
+
+}
+
+.TituloAzul {
+	font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #FFFFFF;
+	background-color: #1369A2;
+	padding: 3px;
+	text-align: center;
+
+}
+
+.TituloEntrada {
+	font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	font-weight: bold;
+	color: #FFFFFF;
+	padding: 3px;
+	text-align: center;
+
+}
+
+.TituloEntrada {
+	font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+	font-size: 20px;
+	font-weight: bold;
+	color: #FFFFFF;
+	padding: 3px;
+	text-align: center;
+
+}
+
+.TituloAmarillo {
+	font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+	font-size: 20px;
+	font-weight: bold;
+	color: #EA9E03;
+	padding: 3px;
+	text-align: right;
+
+}
+
+.TitulosGris {
+
+	font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #003366;
+	padding: 3px;
+}
+
+.textoAmarillo {
+	font-size : 16px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	font-weight: bold;
+	text-decoration:underline;
+	color: 90A38A;
+	padding: 5px;
+}
+
+.textoAmarillo:Visited {
+	font-size : 16px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	font-weight: bold;
+	text-decoration:underline;
+	color: 90A38A;
+	padding: 5px;
+}
+
+.textoAmarillo:Active {
+	font-size : 16px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	font-weight: bold;
+	text-decoration:underline;
+	color: 90A38A;
+	padding: 5px;
+}
+
+.textoAmarillo:Hover {
+	font-size : 16px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	font-weight: bold;
+	text-decoration:underline;
+	color: 0089CF;
+	padding: 5px;
+}
+
+.Subseccion2  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	text-decoration : none;
+	color : #FFFFFF;
+}
+
+.Subseccion2:Visited  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : #FFFFFF;
+	text-decoration : none;
+}
+
+
+.Subseccion2:Active  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : #FFFFFF;
+	text-decoration : none;
+}
+
+.Subseccion2:Hover  {
+	font-size : 10px;
+	font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color : #FFFFFF;
+	text-decoration : none;
+}

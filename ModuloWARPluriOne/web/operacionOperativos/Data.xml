@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graph caption='Pregunta1' xaxisname='City'  >
+		<set name='Agra' value='1151' color='0DCBA9' />
+		<set name='Delhi' value='522' color='0199FF' />
+		<set name='Aurangabad' value='249' color='B64C6F' />
+		<set name='Chennai' value='118' color='33CC66' />
+		<set name='Patna' value='77' color='042893' />
+		<set name='Goa' value='18' color='A122EE' />
+</graph>

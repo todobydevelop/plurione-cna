@@ -1,0 +1,74 @@
+/* CSS Document */
+.imprimir_titulos {
+	font-size : 10px;
+	font-weight: bold;
+	font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color:#FFFFFF;
+	line-height : 10px;
+	/*padding: 0 4;*/
+}
+.imprimir_campos {
+	font-size : 10px;
+	font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color:#000000;
+	line-height : 10px;
+}
+.imprimir_resultados{
+	font-size : 10px;
+	font-weight: bold;
+	font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color:#FFFFFF;
+	line-height : 10px;
+}
+.imprimir_resultadosSuc{
+	font-size : 10px;
+	font-weight: bold;
+	font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color:#000000;
+	line-height : 10px;
+}
+.imprimir_movimientos{
+	font-size : 10px;
+	font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color:#000000;
+	line-height : 10px;
+}
+.imprimir_movimientos_negrita{
+	font-size : 10px;
+	font-weight: bold;
+	font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color:#000000;
+	line-height : 10px;
+	padding: 0 3;
+/*	border: 1px solid #00FF00;*/
+}
+.imprimir_movimientos_negrita2{
+	font-size : 12px;
+	font-weight: bold;
+	font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+	color:#000000;
+	line-height : 12px;
+	padding: 0 3;
+/*	border: 1px solid #00FF00;*/
+}
+.tabla_borde_marco{
+	border: #999999 1px solid;
+}
+.tabla_borde{
+	border-top: #999999 1px solid;
+
+}
+
+.tabla_borde td{
+	border-right: #999999 1px solid;
+	border-bottom: #999999 1px solid;
+    border-left: #999999 1px solid;
+}
+
+.notaConfirmacion{
+	font-size : 13px;
+	font-family:'Arial', Verdana, Helvetica, Geneva, sans-serif;
+	color:#000000;
+	line-height : 10px;
+}
+

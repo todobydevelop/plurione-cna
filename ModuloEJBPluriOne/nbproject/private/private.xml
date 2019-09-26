@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/1"/>
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="1">
+        <file>
+            <url>src/java/sis/mbd/MbdAportacion.java</url>
+            <bookmark id="1">
+                <name/>
+                <line>3337</line>
+                <key/>
+            </bookmark>
+        </file>
+    </editor-bookmarks>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group name="Vitalis"/>
+        <group name="PluriOneMonex"/>
+        <group/>
+        <group name="Monex">
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloEJBPluriOne/src/java/sis/mbd/MbdAportacion.java</file>
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloEJBPluriOne/src/java/sis/neg/NegConstantes.java</file>
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloEJBPluriOne/src/java/sis/mbd/MbdUsuarios.java</file>
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloEJBPluriOne/src/java/sis/mbd/MbdMovimientos.java</file>
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloEJBPluriOne/src/java/sis/ejb/EjbAportacionRemote.java</file>
+            <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloEJBPluriOne/src/java/sis/ejb/EjbUsuariosRemote.java</file>
+        </group>
+    </open-files>
+</project-private>

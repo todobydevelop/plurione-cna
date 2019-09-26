@@ -1,0 +1,58 @@
+<%@page contentType="text/html" import="sis.obj.*,sis.neg.*,java.util.*" session="true"%>
+<%
+  if (((String) session.getAttribute("plan")).equals("1") || ((String) session.getAttribute("plan")).equals("3")) {
+    request.setAttribute("swf", "../operacion/menuOperacionesFA.swf");
+  }
+  if (((String) session.getAttribute("plan")).equals("2")) {
+    request.setAttribute("swf", "../operacion/menuOperacionesPP.swf");
+  }
+%>
+<%@include file="../operacion/menu.jsp"%>
+<%
+  int idParticipante = Integer.parseInt(request.getParameter("idParticipante"));
+  String mensaje = request.getParameter("mensaje") == null ? "" : request.getParameter("mensaje");
+  String nombre = request.getParameter("nombre") == null ? "" : request.getParameter("nombre");
+  String strPorcentaje = request.getParameter("porcentaje") == null ? "" : request.getParameter("porcentaje");
+  String identificador = request.getParameter("identificador")==null?"":request.getParameter("identificador");
+
+  double porcentaje = Double.parseDouble(strPorcentaje);
+  
+  Vector listaObjPC = new sis.ejb.AccesoEJB().inicializaEjbParametrosCuentas().traerParametrosDeCuenta(idParticipante, plan, "Pensionada");
+  double porcentajeTotal = 0;
+  for (int i = 0; i < listaObjPC.size(); i++) {
+    int idBeneficiario = Integer.parseInt(((ObjParametroCuenta) listaObjPC.get(i)).getValor());
+    ObjBeneficiario objBeneficiario = new sis.ejb.AccesoEJB().inicializaEjbBeneficiarios().traerBeneficiario(idBeneficiario);
+    porcentajeTotal += objBeneficiario.getPorcentaje();
+  }
+  porcentajeTotal += porcentaje;
+
+  if (mensaje.equals("")) {
+    int idTipoBeneficiario = new sis.ejb.AccesoEJB().inicializaEjbTipoParametrosCuentas().obtenerIdTipoParametroCuenta("Pensionada");
+    int idCuenta = new sis.ejb.AccesoEJB().inicializaEjbCuentas().obtieneIdCuenta(idParticipante, plan);
+    ObjBeneficiario objBeneficiario = new ObjBeneficiario();
+    objBeneficiario.setIdCuenta(idCuenta);
+    objBeneficiario.setIdParticipante(idParticipante);
+    objBeneficiario.setDescripcion(identificador);
+    objBeneficiario.setNombre(nombre);
+    objBeneficiario.setPorcentaje(porcentaje);
+    
+    int idBeneficiario = new sis.ejb.AccesoEJB().inicializaEjbBeneficiarios().insertaBeneficiario(objBeneficiario);
+    ObjParametroCuenta objParametroCuenta = new ObjParametroCuenta();
+    objParametroCuenta.setIdCuenta(idCuenta);
+    objParametroCuenta.setIdTipoParametroCuenta(idTipoBeneficiario);
+    objParametroCuenta.setValor(String.valueOf(idBeneficiario));
+    objParametroCuenta.setIdParticipante(idParticipante);
+    if (!new sis.ejb.AccesoEJB().inicializaEjbParametrosCuentas().insertarParametroCuenta(objParametroCuenta))
+	{
+		mensaje="Ha ocurrido un error al agregar a la pensionada.<BR>";
+	}
+  }
+if (mensaje.equals("")){
+        response.sendRedirect("../operacionCambios/listaPensionadas.jsp?idParticipante="+idParticipante);
+}else {
+        response.sendRedirect("../operacionCambios/agregarPensionada.jsp?idParticipante="+idParticipante
+                +"&mensaje="+mensaje
+                +"&nombre="+nombre
+                +"&porcentaje="+porcentaje);
+}%>
+<%@include file="../operacion/base.jsp"%>

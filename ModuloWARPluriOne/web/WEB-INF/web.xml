@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE web-app PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN" "http://java.sun.com/dtd/web-app_2_3.dtd">
+
+<web-app>
+    <display-name>sistemaFondos</display-name>
+    <servlet>
+        <servlet-name>ArchivoSeleccionado</servlet-name>
+        <servlet-class>sis.ser.ArchivoSeleccionado</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>SerTraerImagen</servlet-name>
+        <servlet-class>sis.ser.SerTraerImagen</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ArchivoSeleccionado</servlet-name>
+        <url-pattern>/ArchivoSeleccionado</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>SerTraerImagen</servlet-name>
+        <url-pattern>/SerTraerImagen</url-pattern>
+    </servlet-mapping>
+  
+  
+    
+    <session-config>
+        <session-timeout>40</session-timeout>
+    </session-config>
+</web-app>
+

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema-root-node name="DataSources" node-type="0" status="0">
+  <schema-connection-node name="pluriOnePool" node-type="4" status="0" catalog="null-object" connection-type="0" data-source-name="null-object" driver="null-object" file="null-object" password="null-object" sql-schema="null-object" url="null-object" use-data-source="false" username="null-object" all-schemas="false" all-views="false" extended-properties="">
+    <schema-table-node name="ENTERPRISE_1" node-type="1" status="0" catalog="null-object" ref="" sql-schema="null-object" />
+  </schema-connection-node>
+</schema-root-node>
+

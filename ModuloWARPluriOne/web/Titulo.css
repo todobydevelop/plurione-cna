@@ -1,0 +1,87 @@
+.Forma {
+	font-family: 'Trebuchet MS',Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #FFFFFF;
+}
+.fondo {
+	font-family: 'Trebuchet MS',Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: bold;
+	color: #FFFFFF;
+	background-image: url(../imagenes/gris.jpg);
+
+}
+.Titulos {
+	font-family: 'Trebuchet MS',Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: F7B544;
+	padding: 3px;
+
+}
+.TitulosNegro {
+
+	font-family: 'Trebuchet MS',Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #003366;
+	padding: 3px;
+}
+.CafeTitulo {
+	font-family: 'Trebuchet MS',Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #FFFFFF;
+	background-color: #1369A2;
+	padding: 3px;
+	text-align: center;
+
+
+
+}
+.Contenidos {
+	font-family: 'Trebuchet MS',Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: normal;
+	color: #FFFFFF;
+	padding: 3px;
+	background-color: C9E0ED;
+
+}
+.Nota {
+	font-family: 'Trebuchet MS',Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: normal;
+	color: #000000;
+	padding: 5px;
+	background-color: #F8F7D8;
+
+}
+.FondoDePensionesDESC {
+	font-family: 'Trebuchet MS',Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: bold;
+	color: #FFFFFF;
+	font-style: normal;
+
+
+}
+.Mensajes {
+	font-family: 'Trebuchet MS',Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #000066;
+	padding: 5px;
+	background-color: #FFFFFF;
+
+}
+.TitulosRojo {
+
+
+	font-family: 'Trebuchet MS',Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #90A38A;
+	padding: 3px;
+}

@@ -1,0 +1,18 @@
+<%@page contentType="text/html;charset=utf-8" import="sis.obj.*,sis.neg.*,java.util.*" session="true" %>
+<%@ include file="../clientes/validaSession.jsp" %>
+<%
+ObjUsuario objUsuario = (ObjUsuario)session.getAttribute("ObjUsuario");
+if(objUsuario != null){
+	String plan	= (String)session.getAttribute("plan");
+	int idUsuario = Integer.parseInt(request.getParameter("idUsuario"));
+	new sis.ejb.AccesoEJB().inicializaEjbUsuarios().eliminaUsuario(idUsuario);
+//	sis.neg.NegBitacora.insertaBitacora(objUsuario.getIdUsuario(), 33, 1, idUsuario,new Date().getTime(),plan);
+	sis.neg.NegBitacora.insertaBitacora(objUsuario.getIdUsuario(), 33, 1, idUsuario,new Date().getTime(), -999,"Se eliminó al usuario: "+idUsuario,-999,-999,plan); //Tipo mov. 33 Usuarios. Eliminacion de un Cliente tipo B
+%>
+
+<jsp:forward page="../clientesUsuarios/administracionUsuarios4.jsp"></jsp:forward>
+
+<%}else{
+	response.sendRedirect("../clientes/entradaUsuario.jsp");
+	%>
+<%}%>

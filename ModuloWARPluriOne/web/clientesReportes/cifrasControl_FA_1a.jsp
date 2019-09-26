@@ -1,0 +1,92 @@
+	<tr><%if(((String)parametros.get("143")).equals("Si")){%>
+            <td   align="center"    bgcolor="#C9E0ED" class="imprimir_resultadosSuc"><%=contadorParticipantes%></td>
+	<%}%>
+            <td   align="left"    bgcolor="#C9E0ED" colspan="<%=(expande)%>"class="imprimir_resultadosSuc"><%=totalesSubActivos.sucursal%></td>
+		<%if(valoresReporte.charAt(0)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.apoEmpresa)%></td>
+		<%}if(valoresReporte.charAt(2)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.apoEmpleado)%></td>
+		<%}if(valoresReporte.charAt(4)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.apoVoluntaria)%></td>
+		<%}if(valoresReporte.charAt(6)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.getSaldoAportaciones())%></td>
+		<%}%>
+		 <% if (isSolectron){
+		 interesSolectron=totalesSubActivos.getSaldoIntereses()-totalesSubActivos.intPrestamo;
+		 %>
+		 <td  align="center"   bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(interesSolectron)%></td>
+		<%}else{ %>
+		<%if(valoresReporte.charAt(1)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.intApoEmpresa)%></td>
+		<%}if(valoresReporte.charAt(3)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.intApoEmpleado)%></td>
+		<%}if(valoresReporte.charAt(5)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.intApoVoluntaria)%></td>
+		<%}if(valoresReporte.charAt(7)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.getSaldoIntereses())%></td>
+		<%}%>
+		<%}%>
+
+		<%if(valoresReporte.charAt(21)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.intRecibidosPorPrestamo)%></td>
+		<%}if(valoresReporte.charAt(19)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.pagoExcedido)%></td>
+		<%}if(valoresReporte.charAt(20)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.intPagoExcedido)%></td>
+		<%}if(valoresReporte.charAt(26)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.intRecPorDifLiquidacion)%></td>
+		<%}if(valoresReporte.charAt(38)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.premioAlAhorro)%></td>
+		<%}if(valoresReporte.charAt(27)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.getTotalRecibido())%></td>
+		<%}%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.getSaldoFondo())%></td>
+		<%if(valoresReporte.charAt(8)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.prestamo)%></td>
+		<%}if(valoresReporte.charAt(9)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.intPrestamo)%></td>
+		<%}if(valoresReporte.charAt(10)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.comision)%></td>
+		<%}if(valoresReporte.charAt(11)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.prepagoCapital)%></td>
+		<%}if(valoresReporte.charAt(12)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.prepagoIntereses)%></td>
+		<%}if(valoresReporte.charAt(13)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.getSaldoPrepago())%></td>
+		<%}if(valoresReporte.charAt(25)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.getSaldoPrestamos())%></td>
+		<%}if(valoresReporte.charAt(37)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.comisionAdministracion)%></td>
+		<%}if(valoresReporte.charAt(54)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.comision2)%></td>
+		<%}if(valoresReporte.charAt(55)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.comision3)%></td>
+		<%}if(valoresReporte.charAt(56)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.comision4)%></td>
+		<%}if(valoresReporte.charAt(57)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.comision5)%></td>
+		<%}if(valoresReporte.charAt(39)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.comisionRetiro)%></td>
+		<%}if(valoresReporte.charAt(35)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.getSaldoComisiones())%></td>
+		<%}if((valoresReporte.charAt(34)=='1' & ((String)parametros.get("59")).equals("3"))|(valoresReporte.charAt(34)=='1' & ((String)parametros.get("59")).equals("6"))){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.comisionSeguro)%></td>
+		<%}if(valoresReporte.charAt(14)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.retiroEmpresa)%></td>
+		<%}if(valoresReporte.charAt(15)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.retiroParticipante)%></td>
+		<%}if(valoresReporte.charAt(22)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.retiroParticipanteVol)%></td>
+		<%}if(valoresReporte.charAt(43)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.retiroPagoExcedido)%></td>
+		<%}if(valoresReporte.charAt(16)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.getSaldoRetiro())%></td>
+		<%} if(valoresReporte.charAt(17)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.movTransito)%></td>
+		<%}if(valoresReporte.charAt(18)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.intMovTransito)%></td>
+		<%}if(valoresReporte.charAt(8)=='1' || valoresReporte.charAt(11)=='1' || valoresReporte.charAt(12)=='1' || valoresReporte.charAt(14)=='1' || valoresReporte.charAt(15)=='1' || valoresReporte.charAt(22)=='1' || valoresReporte.charAt(16)=='1' || valoresReporte.charAt(17)=='1'){%>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.saldoPrestamos+totalesSubActivos.getSaldoRetiro()+totalesSubActivos.getSaldoTransito()-totalesSubActivos.recuperacionDePrestamosPorLiquidaciones+totalesSubActivos.getSaldoComisiones())%></td>
+		<td   align="center"    bgcolor="#C9E0ED"class="imprimir_resultadosSuc"><%=HerramientasFormato.formatoNumero(totalesSubActivos.getSaldo())%></td>
+		<%}%>
+	</tr>

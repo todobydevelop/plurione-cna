@@ -10,7 +10,6 @@ import java.util.Vector;
 import javax.naming.NamingException;
 import java.sql.PreparedStatement;
 import java.util.ArrayList;
-import sis.obj.ObjDepositosExtraordinarios;
 import sis.obj.ObjParticipante;
 
 /**
@@ -401,6 +400,7 @@ public interface EjbMovimientosRemote extends EJBObject {
     public boolean insertaMovimientosACuentasPP(long fecha, Vector vectorObjSaldosMovimientosPP, double cantidad, int tipoSaldo, double saldos, int tipoComision) throws SQLException, NamingException, RemoteException;
 
     public double getTotalMovimientoPrestamos(int idParticipante, int idGrupo, int idPrestamo, int tipoBusqueda) throws SQLException, NamingException, RemoteException;
+    
+    public Hashtable obtenTotalesGrupoFA(int plan) throws SQLException, NamingException, RemoteException;
 
 }
-

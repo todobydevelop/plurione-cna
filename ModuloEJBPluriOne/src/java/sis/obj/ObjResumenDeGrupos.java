@@ -1,153 +1,185 @@
 package sis.obj;
 
-public class ObjResumenDeGrupos implements java.io.Serializable{
-	public ObjResumenDeGrupos() {
-	}
+public class ObjResumenDeGrupos implements java.io.Serializable {
 
-	private int idGrupo;
-        
-        private String ejecutivoDeCuenta;
-        private String sucursal;        
-	private String contrato;
-	private String nombreGrupo;
-        private String promotor;
-        private String promotorOperativo;
-        private String empleadoReferenciador;
-        private String fechaUltimaAportacion;
-	private int numeroDeParticipantes;
-	private String periodicidad;
-	private long fechaInicioFondo;
-	private long fechaFinFondo;
-        private double cuentaVirtual;
-        
-	public void setIdGrupo(int idGrupo) {
-		this.idGrupo = idGrupo;
-	}
+    public ObjResumenDeGrupos() {
+    }
 
-	public void setNombreGrupo(String nombreGrupo) {
-		this.nombreGrupo = nombreGrupo;
-	}
+    private int idGrupo;
 
-	public void setNumeroDeParticipantes(int numeroDeParticipantes) {
-		this.numeroDeParticipantes = numeroDeParticipantes;
-	}
+    private String ejecutivoDeCuenta;
+    private String sucursal;
+    private String contrato;
+    private String nombreGrupo;
+    private String promotor;
+    private String promotorOperativo;
+    private String empleadoReferenciador;
+    private String fechaUltimaAportacion;
+    private int numeroDeParticipantes;
+    private String periodicidad;
+    private long fechaInicioFondo;
+    private long fechaFinFondo;
+    private double cuentaVirtual;
+    private double interesesPorRepartirAlFinalDeFondo;
+    private double premioAlAhorro;
+    private double totalGrupo;
 
-        public void setEjecutivoDeCuenta(String ejecutivoDeCuenta) {
-		this.ejecutivoDeCuenta = ejecutivoDeCuenta;
-	}
+    public void setIdGrupo(int idGrupo) {
+        this.idGrupo = idGrupo;
+    }
 
-	public void setPeriodicidad(String periodicidad) {
-		this.periodicidad = periodicidad;
-	}
+    public void setNombreGrupo(String nombreGrupo) {
+        this.nombreGrupo = nombreGrupo;
+    }
 
-	public void setFechaInicioFondo(long fechaInicioFondo) {
-		this.fechaInicioFondo = fechaInicioFondo;
-	}
+    public void setNumeroDeParticipantes(int numeroDeParticipantes) {
+        this.numeroDeParticipantes = numeroDeParticipantes;
+    }
 
-	public void setFechaFinFondo(long fechaFinFondo) {
-		this.fechaFinFondo = fechaFinFondo;
-	}
+    public void setEjecutivoDeCuenta(String ejecutivoDeCuenta) {
+        this.ejecutivoDeCuenta = ejecutivoDeCuenta;
+    }
 
-	public void setContrato(String contrato) {
-		this.contrato = contrato;
-	}
+    public void setPeriodicidad(String periodicidad) {
+        this.periodicidad = periodicidad;
+    }
 
-	public int getIdGrupo() {
-		return idGrupo;
-	}
+    public void setFechaInicioFondo(long fechaInicioFondo) {
+        this.fechaInicioFondo = fechaInicioFondo;
+    }
 
-	public String getNombreGrupo() {
-		return nombreGrupo;
-	}
+    public void setFechaFinFondo(long fechaFinFondo) {
+        this.fechaFinFondo = fechaFinFondo;
+    }
 
-	public int getNumeroDeParticipantes() {
-		return numeroDeParticipantes;
-	}
+    public void setContrato(String contrato) {
+        this.contrato = contrato;
+    }
 
-	public String getEjecutivoDeCuenta() {
-		return ejecutivoDeCuenta;
-	}
+    public int getIdGrupo() {
+        return idGrupo;
+    }
 
-	public String getPeriodicidad() {
-		return periodicidad;
-	}
+    public String getNombreGrupo() {
+        return nombreGrupo;
+    }
 
-	public long getFechaInicioFondo() {
-		return fechaInicioFondo;
-	}
+    public int getNumeroDeParticipantes() {
+        return numeroDeParticipantes;
+    }
 
-	public long getFechaFinFondo() {
-		return fechaFinFondo;
-	}
+    public String getEjecutivoDeCuenta() {
+        return ejecutivoDeCuenta;
+    }
 
-	public String getContrato() {
-		return contrato;
-	}
+    public String getPeriodicidad() {
+        return periodicidad;
+    }
 
-        public String getFechaUltimaAportacion() {
-            return fechaUltimaAportacion;
-        }
+    public long getFechaInicioFondo() {
+        return fechaInicioFondo;
+    }
 
-        public void setFechaUltimaAportacion(String fechaUltimaAportacion) {
-            this.fechaUltimaAportacion = fechaUltimaAportacion;
-        }
+    public long getFechaFinFondo() {
+        return fechaFinFondo;
+    }
 
-        public String getPromotor() {
-            return promotor;
-        }
+    public String getContrato() {
+        return contrato;
+    }
 
-        public void setPromotor(String promotor) {
-            this.promotor = promotor;
-        }
+    public String getFechaUltimaAportacion() {
+        return fechaUltimaAportacion;
+    }
 
-        public String getSucursal() {
-            return sucursal;
-        }
+    public void setFechaUltimaAportacion(String fechaUltimaAportacion) {
+        this.fechaUltimaAportacion = fechaUltimaAportacion;
+    }
 
-        public void setSucursal(String sucursal) {
-            this.sucursal = sucursal;
-        }
+    public String getPromotor() {
+        return promotor;
+    }
 
-        /**
-        * @return the cuentaVirtual
-        */
-        public double getCuentaVirtual() {
-            return cuentaVirtual;
-        }
+    public void setPromotor(String promotor) {
+        this.promotor = promotor;
+    }
 
-        /**
-        * @param cuentaVirtual the cuentaVirtual to set
-        */
-        public void setCuentaVirtual(double cuentaVirtual) {
-            this.cuentaVirtual = cuentaVirtual;
-        }
+    public String getSucursal() {
+        return sucursal;
+    }
 
-        /**
-        * @return the promotorOperativo
-        */
-        public String getPromotorOperativo() {
-            return promotorOperativo;
-        }
+    public void setSucursal(String sucursal) {
+        this.sucursal = sucursal;
+    }
 
-        /**
-        * @param promotorOperativo the promotorOperativo to set
-        */
-        public void setPromotorOperativo(String promotorOperativo) {
-            this.promotorOperativo = promotorOperativo;
-        }
+    /**
+     * @return the cuentaVirtual
+     */
+    public double getCuentaVirtual() {
+        return cuentaVirtual;
+    }
 
-        /**
-        * @return the empleadoReferenciador
-        */
-        public String getEmpleadoReferenciador() {
-            return empleadoReferenciador;
-        }
+    /**
+     * @param cuentaVirtual the cuentaVirtual to set
+     */
+    public void setCuentaVirtual(double cuentaVirtual) {
+        this.cuentaVirtual = cuentaVirtual;
+    }
 
-        /**
-        * @param empleadoReferenciador the empleadoReferenciador to set
-        */
-        public void setEmpleadoReferenciador(String empleadoReferenciador) {
-            this.empleadoReferenciador = empleadoReferenciador;
-        }
-       
+    /**
+     * @return the promotorOperativo
+     */
+    public String getPromotorOperativo() {
+        return promotorOperativo;
+    }
+
+    /**
+     * @param promotorOperativo the promotorOperativo to set
+     */
+    public void setPromotorOperativo(String promotorOperativo) {
+        this.promotorOperativo = promotorOperativo;
+    }
+
+    /**
+     * @return the empleadoReferenciador
+     */
+    public String getEmpleadoReferenciador() {
+        return empleadoReferenciador;
+    }
+
+    /**
+     * @param empleadoReferenciador the empleadoReferenciador to set
+     */
+    public void setEmpleadoReferenciador(String empleadoReferenciador) {
+        this.empleadoReferenciador = empleadoReferenciador;
+    }
+
+    public double getInteresesPorRepartirAlFinalDeFondo() {
+        return interesesPorRepartirAlFinalDeFondo;
+    }
+
+    public void setInteresesPorRepartirAlFinalDeFondo(double interesesPorRepartirAlFinalDeFondo) {
+        this.interesesPorRepartirAlFinalDeFondo = interesesPorRepartirAlFinalDeFondo;
+    }
+
+    public double getPremioAlAhorro() {
+        return premioAlAhorro;
+    }
+
+    public void setPremioAlAhorro(double premioAlAhorro) {
+        this.premioAlAhorro = premioAlAhorro;
+    }
+
+    public double getTotalGrupo() {
+        return totalGrupo;
+    }
+
+    public void setTotalGrupo(double totalGrupo) {
+        this.totalGrupo = totalGrupo;
+    }
+
+    public double getSaldoTotal() {
+        return totalGrupo + cuentaVirtual + interesesPorRepartirAlFinalDeFondo + premioAlAhorro;
+    }
+
 }

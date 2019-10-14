@@ -1,9 +1,20 @@
 package sis.mbd;
 
-import sis.obj.*;
+import sis.neg.HerramientasFecha;
+import sis.neg.NegConstantes;
+import sis.neg.HerramientasFormato;
+import sis.ejb.EjbInteresesRemote;
+import sis.ejb.EjbMovimientosRemote;
+import sis.obj.ObjListaParticipantes;
+import sis.obj.ObjSaldosMovimientosFA;
+import sis.obj.ObjDepositosExtraordinarios;
+import sis.obj.ObjMovimiento;
+import sis.obj.ObjPrepago;
+import sis.obj.ObjCuentaLiquidada;
+import sis.obj.ObjSaldosMovimientosPP;
+import sis.obj.ObjParticipante;
+import sis.obj.ObjListaParticipantesInfMov;
 import java.sql.*;
-import sis.neg.*;
-import sis.ejb.*;
 import java.util.*;
 import javax.naming.NamingException;
 import java.rmi.RemoteException;
@@ -5378,7 +5389,6 @@ public class MbdMovimientos extends Mbd {
 		return fechaActualLong;
 	}
 
-
 	/*Obtiene el saldo total del fondo para un grupo de Fondo de Ahorro*/
 	public double obtenTotalGrupoFA(int idGrupo) throws SQLException,
 		NamingException, RemoteException {
@@ -5498,8 +5508,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
 			stmt = conn.createStatement();
-			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -5527,8 +5536,7 @@ public class MbdMovimientos extends Mbd {
 			if (rst.next()) {
 				monto = rst.getDouble(1);
 			}
-			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
+			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
 				" participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -5579,8 +5587,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
 			stmt = conn.createStatement();
-			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
                                 " AND participantes.passwordOriginal LIKE '" + patronClasificacion + "%' " +
@@ -5610,8 +5617,7 @@ public class MbdMovimientos extends Mbd {
 			if (rst.next()) {
 				monto = rst.getDouble(1);
 			}
-			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
+			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
 				" participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
                                 " AND participantes.passwordOriginal LIKE '" + patronClasificacion + "%' " +
@@ -5716,7 +5722,7 @@ public class MbdMovimientos extends Mbd {
 
 		} catch (SQLException e) {
 			e.printStackTrace();
-			String metodo = "double obtenTotalGrupoFA(" + idGrupo + ")";
+			String metodo = "double obtenTotalGrupoFASeg(" + idGrupo + ", "+ segmentacion +")";
 			throw new SQLException("\n Error BD: " + metodo);
 		} finally {
 			returnConexion(conn, ps, rst, stmt);
@@ -5782,7 +5788,7 @@ public class MbdMovimientos extends Mbd {
 
 		} catch (SQLException e) {
 			e.printStackTrace();
-			String metodo = "double obtenTotalGrupoFA(" + idGrupo + ")";
+			String metodo = "double obtenTotalGrupoPP(" + idGrupo + ")";
 			throw new SQLException("\n Error BD: " + metodo);
 		} finally {
 			returnConexion(conn, ps, rst, stmt);
@@ -5848,7 +5854,7 @@ public class MbdMovimientos extends Mbd {
 
 		} catch (SQLException e) {
 			e.printStackTrace();
-			String metodo = "double obtenTotalGrupoFA(" + idGrupo + ")";
+			String metodo = "double obtenTotalGrupoPP(" + idGrupo + ", "+ fechaLimite +")";
 			throw new SQLException("\n Error BD: " + metodo);
 		} finally {
 			returnConexion(conn, ps, rst, stmt);
@@ -5917,7 +5923,7 @@ public class MbdMovimientos extends Mbd {
 
 		} catch (SQLException e) {
 			e.printStackTrace();
-			String metodo = "double obtenTotalGrupoFA(" + idGrupo + ")";
+			String metodo = "double obtenTotalGrupoPP(" + idGrupo + ", " + fechaLimite + ", " + idCuenta + ")";
 			throw new SQLException("\n Error BD: " + metodo);
 		} finally {
 			returnConexion(conn, ps, rst, stmt);
@@ -7565,8 +7571,7 @@ public class MbdMovimientos extends Mbd {
 		  try {
 			  getConexion();
 			  stmt = conn.createStatement();
-			  stmt.executeUpdate(
-				  "INSERT INTO movimientos (fecha, idCuenta, tipo, monto, saldo, estadoDeRegistro,fechaAplicacion) VALUES" +
+			  stmt.executeUpdate("INSERT INTO movimientos (fecha, idCuenta, tipo, monto, saldo, estadoDeRegistro,fechaAplicacion) VALUES" +
 				  " ( '" + fecha + "'," +
 				  "'" + idCuenta + "'," +
 				  "'" + idTipoMovimiento + "'," +
@@ -9092,7 +9097,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 				if(datComisiones.getMontoComisionAdministracion() != 0.0){
 					//insertaMovimiento(ps,fecha,""+idCuenta,1032,datComisiones.getMontoComisionAdministracion(),0);
                                     ps.setLong(1,fecha);
-                                    ps.setString(2,""+idCuenta);
+                                    ps.setInt(2,idCuenta);
                                     ps.setInt(3,idValorComision);
                                     ps.setDouble(4,datComisiones.getMontoComisionAdministracion());
                                     ps.setDouble(5,0);
@@ -9101,7 +9106,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 				}
 				if(datComisiones.getMontoComision2() != 0.0){
                                     ps.setLong(1,fecha);
-                                    ps.setString(2,""+idCuenta);
+                                    ps.setInt(2,idCuenta);
                                     ps.setInt(3,idValorComision2);
                                     ps.setDouble(4,datComisiones.getMontoComision2());
                                     ps.setDouble(5,0);
@@ -9110,7 +9115,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 				}
 				if(datComisiones.getMontoComision3() != 0.0){
                                     ps.setLong(1,fecha);
-                                    ps.setString(2,""+idCuenta);
+                                    ps.setInt(2,idCuenta);
                                     ps.setInt(3,idValorComision3);
                                     ps.setDouble(4,datComisiones.getMontoComision3());
                                     ps.setDouble(5,0);
@@ -9119,7 +9124,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 				}
 				if(datComisiones.getMontoComision4() != 0.0){
                                     ps.setLong(1,fecha);
-                                    ps.setString(2,""+idCuenta);
+                                    ps.setInt(2,idCuenta);
                                     ps.setInt(3,idValorComision4);
                                     ps.setDouble(4,datComisiones.getMontoComision4());
                                     ps.setDouble(5,0);
@@ -9128,7 +9133,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 				}
 				if(datComisiones.getMontoComision5() != 0.0){
                                     ps.setLong(1,fecha);
-                                    ps.setString(2,""+idCuenta);
+                                    ps.setInt(2,idCuenta);
                                     ps.setInt(3,idValorComision5);
                                     ps.setDouble(4,datComisiones.getMontoComision5());
                                     ps.setDouble(5,0);
@@ -10267,6 +10272,97 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
             returnConexion(conn, ps, rst, stmt);
         }
         return resultado;
+    }
+
+    /*Obtiene el saldo total del fondo para un grupo de Fondo de Ahorro*/
+    public Hashtable obtenTotalesGrupoFA(int plan) throws SQLException,
+            NamingException, RemoteException {
+        Hashtable montos = new Hashtable();
+        try {
+            getConexion();
+            stmt = conn.createStatement();
+
+            ArrayList grupos = new ArrayList();
+            rst = stmt.executeQuery("SELECT DISTINCT(grupos.idGrupo) FROM grupos,permisosGrupos,usuarios WHERE " +
+                                        "                        grupos.idgrupo IN(SELECT DISTINCT(parametroscomerciales.idGrupo) FROM grupos,parametroscomerciales,permisosGrupos WHERE " +
+                                        "                        parametroscomerciales.idtipoparametrocomercial = 163 AND " +
+                                        "                        parametroscomerciales.estadoDeRegistro = 1 AND " +
+                                        "                        parametroscomerciales.valor = 'No' AND " +
+                                        "                        parametroscomerciales.idgrupo = grupos.idgrupo AND " +
+                                        "                        permisosgrupos.estadoderegistro = 1 AND " +
+                                        "                        permisosGrupos.plan = " + plan + 
+                                        "                        AND grupos.idgrupo = permisosGrupos.idgrupo AND " +
+                                        "                        grupos.estadoderegistro = 1 " +
+                                        "                        ) AND " +
+                                        "                        grupos.estadoderegistro = 1 AND " +
+                                        "                        permisosGrupos.idgrupo = grupos.idgrupo AND " +
+                                        "                        permisosGrupos.plan = " + plan +
+                                        "                        AND permisosGrupos.estadoderegistro = 1 AND " +
+                                        "                        permisosGrupos.idusuario = usuarios.idusuario AND " +
+                                        "                        usuarios.tipo = " + sis.neg.NegConstantes.TIPO_USUARIO_EJECUTIVO_CUENTA +
+                                        "                        AND usuarios.estadoderegistro = 1");
+            while (rst.next()) {
+                grupos.add(""+rst.getInt(1));
+            }
+
+            for (int i = 0; i < grupos.size(); i++) {
+                double monto = 0;
+                String idGrupo = (String) grupos.get(i);
+                rst = stmt.executeQuery(
+                        "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE "
+                        + "participantes.estadoDeRegistro = 1 AND"
+                        + " participantes.idGrupo = " + idGrupo
+                        + " AND participantes.idParticipante = cuentas.idParticipante"
+                        + " AND cuentas.idCuenta = movimientos.idCuenta"
+                        + " AND (cuentas.estatus = '1' OR cuentas.estatus = '2' OR cuentas.estatus = '312' OR cuentas.estatus = '0')"
+                        + " AND cuentas.estadoDeRegistro = 1"
+                        + " AND (movimientos.tipo = 1001 OR movimientos.tipo = 1002 OR movimientos.tipo = 1003 OR movimientos.tipo = 1004 OR movimientos.tipo = 1005 OR movimientos.tipo = 1006 OR movimientos.tipo = 1018 OR movimientos.tipo = 1019 OR movimientos.tipo = 1011 OR movimientos.tipo = 1012 OR movimientos.tipo = 1020 OR movimientos.tipo = 1021 OR movimientos.tipo = 1022 OR movimientos.tipo = 1026 OR movimientos.tipo = 1027 OR movimientos.tipo = 1028 OR movimientos.tipo = 1025)"
+                        + " AND movimientos.estadoDeRegistro = 1");
+                if (rst.next()) {
+                    monto = rst.getDouble(1);
+                }
+                rst = stmt.executeQuery(
+                        "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE"
+                        + " participantes.estadoDeRegistro = 1 AND"
+                        + " participantes.idGrupo = " + idGrupo
+                        + " AND participantes.idParticipante = cuentas.idParticipante"
+                        + " AND cuentas.idCuenta = movimientos.idCuenta"
+                        + " AND (cuentas.estatus = '1' OR cuentas.estatus = '2')"
+                        + " AND cuentas.estadoDeRegistro = 1"
+                        + " AND (movimientos.tipo = 1007 OR movimientos.tipo = 1008 OR movimientos.tipo = 1009 OR movimientos.tipo = 1016 OR movimientos.tipo = 1017 OR movimientos.tipo = 1023 OR movimientos.tipo = 1024 OR movimientos.tipo = 1030 OR movimientos.tipo = 1031 OR movimientos.tipo = 1032 OR movimientos.tipo = 1034 OR movimientos.tipo=1029"
+                        + " OR movimientos.tipo = 1035 OR movimientos.tipo = 1036 OR movimientos.tipo = 1037 OR movimientos.tipo = 1038 OR movimientos.tipo = 1039 OR movimientos.tipo = 1040 OR movimientos.tipo = 1041 OR movimientos.tipo = 1042 "
+                        + " OR movimientos.tipo = 1043 OR movimientos.tipo = 1044 OR movimientos.tipo = 1045 OR movimientos.tipo = 1046) "
+                        + " AND movimientos.estadoDeRegistro = 1");
+
+                if (rst.next()) {
+                    monto -= rst.getDouble(1);
+                }
+
+                //Para contar a los liquidados en Mov. en Transito
+                rst = stmt.executeQuery(
+                        "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE"
+                        + " participantes.estadoDeRegistro = 1 AND"
+                        + " participantes.idGrupo = " + idGrupo
+                        + " AND participantes.idParticipante = cuentas.idParticipante"
+                        + " AND cuentas.idCuenta = movimientos.idCuenta"
+                        + " AND (cuentas.estatus='3' OR cuentas.estatus>300)"
+                        + " AND cuentas.estadoDeRegistro = 1"
+                        + " AND (movimientos.tipo = 1011 OR movimientos.tipo = 1012)"
+                        + " AND movimientos.estadoDeRegistro = 1");
+
+                if (rst.next()) {
+                    monto += rst.getDouble(1);
+                }
+                montos.put(idGrupo, ""+monto);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            String metodo = "double obtenTotalesGrupoFA()";
+            throw new SQLException("\n Error BD: " + metodo);
+        } finally {
+            returnConexion(conn, ps, rst, stmt);
+        }
+        return montos;
     }
 
 }

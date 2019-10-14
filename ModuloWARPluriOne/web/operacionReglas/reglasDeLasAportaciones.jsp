@@ -238,19 +238,19 @@ function validaPlanSeleccionado(){
                 <%if(((String)parametros.get("59")).equals("3")||((String)parametros.get("59")).equals("6")){%>
                 <TR>
                     <TD CLASS="campo">Patrimonial:</TD>
-                    <TD><input type="text" <%if((parametrosEtiquetas.get("1001"))!=null & (!(parametrosEtiquetas.get("1001")).equals("null"))){%>value="<%=parametrosEtiquetas.get("1001")%>"<%}else{%>value="Patrimonial"<%}%>  name="patrimonial" size="15" maxlength="25"></TD>
+                    <TD><input type="text" <%if((parametrosEtiquetas.get("1001"))!=null && (!(parametrosEtiquetas.get("1001")).equals("null"))){%>value="<%=parametrosEtiquetas.get("1001")%>"<%}else{%>value="Patrimonial"<%}%>  name="patrimonial" size="15" maxlength="25"></TD>
 		</TR>
                 <TR>
                     <TD CLASS="campo">Ordinaria:</TD>
-                    <TD><input type="text" <%if((parametrosEtiquetas.get("1002"))!=null & (!(parametrosEtiquetas.get("1002")).equals("null"))){%>value="<%=parametrosEtiquetas.get("1002")%>"<%}else{%>value="Ordinaria"<%}%> name="ordinaria" size="15" maxlength="25"></TD>
+                    <TD><input type="text" <%if((parametrosEtiquetas.get("1002"))!=null && (!(parametrosEtiquetas.get("1002")).equals("null"))){%>value="<%=parametrosEtiquetas.get("1002")%>"<%}else{%>value="Ordinaria"<%}%> name="ordinaria" size="15" maxlength="25"></TD>
 		</TR>
                 <TR>
                     <TD CLASS="campo">Universitaria:</TD>
-                    <TD><input type="text" <%if((parametrosEtiquetas.get("1003"))!=null & (!(parametrosEtiquetas.get("1003")).equals("null"))){%>value="<%=parametrosEtiquetas.get("1003")%>"<%}else{%>value="Universitaria"<%}%> name="universitaria" size="15" maxlength="25"></TD>
+                    <TD><input type="text" <%if((parametrosEtiquetas.get("1003"))!=null && (!(parametrosEtiquetas.get("1003")).equals("null"))){%>value="<%=parametrosEtiquetas.get("1003")%>"<%}else{%>value="Universitaria"<%}%> name="universitaria" size="15" maxlength="25"></TD>
 		</TR>
                 <TR>
                     <TD CLASS="campo">Extraordinaria:</TD>
-                    <TD><input type="text" <%if((parametrosEtiquetas.get("1026"))!=null & (!(parametrosEtiquetas.get("1026")).equals("null"))){%>value="<%=parametrosEtiquetas.get("1026")%>"<%}else{%>value="Extraordinaria"<%}%> name="extraordinaria" size="15" maxlength="25"></TD>
+                    <TD><input type="text" <%if((parametrosEtiquetas.get("1026"))!=null && (!(parametrosEtiquetas.get("1026")).equals("null"))){%>value="<%=parametrosEtiquetas.get("1026")%>"<%}else{%>value="Extraordinaria"<%}%> name="extraordinaria" size="15" maxlength="25"></TD>
 		</TR>
                 <%}%>
                 <%if(((String)parametros.get("59")).equals("3")){%>

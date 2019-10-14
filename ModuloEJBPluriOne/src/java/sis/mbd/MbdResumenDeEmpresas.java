@@ -1,5 +1,7 @@
 package sis.mbd;
 
+import sis.obj.ObjResumenDeGrupos;
+import sis.obj.ObjGrupo;
 import java.io.*;
 import java.rmi.RemoteException;
 import java.sql.PreparedStatement;
@@ -9,8 +11,6 @@ import java.util.*;
 import java.text.*;
 import javax.naming.NamingException;
 import sis.neg.HerramientasFecha;
-import sis.obj.*;
-import sis.neg.*;
 
 public class MbdResumenDeEmpresas extends Mbd {
 	public MbdResumenDeEmpresas() {
@@ -341,7 +341,10 @@ public class MbdResumenDeEmpresas extends Mbd {
             Hashtable hashSucursal              = epr.obtenParametroComercialGrupos(13,plan);
             Hashtable hashPromotor              = epr.obtenParametroComercialGrupos(12,plan);
             
-            Hashtable hashCuentaVirtual                 = rcr.obtenerSaldosCuentasEmpresaPlan(1,plan);
+            Hashtable hashCuentaVirtual = rcr.obtenerSaldosCuentasEmpresaPlan(1,plan);
+            Hashtable hashInteresesPorRepartirAlFinalDeFondo = rcr.obtenerSaldosCuentasEmpresaPlan(2,plan);
+            Hashtable hashPremioAlAhorro = rcr.obtenerSaldosCuentasEmpresaPlan(5,plan);
+            Hashtable hashTotalesGrupoFA = emr.obtenTotalesGrupoFA(plan);
             
             //Debug saber numero de Empresas
             /*
@@ -441,13 +444,29 @@ public class MbdResumenDeEmpresas extends Mbd {
                 }
                 */
                 
-                double cuentaVirtual                        = 0;
-                
+                double cuentaVirtual = 0;
                 if(null!=hashCuentaVirtual.get(""+objGrupo.getIdGrupo())){
                     cuentaVirtual = Double.parseDouble((String)hashCuentaVirtual.get(""+objGrupo.getIdGrupo()));
                 }
-                
                 objResumenDeGrupos.setCuentaVirtual(cuentaVirtual);
+                
+                double interesesPorRepartirAlFinalDeFondo = 0;
+                if(null!=hashInteresesPorRepartirAlFinalDeFondo.get(""+objGrupo.getIdGrupo())){
+                    interesesPorRepartirAlFinalDeFondo = Double.parseDouble((String)hashInteresesPorRepartirAlFinalDeFondo.get(""+objGrupo.getIdGrupo()));
+                }
+                objResumenDeGrupos.setInteresesPorRepartirAlFinalDeFondo(interesesPorRepartirAlFinalDeFondo);
+                
+                double premioAlAhorro = 0;
+                if(null!=hashPremioAlAhorro.get(""+objGrupo.getIdGrupo())){
+                    premioAlAhorro = Double.parseDouble((String)hashPremioAlAhorro.get(""+objGrupo.getIdGrupo()));
+                }
+                objResumenDeGrupos.setPremioAlAhorro(premioAlAhorro);
+                
+                double totalesGrupo = 0;
+                if(null!=hashTotalesGrupoFA.get(""+objGrupo.getIdGrupo())){
+                    totalesGrupo = Double.parseDouble((String)hashTotalesGrupoFA.get(""+objGrupo.getIdGrupo()));
+                }
+                objResumenDeGrupos.setTotalGrupo(totalesGrupo);
                 
                 objResumenDeGrupos.setPromotorOperativo((String)parametrosGrupo_202.get(""+objGrupo.getIdGrupo()));
                 objResumenDeGrupos.setEmpleadoReferenciador((String)parametrosGrupo_203.get(""+objGrupo.getIdGrupo()));
@@ -476,6 +495,7 @@ public class MbdResumenDeEmpresas extends Mbd {
         String estatus = "";
         int numeroEmpleados = 0;
         double saldoCuentaVirtual = 0;
+        double saldoTotal = 0;
         //        , saldoInteresesFinDeFondo = 0, saldoPremioAlAhorro = 0, saldoFondoContingencia = 0, saldoInteresesFondoContingencia = 0, interesescuentaVirtual = 0;
 
         NumberFormat nf = NumberFormat.getNumberInstance(Locale.ENGLISH);
@@ -484,7 +504,7 @@ public class MbdResumenDeEmpresas extends Mbd {
         
         String[] encabezadoFA = {"#", "ANALISTA", "SUCURSAL", "CONTRATO", "CLIENTE/RAZON SOCIAL","ESTATUS","PROMOTOR TITULAR", "PROMOTOR OPERATIVO", "EMPLEADO REFERENCIADOR", "FECHA ULTIMO DEPOSITO",
         "NUMERO DE EMPLEADOS ACTIVOS", "PERIODICIDAD",
-        "FECHA DE INICIO OPERACIONES  ESTATUTOS", "FECHA FINAL OPERACIONES ESTATUTOS","Cuenta Virtual"};
+        "FECHA DE INICIO OPERACIONES  ESTATUTOS", "FECHA FINAL OPERACIONES ESTATUTOS","Cuenta Virtual","Saldo Total"};
 
         StringBuffer sourceReporte = new StringBuffer();
         sourceReporte.append("<html>");
@@ -511,6 +531,7 @@ public class MbdResumenDeEmpresas extends Mbd {
 
             numeroEmpleados += objResumenDeGrupos.getNumeroDeParticipantes();
             saldoCuentaVirtual += objResumenDeGrupos.getCuentaVirtual();
+            saldoTotal += objResumenDeGrupos.getSaldoTotal();
 
             String color = "";
             int diferenciaDias = sis.neg.HerramientasFecha.calculaDiferenciaDeFechas(sis.neg.HerramientasFecha.convierteCadenaADate(objResumenDeGrupos.getFechaUltimaAportacion()),new java.util.Date());
@@ -596,9 +617,12 @@ public class MbdResumenDeEmpresas extends Mbd {
                 sourceReporte.append("</td>");
             }
                         
-                        
             sourceReporte.append("<td align=\"right\">");
             sourceReporte.append(df.format(objResumenDeGrupos.getCuentaVirtual()));
+            sourceReporte.append("</td>");
+                        
+            sourceReporte.append("<td align=\"right\">");
+            sourceReporte.append(df.format(objResumenDeGrupos.getSaldoTotal()));
             sourceReporte.append("</td>");
             
             sourceReporte.append("</tr>");
@@ -636,6 +660,10 @@ public class MbdResumenDeEmpresas extends Mbd {
                 
                 sourceReporte.append("<td align=\"right\" bgcolor=\"#1369A2\"><font color=\"#FFFFFF\">");
                 sourceReporte.append(df.format(saldoCuentaVirtual));
+                sourceReporte.append("</font></td>");
+                
+                sourceReporte.append("<td align=\"right\" bgcolor=\"#1369A2\"><font color=\"#FFFFFF\">");
+                sourceReporte.append(df.format(saldoTotal));
                 sourceReporte.append("</font></td>");
                 
             sourceReporte.append("</tr>");

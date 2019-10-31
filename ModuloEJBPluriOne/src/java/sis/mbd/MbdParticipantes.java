@@ -358,6 +358,27 @@ public class MbdParticipantes extends Mbd {
             
             return hashtable;
         }
+        
+        
+        public Hashtable traerLosBancosPorNombre() throws SQLException, NamingException,RemoteException{
+            Hashtable hashtable = new Hashtable();
+            getConexion();
+            try {
+                stmt = conn.createStatement();
+                rst =stmt.executeQuery("SELECT ID_INSTITUCION,NOM_INSTITUCION FROM CATALOGO_BANCOS WHERE ESTADO_DE_REGISTRO = 1");
+                while(rst.next()){
+                   String idInstitucion = String.valueOf(rst.getInt(1));
+                   String nombreInstitucion = rst.getString(2);
+                   hashtable.put(nombreInstitucion, idInstitucion);
+                }
+            } catch (Exception ex) {
+                
+            } finally {
+                returnConexion(conn, ps, rst, stmt);
+            }
+            
+            return hashtable;
+        }
 
 
 	public boolean existeOtroLoginIgual(String login, int idParticipante) throws SQLException, NamingException {
@@ -7092,5 +7113,31 @@ return administradores;
 			returnConexion(conn, ps, rst, stmt);
 		}
         return mensaje;
+    }
+
+    public Hashtable mapaClasificacionesPorDescripcion(int idGrupo, int tipo) {
+        Hashtable hashClasificaciones = new Hashtable();
+        String query = "SELECT codigo,descripcion FROM clasificacion¿ WHERE idgrupo=? and idtipoclasificacion=? "
+                + "and estadoderegistro=1";
+
+        try {
+            getConexion();
+            ps = conn.prepareStatement(query);
+            ps.setInt(1, idGrupo);
+            ps.setInt(2, tipo);
+            rst = ps.executeQuery();
+            while (rst.next()) {
+                hashClasificaciones.put(rst.getString("codigo"), rst.getString("descripcion"));
+            }
+
+        } catch (SQLException ex) {
+            System.out.println(ex.getMessage());
+        } catch (NamingException ex) {
+            System.out.println(ex.getMessage());
+        } finally {
+            returnConexion(conn, ps, rst, stmt);
+        }
+
+        return hashClasificaciones;
     }
 }

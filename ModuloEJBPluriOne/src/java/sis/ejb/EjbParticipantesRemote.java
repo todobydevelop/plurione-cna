@@ -59,6 +59,8 @@ public interface EjbParticipantesRemote extends EJBObject {
 
         public Hashtable traerLosBancos() throws SQLException, NamingException,RemoteException;
         
+        public Hashtable traerLosBancosPorNombre() throws SQLException, NamingException,RemoteException;
+        
 	public boolean existeOtroLoginIgual(String login, int idParticipante) throws
 		SQLException, NamingException, RemoteException;
 
@@ -441,6 +443,8 @@ public interface EjbParticipantesRemote extends EJBObject {
     
     public boolean actualizaClabeYBancoSeparado(ArrayList participantes, int idGrupo, boolean esClave) throws SQLException, NamingException,RemoteException;
         
-        public String verificaRecuperarParticipantes(Vector participantes, int idGrupo)
-                throws RemoteException;
+    public String verificaRecuperarParticipantes(Vector participantes, int idGrupo) throws RemoteException;
+    
+    public Hashtable mapaClasificacionesPorDescripcion(int idGrupo,int tipo) throws RemoteException;
+        
 }

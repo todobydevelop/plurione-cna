@@ -15,16 +15,11 @@
     Hashtable parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(objGrupo.getIdGrupo());
     String tipoArchivo = (String) parametros.get("59");
     
-
-    if (tipoArchivo.equals("5")) {
-
 %>
-<jsp:forward page="aportacionInfonavit.jsp"></jsp:forward>
-<%}%>
 <script src="../popcalendar.js" type="" ></script>
 <BR><BR>
 <CENTER>
-    <form method="POST" action="subirArchivoAportacionFA.jsp" enctype="multipart/form-data" name="apo">
+    <form method="POST" action="subirArchivoAportacionFABatch.jsp" enctype="multipart/form-data" name="apo">
 
         <TABLE width="60%" BGCOLOR="#0089CF">
             <TR><TD CLASS="Subseccion">&nbsp;&nbsp;<B>APORTAR</B></TD></TR>
@@ -52,6 +47,16 @@
                     </TR>
                     <TR>
                         <TD CLASS="campo"BGCOLOR="#C9E0ED">Archivo de Aportaci&oacute;n:</TD>
+                        <TD BGCOLOR="#C9E0ED">
+                            <select name="tipoArchivoAportacion">
+                                <option value="1" selected>Aportación</option>
+                                <option value="2">Carga Inicial</option>
+                                <option value="3">Pagos</option>
+                            </select>
+                        </TD>
+                    </TR>
+                    <TR>
+                        <TD CLASS="campo"BGCOLOR="#C9E0ED">Tipo de archivo de Aportaci&oacute;n:</TD>
                         <TD BGCOLOR="#C9E0ED"><INPUT type="file" size="50" value="" name="archivo"></TD>
                     </TR>
                     <%if (((String) parametros.get("165")).equals("Si")) {%>

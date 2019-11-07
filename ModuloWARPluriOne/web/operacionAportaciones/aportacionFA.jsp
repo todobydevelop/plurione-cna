@@ -66,6 +66,14 @@
                     <TR>
                         <TD CLASS="campo"BGCOLOR="#C9E0ED" colspan="2">&nbsp;</TD>
                     </TR>
+                    <%if(plan.equals("3")){%>
+                    <TR>
+                        <TD align="center" CLASS="campo"BGCOLOR="#C9E0ED" colspan="2"><a href="aportacionFAConBatch.jsp">Aportación por batch (Beta)</a></TD>
+                    </TR>
+                    <TR>
+                        <TD CLASS="campo"BGCOLOR="#C9E0ED" colspan="2">&nbsp;</TD>
+                    </TR>
+                    <%}%>
                 </TABLE>
             </CENTER>
             <BR>

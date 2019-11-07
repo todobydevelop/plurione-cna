@@ -33,12 +33,11 @@
         NumberFormat nf = NumberFormat.getNumberInstance(Locale.ENGLISH);
         DecimalFormat df = (DecimalFormat) nf;
         df.applyPattern("$###,###,###,##0.00");
-        double sumaAportaciones = 0;
-        double sumaPrepagos = 0;
+        double suma = 0;
 
         Hashtable parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(objGrupo.getIdGrupo());
 
-        int numElementosAportacion = 0;
+        int numElementos = 0;
         if (archivoAportacion != null && objGrupo != null) {
             nombreArchivo = new String(archivoAportacion.getAbsolutePath().getBytes("ISO-8859-1"));
 
@@ -47,23 +46,61 @@
             if (nombresArchivos.contains(nombreArchivoAux)) {
                 archivoRepetido = true;
             }
+            
+            if(tipoArchivoAportacion.equals("1")){
+                NegVerificadorAportacionBatch negVerificadorAportacionBatch = new NegVerificadorAportacionBatch();
+                erroresNumeroCampos = negVerificadorAportacionBatch.verificaDatosAportacionBatch(nombreArchivo, objGrupo.getIdGrupo(), plan);
 
-            NegVerificadorAportacionBatch negVerificadorAportacionBatch = new NegVerificadorAportacionBatch();
-            erroresNumeroCampos = negVerificadorAportacionBatch.verificaDatosAportacionBatch(nombreArchivo, objGrupo.getIdGrupo(), plan);
+                if (erroresNumeroCampos.equals("") || erroresNumeroCampos.equals("\n")) {
+                    hayErrores = false;
+                    Vector elementosAportacion = HerramientasArchivoBatch.obtenElementosArchivoAportacionFABatch(nombreArchivo);
+                    numElementos = elementosAportacion.size();
+                    for (int i = 0; i < elementosAportacion.size(); i++) {
+                        DatAportacionFABatch datAportacionFABatch = (DatAportacionFABatch) elementosAportacion.elementAt(i);
+                        suma += datAportacionFABatch.getAportacionPatrimonial() + datAportacionFABatch.getAportacionMinima() + datAportacionFABatch.getAportacionUniversitaria() + datAportacionFABatch.getAportacionExtraordinaria();
+                    }
 
-            if (erroresNumeroCampos.equals("") || erroresNumeroCampos.equals("\n")) {
-                hayErrores = false;
-                Vector elementosAportacion = HerramientasArchivoBatch.obtenElementosArchivoFABatch(nombreArchivo);
-                numElementosAportacion = elementosAportacion.size();
-                for (int i = 0; i < elementosAportacion.size(); i++) {
-                    DatAportacionFABatch datAportacionFABatch = (DatAportacionFABatch) elementosAportacion.elementAt(i);
-                    sumaAportaciones += datAportacionFABatch.getAportacionPatrimonial() + datAportacionFABatch.getAportacionMinima() + datAportacionFABatch.getAportacionUniversitaria() + datAportacionFABatch.getAportacionExtraordinaria();
+                    new sis.ejb.AccesoEJB().inicializaEjbAportacion().insertaVerificacionAportacionPorBatch(elementosAportacion, nombreArchivo, objGrupo.getIdGrupo());
+
+                    byte[] archivoEnBytes = HerramientasArchivo.getBytesFromFile(new File(nombreArchivo));
+                    sis.neg.NegBitacora.insertaBitacora(objUsuario.getIdUsuario(), 5, 1, objGrupo.getIdGrupo(), 0, suma, " Aportación por batch:" + suma, HerramientasFecha.convierteCadenaCortaALong(fechaAportacion), System.currentTimeMillis(), nombreArchivo, archivoEnBytes, plan);
                 }
-                
-                new sis.ejb.AccesoEJB().inicializaEjbAportacion().insertaVerificacionAportacionPorBatch(elementosAportacion, nombreArchivo, objGrupo.getIdGrupo());
+            } else if(tipoArchivoAportacion.equals("2")){
+                NegVerificadorCargaInicialBatch negVerificadorCargaInicialBatch = new NegVerificadorCargaInicialBatch();
+                erroresNumeroCampos = negVerificadorCargaInicialBatch.verificaDatosCargaInicialBatch(nombreArchivo, objGrupo.getIdGrupo(), plan);
 
-                byte[] archivoEnBytes = HerramientasArchivo.getBytesFromFile(new File(nombreArchivo));
-                sis.neg.NegBitacora.insertaBitacora(objUsuario.getIdUsuario(), 5, 1, objGrupo.getIdGrupo(), 0, sumaAportaciones, " Aportación por batch:" + sumaAportaciones, HerramientasFecha.convierteCadenaCortaALong(fechaAportacion), System.currentTimeMillis(), nombreArchivo, archivoEnBytes, plan);//Tipo mov.5 Operacion. Aportacion realizada
+                if (erroresNumeroCampos.equals("") || erroresNumeroCampos.equals("\n")) {
+                    hayErrores = false;
+                    Vector elementosCargaInicial = HerramientasArchivoBatch.obtenElementosArchivoCargaInicialFABatch(nombreArchivo);
+                    numElementos = elementosCargaInicial.size();
+                    for (int i = 0; i < elementosCargaInicial.size(); i++) {
+                        DatCargaInicialFABatch datCargaInicialFABatch = (DatCargaInicialFABatch) elementosCargaInicial.elementAt(i);
+                        suma += 0;//datCargaInicialFABatch.getAportacionPatrimonial() + datCargaInicialFABatch.getAportacionMinima() + datCargaInicialFABatch.getAportacionUniversitaria() + datCargaInicialFABatch.getAportacionExtraordinaria();
+                    }
+
+                    new sis.ejb.AccesoEJB().inicializaEjbAportacion().insertaVerificacionCargaInicialPorBatch(elementosCargaInicial, nombreArchivo, objGrupo.getIdGrupo());
+
+                    byte[] archivoEnBytes = HerramientasArchivo.getBytesFromFile(new File(nombreArchivo));
+                    sis.neg.NegBitacora.insertaBitacora(objUsuario.getIdUsuario(), 5, 1, objGrupo.getIdGrupo(), 0, suma, " Aportación por batch:" + suma, HerramientasFecha.convierteCadenaCortaALong(fechaAportacion), System.currentTimeMillis(), nombreArchivo, archivoEnBytes, plan);
+                }
+            } else if(tipoArchivoAportacion.equals("3")){
+                NegVerificadorPagosBatch negVerificadorPagosBatch = new NegVerificadorPagosBatch();
+                erroresNumeroCampos = negVerificadorPagosBatch.verificaDatosPagosBatch(nombreArchivo, objGrupo.getIdGrupo(), plan);
+
+                if (erroresNumeroCampos.equals("") || erroresNumeroCampos.equals("\n")) {
+                    hayErrores = false;
+                    Vector elementosPagos = HerramientasArchivoBatch.obtenElementosArchivoPagosFABatch(nombreArchivo);
+                    numElementos = elementosPagos.size();
+                    for (int i = 0; i < elementosPagos.size(); i++) {
+                        DatPagosFABatch datPagosFABatch = (DatPagosFABatch) elementosPagos.elementAt(i);
+                        suma += 0;//datPagosFABatch.getAportacionPatrimonial() + datPagosFABatch.getAportacionMinima() + datPagosFABatch.getAportacionUniversitaria() + datPagosFABatch.getAportacionExtraordinaria();
+                    }
+
+                    new sis.ejb.AccesoEJB().inicializaEjbAportacion().insertaVerificacionPagosPorBatch(elementosPagos, nombreArchivo, objGrupo.getIdGrupo());
+
+                    byte[] archivoEnBytes = HerramientasArchivo.getBytesFromFile(new File(nombreArchivo));
+                    sis.neg.NegBitacora.insertaBitacora(objUsuario.getIdUsuario(), 5, 1, objGrupo.getIdGrupo(), 0, suma, " Aportación por batch:" + suma, HerramientasFecha.convierteCadenaCortaALong(fechaAportacion), System.currentTimeMillis(), nombreArchivo, archivoEnBytes, plan);
+                }
             }
         }
 %>
@@ -94,7 +131,7 @@
                     <%}else if (archivoRepetido) {%>
                     <TR>
                         <TD class="texto" bgcolor="#FF0000" ><font color="white"><strong>Archivo de aportacion existente</strong></font></TD>
-                        <TD colspan="2" align="center"><A HREF="aportacionFA.jsp"><img src="../imagenes/botonRegresar.gif" border="0" alt=""/></A></TD>
+                        <TD colspan="2" align="center"><A HREF="aportacionFAConBatch.jsp"><img src="../imagenes/botonRegresar.gif" border="0" alt=""/></A></TD>
                     </TR>
                     <%} else {%>
 
@@ -104,12 +141,12 @@
 
                     <TR>
                         <TD CLASS="campo">N&uacute;mero de Participantes que aportan</TD>
-                        <TD><input type="hidden" name="SumaDeAportaciones" value="<%=numElementosAportacion%>"><%=numElementosAportacion%></TD>
+                        <TD><input type="hidden" name="SumaDeAportaciones" value="<%=numElementos%>"><%=numElementos%></TD>
                     </TR>
 
                     <TR>
                         <TD CLASS="campo">Suma de Aportaciones</TD>
-                        <TD><input type="hidden" name="SumaDeAportaciones" value="<%=sumaAportaciones%>"><%=df.format(sumaAportaciones)%></TD>
+                        <TD><input type="hidden" name="SumaDeAportaciones" value="<%=suma%>"><%=df.format(suma)%></TD>
                     </TR>
                     <TR>
                         <TD colspan="2">&nbsp;</TD>

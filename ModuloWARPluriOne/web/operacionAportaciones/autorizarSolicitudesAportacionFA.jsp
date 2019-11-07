@@ -32,6 +32,7 @@
     
     if(request.getParameter("tipoSolicitud")!=null){
         tipo = request.getParameter("tipoSolicitud");
+            System.out.println("Autorizando solicitudes de aportacion, archivo: "+idArchivo+", tipo="+tipo+", fechaAportacion="+fechaAportacion);
         if(tipo.equals("carga_inicial")){
             textoTitulo = "CARGA INICIAL";
             textoDescripcion = "las solicitudes de carga inicial";

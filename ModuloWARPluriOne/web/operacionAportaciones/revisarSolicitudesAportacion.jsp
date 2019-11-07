@@ -1,3 +1,4 @@
+<%@page import="sis.obj.ObjElementoArchivoAportacion"%>
 <%@page import="java.text.NumberFormat"%>
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="java.util.Locale"%>
@@ -38,7 +39,7 @@
 <script src="../popcalendar.js" type="" ></script>
 <BR><BR>
 <CENTER>
-    <form method="POST" action="autorizarSolicitudesAportacionFA.jsp" name="apo">
+    <form method="POST" action="autorizarSolicitudesaportacionFAConBatch.jsp" name="apo">
         <INPUT type="hidden" value="aportacion" name="tipoSolicitud">
         <TABLE width="60%" BGCOLOR="#0089CF">
             <TR><TD CLASS="Subseccion">&nbsp;&nbsp;<B>REVISAR SOLICITUDES DE APORTACION</B></TD></TR>
@@ -73,7 +74,7 @@
                         <TD CLASS="campo" BGCOLOR="#C9E0ED">&nbsp;</TD>
                         <TD CLASS="campo" BGCOLOR="#C9E0ED" align="center" BGCOLOR="#C9E0ED">
                             <input type="image" VALUE="Revisar Archivo" src="../imagenes/botonAportar.png">
-                            <A HREF="aportacionFA.jsp"><img src="../imagenes/botonRegresar.gif" border="0" alt=""/></A>
+                            <A HREF="aportacionFAConBatch.jsp"><img src="../imagenes/botonRegresar.gif" border="0" alt=""/></A>
                         </TD>
                     </TR>
                     <%} else if (objArchivoAportacion.getEstatus() == NegConstantes.SolicitudAportacion.ARCHIVO_EN_REVISION) {
@@ -137,7 +138,7 @@
                     <%}%>
                     <TR>
                         <TD CLASS="campo" BGCOLOR="#C9E0ED">&nbsp;</TD>
-                        <TD CLASS="campo" BGCOLOR="#C9E0ED" align="center"><A HREF="aportacionFA.jsp"><img src="../imagenes/botonRegresar.gif" border="0" alt=""/></A></TD>
+                        <TD CLASS="campo" BGCOLOR="#C9E0ED" align="center"><A HREF="aportacionFAConBatch.jsp"><img src="../imagenes/botonRegresar.gif" border="0" alt=""/></A></TD>
                     </TR>
                     <%} else if (objArchivoAportacion.getEstatus() == NegConstantes.SolicitudAportacion.ARCHIVO_APORTADO) {
                         HashMap mapAportaciones = ear.traerSolicitudAportacionPorStatus(objGrupo.getIdGrupo(), idArchivo);
@@ -182,11 +183,12 @@
                     <%}%>
                     <TR>
                         <TD CLASS="campo" BGCOLOR="#C9E0ED">&nbsp;</TD>
-                        <TD CLASS="campo" BGCOLOR="#C9E0ED" align="center"><A HREF="aportacionFA.jsp"><img src="../imagenes/botonRegresar.gif" border="0" alt=""/></A></TD>
+                        <TD CLASS="campo" BGCOLOR="#C9E0ED" align="center"><A HREF="aportacionFAConBatch.jsp"><img src="../imagenes/botonRegresar.gif" border="0" alt=""/></A></TD>
                     </TR>
                     <%} else if (objArchivoAportacion.getEstatus() == NegConstantes.SolicitudAportacion.ARCHIVO_ERROR) {
                         HashMap mapAportaciones = ear.traerSolicitudAportacionPorStatus(objGrupo.getIdGrupo(), idArchivo);
                         ObjArchivoAportacion aportacionesError = (ObjArchivoAportacion) mapAportaciones.get("" + NegConstantes.SolicitudAportacion.ELEMENTO_ERROR);
+                        ArrayList elementosConError = ear.traerElementosParaRevisionDeSolicitudAportacion(idArchivo, NegConstantes.SolicitudAportacion.ELEMENTO_ERROR);
                     %>
                     <TR>
                         <TD CLASS="campo" colspan="2" BGCOLOR="#C9E0ED">Resultado del proceso de aportaci&oacute;n.</TD>
@@ -198,8 +200,21 @@
                     </TR>
                     <%}%>
                     <TR>
+                        <TD CLASS="campo" colspan="2" BGCOLOR="#C9E0ED">&nbsp;</TD>
+                    </TR>
+                    <%for(int i=0; i<elementosConError.size(); i++) {
+                        ObjElementoArchivoAportacion objElementoArchivoAportacion = (ObjElementoArchivoAportacion) elementosConError.get(i);%>
+                        <TR>
+                            <TD CLASS="campo" BGCOLOR="#C9E0ED"><%=objElementoArchivoAportacion.getIdParticipante()%></TD>
+                            <TD CLASS="campo" BGCOLOR="#C9E0ED"><%=objElementoArchivoAportacion.getObservaciones()%></TD>
+                        </TR>
+                    <%}%>
+                    <TR>
+                        <TD CLASS="campo" colspan="2" BGCOLOR="#C9E0ED">&nbsp;</TD>
+                    </TR>
+                    <TR>
                         <TD CLASS="campo" BGCOLOR="#C9E0ED">&nbsp;</TD>
-                        <TD CLASS="campo" BGCOLOR="#C9E0ED" align="center"><A HREF="aportacionFA.jsp"><img src="../imagenes/botonRegresar.gif" border="0" alt=""/></A></TD>
+                        <TD CLASS="campo" BGCOLOR="#C9E0ED" align="center"><A HREF="aportacionFAConBatch.jsp"><img src="../imagenes/botonRegresar.gif" border="0" alt=""/></A></TD>
                     </TR>
                     <%}%>
                 </TABLE>

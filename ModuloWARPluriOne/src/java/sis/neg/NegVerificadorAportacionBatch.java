@@ -209,7 +209,6 @@ public class NegVerificadorAportacionBatch {
     public boolean reglasCumplidas4(String s, int i, int idGrupo, String plan, Hashtable parametros, Hashtable parametrosEtiquetas, double salario) {//Monex Multiplan
         try {
             switch (i) {
-
                 case 1:
                     verificaNombre(s); // Agrega un elemento al vector nombres donde posteriormente se revisara si hay duplicado
                     break;
@@ -407,33 +406,33 @@ public class NegVerificadorAportacionBatch {
     }
 
     public void verificaRegion(String s) throws Exception {
-        if(!s.equals("0") || regiones.get(s)==null){
-            errroresDatos.addElement("La región no se encontró.");
+        if(!s.equals("0") && regiones.get(s)==null){
+            errroresDatos.addElement("La región no se encontró ("+s+").");
         }
     }
 
     public void verificaSucursal(String s) throws Exception {
-        if(!s.equals("0") || sucursales.get(s)==null){
-            errroresDatos.addElement("La sucursal no se encontró.");
+        if(!s.equals("0") && sucursales.get(s)==null){
+            errroresDatos.addElement("La sucursal no se encontró ("+s+").");
         }
     }
 
     public void verificaTipoNomina(String s) throws Exception {
-        if(!s.equals("0") || tipos_nomina.get(s)==null){
-            errroresDatos.addElement("El tipo de nómina no se encontró.");
+        if(!s.equals("0") && tipos_nomina.get(s)==null){
+            errroresDatos.addElement("El tipo de nómina no se encontró ("+s+").");
         }
     }
 
     public void verificaFormatoFecha(String s) throws Exception {
         long fecha = HerramientasFecha.convierteCadenaCortaALong(s);
         if(fecha<=0) {
-            errroresDatos.addElement("La fecha no tiene un formato válido.");
+            errroresDatos.addElement("La fecha no tiene un formato válido ("+s+").");
         }
     }
 
     public void verificaNombreBanco(String s) throws Exception {
         if(bancos.get(s)==null){
-            errroresDatos.addElement("El banco no se encontró.");
+            errroresDatos.addElement("El banco no se encontró ("+s+").");
         }
     }
 }

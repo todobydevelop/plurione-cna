@@ -1,20 +1,15 @@
 package sis.neg;
 
 import sis.dat.*;
-import javax.swing.*;
 import java.util.*;
 import java.io.*;
-import java.awt.*;
-import java.util.zip.ZipOutputStream;
-import java.util.zip.ZipEntry;
-import sis.obj.*;
 
 public class HerramientasArchivoBatch {
 
     public HerramientasArchivoBatch() {
     }
 
-    public static Vector obtenElementosArchivoFABatch(String path) {
+    public static Vector obtenElementosArchivoAportacionFABatch(String path) {
         Vector elementosArchivoFABatch = new Vector();
         try {
             Hashtable bancos =  new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerLosBancosPorNombre();
@@ -44,6 +39,74 @@ public class HerramientasArchivoBatch {
                 datAportacionFABatch.setAportacionUniversitaria(Double.parseDouble(lineaPartida.nextToken()));
                 datAportacionFABatch.setAportacionExtraordinaria(Double.parseDouble(lineaPartida.nextToken()));
                 elementosArchivoFABatch.addElement(datAportacionFABatch);
+            }
+            in.close(); // Cierra archivo
+            openFile.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return elementosArchivoFABatch;
+    }
+
+    public static Vector obtenElementosArchivoCargaInicialFABatch(String path) {
+        Vector elementosArchivoFABatch = new Vector();
+        try {
+            Hashtable bancos =  new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerLosBancosPorNombre();
+            
+            File file = new File(path); // Abrimos archivo
+            FileReader openFile = new FileReader(file);
+            BufferedReader in = new BufferedReader(openFile);
+            String linea = null;
+            while ((linea = in.readLine()) != null) {
+                DatCargaInicialFABatch datCargaInicialFABatch = new DatCargaInicialFABatch();
+                StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
+                //datCargaInicialFABatch.setIdParticipante(Integer.parseInt(lineaPartida.nextToken()));
+                datCargaInicialFABatch.setTipo_nomina(lineaPartida.nextToken());
+                datCargaInicialFABatch.setClave(lineaPartida.nextToken());
+                datCargaInicialFABatch.setNombre(lineaPartida.nextToken());
+                datCargaInicialFABatch.setRegion(lineaPartida.nextToken());
+                datCargaInicialFABatch.setSucursal(lineaPartida.nextToken());
+                datCargaInicialFABatch.setAportacionMinima(Double.parseDouble(lineaPartida.nextToken()));
+                datCargaInicialFABatch.setAportacionExcedente(Double.parseDouble(lineaPartida.nextToken()));
+                datCargaInicialFABatch.setIntAportacionMinima(Double.parseDouble(lineaPartida.nextToken()));
+                datCargaInicialFABatch.setIntAportacionExcedente(Double.parseDouble(lineaPartida.nextToken()));
+                datCargaInicialFABatch.setIntRecibidosPrestamos(Double.parseDouble(lineaPartida.nextToken()));
+                datCargaInicialFABatch.setMontoPrestamo(Double.parseDouble(lineaPartida.nextToken()));
+                datCargaInicialFABatch.setIntPrestamo(Double.parseDouble(lineaPartida.nextToken()));
+                datCargaInicialFABatch.setNumPagosFaltantes(Double.parseDouble(lineaPartida.nextToken()));
+                datCargaInicialFABatch.setPagoCapital(Double.parseDouble(lineaPartida.nextToken()));
+                datCargaInicialFABatch.setPagoInteres(Double.parseDouble(lineaPartida.nextToken()));
+                elementosArchivoFABatch.addElement(datCargaInicialFABatch);
+            }
+            in.close(); // Cierra archivo
+            openFile.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return elementosArchivoFABatch;
+    }
+
+    public static Vector obtenElementosArchivoPagosFABatch(String path) {
+        Vector elementosArchivoFABatch = new Vector();
+        try {
+            Hashtable bancos =  new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerLosBancosPorNombre();
+            
+            File file = new File(path); // Abrimos archivo
+            FileReader openFile = new FileReader(file);
+            BufferedReader in = new BufferedReader(openFile);
+            String linea = null;
+            while ((linea = in.readLine()) != null) {
+                DatPagosFABatch datPagosFABatch = new DatPagosFABatch();
+                StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
+                //datPagosFABatch.setIdParticipante(Integer.parseInt(lineaPartida.nextToken()));
+                datPagosFABatch.setClave(lineaPartida.nextToken());
+                datPagosFABatch.setFechaAplicacion(lineaPartida.nextToken());
+                datPagosFABatch.setPagoCapital(Double.parseDouble(lineaPartida.nextToken()));
+                datPagosFABatch.setPagoInteres(Double.parseDouble(lineaPartida.nextToken()));
+                datPagosFABatch.setIdPrestamo(Integer.parseInt(lineaPartida.nextToken()));
+                elementosArchivoFABatch.addElement(datPagosFABatch);
             }
             in.close(); // Cierra archivo
             openFile.close();

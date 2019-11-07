@@ -153,5 +153,9 @@ public interface EjbAportacionRemote extends EJBObject {
     public HashMap traerSolicitudAportacionPorStatusPago(int idGrupo, int idArchivo) throws SQLException, RemoteException, NamingException;
     
     public void insertaVerificacionAportacionPorBatch(Vector elementosAportacion, String nombreArchivo, int idGrupo) throws SQLException, RemoteException, NamingException;
+    
+    public void insertaVerificacionCargaInicialPorBatch(Vector elementosAportacion, String nombreArchivo, int idGrupo) throws SQLException, RemoteException, NamingException;
+    
+    public void insertaVerificacionPagosPorBatch(Vector elementosAportacion, String nombreArchivo, int idGrupo) throws SQLException, RemoteException, NamingException;
 
 }

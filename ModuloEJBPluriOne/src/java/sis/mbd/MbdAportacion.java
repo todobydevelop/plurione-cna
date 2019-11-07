@@ -3673,7 +3673,7 @@ public class MbdAportacion extends Mbd {
 
             stmt = conn.createStatement();
             ps = conn.prepareStatement("SELECT IDPARTICIPANTE, NOMBREPARTICIPANTE, RFC, REGION, SUCURSAL, TIPONOMINA, SUELDO, FECHAINGRESO, SPEI, "
-                    + "APORTACIONPATRIMONIAL, APORTACIONORDINARIA, APORTACIONUNIVERSITARIA, APORTACIONEXTRAORDINARIA, IDARCHIVO, ESTATUS, NOMBRE_BANCO " //MODIFICACIONWL8 19/07/018
+                    + "APORTACIONPATRIMONIAL, APORTACIONORDINARIA, APORTACIONUNIVERSITARIA, APORTACIONEXTRAORDINARIA, IDARCHIVO, ESTATUS, NOMBRE_BANCO, OBSERVACIONES " //MODIFICACIONWL8 19/07/018
                     + "FROM FONDOS.VERIFICACIONAPORTACION WHERE IDARCHIVO=? AND ESTATUS=?");
             ps.setInt(1, idArchivo);
             ps.setInt(2, estatus);
@@ -3699,6 +3699,7 @@ public class MbdAportacion extends Mbd {
                 objElementoArchivoAportacion.setIdArchivo(rst.getInt("IDARCHIVO"));
                 objElementoArchivoAportacion.setEstatus(rst.getInt("ESTATUS"));
                 objElementoArchivoAportacion.setBanco(rst.getString("NOMBRE_BANCO"));
+                objElementoArchivoAportacion.setObservaciones(rst.getString("OBSERVACIONES"));
                
                 listaElementosSolicitud.add(objElementoArchivoAportacion);
                
@@ -5258,8 +5259,120 @@ psCambiarEstatusAportacionNormal.setInt(1, NegConstantes.SolicitudAportacion.ELE
         return mapaEstatus;
     }
     
-    
     public void insertaVerificacionAportacionPorBatch(Vector elementosAportacion, String nombreArchivo, int idGrupo) throws SQLException, NamingException {
+        getConexion();
+        stmt = conn.createStatement();
+        int idArchivo = 0;
+        rst = stmt.executeQuery("SELECT MAX(idArchivo) FROM ARCHIVOAPORTACION");
+        if (rst.next()) {
+            idArchivo = rst.getInt(1)+1;
+        }
+
+        try {
+            ps = conn.prepareStatement("INSERT INTO ARCHIVOAPORTACION (IDARCHIVO, NOMBREARCHIVO, NUMREGISTROS, IDGRUPO, ESTATUS, FECHAAPLICACION) VALUES (?,?,?,?,?,?)");
+            ps.setInt(1, idArchivo);
+            ps.setString(2, nombreArchivo);
+            ps.setInt(3, elementosAportacion.size());
+            ps.setInt(4, idGrupo);
+            ps.setInt(5, NegConstantes.SolicitudAportacion.ARCHIVO_PENDIENTE);
+            ps.setTimestamp(6, new Timestamp(System.currentTimeMillis()));
+            ps.executeUpdate();
+            
+            ps.clearParameters();
+
+            ps = conn.prepareStatement("INSERT INTO VERIFICACIONAPORTACION (IDPARTICIPANTE, NOMBREPARTICIPANTE, RFC, REGION, SUCURSAL, TIPONOMINA, SUELDO, "
+                    + "FECHAINGRESO, SPEI, APORTACIONPATRIMONIAL, APORTACIONORDINARIA, APORTACIONUNIVERSITARIA , APORTACIONEXTRAORDINARIA, IDARCHIVO, "
+                    + "ESTATUS, ESTADODEREGISTRO, TIPO_APORTACION, NOMBRE_BANCO, OBSERVACIONES, ID_BANCO) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?,?)");
+
+            for (int i = 0; i < elementosAportacion.size(); i++) {
+                DatAportacionFABatch datAportacionFABatch = (DatAportacionFABatch) elementosAportacion.elementAt(i);
+                ps.setString(1, datAportacionFABatch.getClave());
+                ps.setString(2, datAportacionFABatch.getNombre());
+                ps.setString(3, datAportacionFABatch.getRfc());
+                ps.setString(4, datAportacionFABatch.getRegion());
+                ps.setString(5, datAportacionFABatch.getSucursal());
+                ps.setInt(6, datAportacionFABatch.getTipoNomina());
+                ps.setDouble(7, datAportacionFABatch.getSueldo());
+                ps.setTimestamp(8, new Timestamp(HerramientasFecha.convierteCadenaCortaALong(datAportacionFABatch.getFechaAlta())));
+                ps.setString(9, datAportacionFABatch.getClaveSpei());
+                ps.setDouble(10, datAportacionFABatch.getAportacionPatrimonial());
+                ps.setDouble(11, datAportacionFABatch.getAportacionMinima());
+                ps.setDouble(12, datAportacionFABatch.getAportacionUniversitaria());
+                ps.setDouble(13, datAportacionFABatch.getAportacionExtraordinaria());
+                ps.setInt(14, idArchivo);
+                ps.setInt(15, NegConstantes.SolicitudAportacion.ELEMENTO_PENDIENTE);
+                ps.setInt(16, NegConstantes.SolicitudAportacion.TIPO_ARCHIVO_SOLICITUD_APORTACION);
+                ps.setString(17, datAportacionFABatch.getBanco());
+                ps.setString(18, "Revisión Batch");
+                ps.setInt(19, Integer.parseInt(datAportacionFABatch.getIdBanco()));
+                ps.executeUpdate();
+            }
+            ps.clearParameters();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw e;
+        } finally {
+            returnConexion(conn, ps, rst, stmt);
+        }
+    }
+    
+    public void insertaVerificacionCargaInicialPorBatch(Vector elementosAportacion, String nombreArchivo, int idGrupo) throws SQLException, NamingException {
+        getConexion();
+        stmt = conn.createStatement();
+        int idArchivo = 0;
+        rst = stmt.executeQuery("SELECT MAX(idArchivo) FROM ARCHIVOAPORTACION");
+        if (rst.next()) {
+            idArchivo = rst.getInt(1)+1;
+        }
+
+        try {
+            ps = conn.prepareStatement("INSERT INTO ARCHIVOAPORTACION (IDARCHIVO, NOMBREARCHIVO, NUMREGISTROS, IDGRUPO, ESTATUS, FECHAAPLICACION) VALUES (?,?,?,?,?,?)");
+            ps.setInt(1, idArchivo);
+            ps.setString(2, nombreArchivo);
+            ps.setInt(3, elementosAportacion.size());
+            ps.setInt(4, idGrupo);
+            ps.setInt(5, NegConstantes.SolicitudAportacion.ARCHIVO_PENDIENTE);
+            ps.setTimestamp(6, new Timestamp(System.currentTimeMillis()));
+            ps.executeUpdate();
+            
+            ps.clearParameters();
+
+            ps = conn.prepareStatement("INSERT INTO VERIFICACIONAPORTACION (IDPARTICIPANTE, NOMBREPARTICIPANTE, RFC, REGION, SUCURSAL, TIPONOMINA, SUELDO, "
+                    + "FECHAINGRESO, SPEI, APORTACIONPATRIMONIAL, APORTACIONORDINARIA, APORTACIONUNIVERSITARIA , APORTACIONEXTRAORDINARIA, IDARCHIVO, "
+                    + "ESTATUS, ESTADODEREGISTRO, TIPO_APORTACION, NOMBRE_BANCO, OBSERVACIONES, ID_BANCO) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?,?)");
+
+            for (int i = 0; i < elementosAportacion.size(); i++) {
+                DatAportacionFABatch datAportacionFABatch = (DatAportacionFABatch) elementosAportacion.elementAt(i);
+                ps.setString(1, datAportacionFABatch.getClave());
+                ps.setString(2, datAportacionFABatch.getNombre());
+                ps.setString(3, datAportacionFABatch.getRfc());
+                ps.setString(4, datAportacionFABatch.getRegion());
+                ps.setString(5, datAportacionFABatch.getSucursal());
+                ps.setInt(6, datAportacionFABatch.getTipoNomina());
+                ps.setTimestamp(7, Timestamp.valueOf(datAportacionFABatch.getFechaAlta()));
+                ps.setInt(8, Integer.parseInt(datAportacionFABatch.getClaveSpei()));
+                ps.setDouble(9, datAportacionFABatch.getAportacionPatrimonial());
+                ps.setDouble(10, datAportacionFABatch.getAportacionMinima());
+                ps.setDouble(11, datAportacionFABatch.getAportacionUniversitaria());
+                ps.setDouble(12, datAportacionFABatch.getAportacionExtraordinaria());
+                ps.setInt(13, idArchivo);
+                ps.setInt(14, NegConstantes.SolicitudAportacion.ELEMENTO_PENDIENTE);
+                ps.setInt(15, NegConstantes.SolicitudAportacion.TIPO_ARCHIVO_SOLICITUD_APORTACION);
+                ps.setString(16, datAportacionFABatch.getBanco());
+                ps.setString(17, "Revisión Batch");
+                ps.setInt(18, Integer.parseInt(datAportacionFABatch.getIdBanco()));
+                ps.executeUpdate();
+            }
+            ps.clearParameters();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw e;
+        } finally {
+            returnConexion(conn, ps, rst, stmt);
+        }
+    }
+    
+    public void insertaVerificacionPagosPorBatch(Vector elementosAportacion, String nombreArchivo, int idGrupo) throws SQLException, NamingException {
         getConexion();
         stmt = conn.createStatement();
         int idArchivo = 0;

@@ -38,6 +38,7 @@ public class ObjElementoArchivoAportacion implements java.io.Serializable{
     private int idArchivo;
     private int estatus;
     private int estadoDeRegistro;
+    private String observaciones;
     private ObjArchivoAportacion objArchivoAportacion;
 
     public int getIdVerificacionAportacion() {
@@ -231,6 +232,15 @@ public class ObjElementoArchivoAportacion implements java.io.Serializable{
     public void setClabe(long clabe) { //MODIFICACIONWL8 19/07/018
         this.clabe = clabe;
     }
+
+    public String getObservaciones() {
+        return observaciones;
+    }
+
+    public void setObservaciones(String observaciones) {
+        this.observaciones = observaciones;
+    }
+    
 
     /**datAportacionFA.setBanco(this.getBanco);
      * Este método permite extraer un objeto de tipo DatAportacionFA de un

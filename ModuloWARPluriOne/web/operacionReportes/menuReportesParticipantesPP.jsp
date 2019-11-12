@@ -409,7 +409,7 @@ if((objUsuario.getTipo()!=5)&&(objUsuario.getTipo()!=6)){
 									document.write("<img src='../imagenes/botoncito.gif' onclick='popUpCalendar(this, fechaSeleccionadaReportes,  \"dd/mm/yyyy\")' value='Selecciona Fecha' style='font-size:11px' />")
 								}//-->
 								</SCRIPT>
-				Fecha Fin (Solo detalle de movientos)
+				Fecha Fin (Solo detalle de movimientos)
 			    <INPUT size="10" value="<%=FechaUltimoMovimiento%>" name="fechaSeleccionadaReportesFinal" readonly="readonly" id="fechaSeleccionadaReportesFinal">
 								<SCRIPT> <!--
 								if (!document.layers) {

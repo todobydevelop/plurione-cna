@@ -53,7 +53,7 @@ public final class AportacionBatchListener implements Runnable {
                 errroresDatos = new ArrayList();
                 archivosConError = new ArrayList();
 
-               if (objArchivoAportacion.getEstatus() == NegConstantes.SolicitudAportacion.ARCHIVO_EN_REVISION) {
+                if (objArchivoAportacion.getEstatus() == NegConstantes.SolicitudAportacion.ARCHIVO_EN_REVISION) {
 
                     Hashtable parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(objArchivoAportacion.getIdGrupo());
 
@@ -63,14 +63,13 @@ public final class AportacionBatchListener implements Runnable {
                     }
 
                     ArrayList listaElementosSolicitudAportacion = ear.traerElementosParaRevisionDeSolicitudAportacion(objArchivoAportacion.getIdArchivo(), NegConstantes.SolicitudAportacion.ELEMENTO_PENDIENTE);
-                    
+
                     //TODO: Para cada grupo se obtienen todas las solicitudes de Aportacion
                     for (int k = 0; k < listaElementosSolicitudAportacion.size(); k++) {
                         ObjElementoArchivoAportacion objElementoArchivoAportacion = (ObjElementoArchivoAportacion) listaElementosSolicitudAportacion.get(k);
                         //TODO: Se verifica que cumplan con las validaciones para cada elemento
 
                         boolean valido = validarElementoArchivoAportacion(objElementoArchivoAportacion, parametros, parametrosEtiquetas);
-
                         if (valido) {
                             elementosValidados.add(objElementoArchivoAportacion);
                         } else {
@@ -95,7 +94,7 @@ public final class AportacionBatchListener implements Runnable {
                     // TODO: Se actualiza el estatus de la solicitud a Aportada
                     //select * from movimientos where ROWNUM <= 20;
 
-               } //SI EL ARCHIVO ESTA EN REVISION
+                } //SI EL ARCHIVO ESTA EN REVISION
             }//FIN DEL FOR DE ARCHIVOS EN REVISION
             //En este proceso de distinguirán los elementos que serán aportaciones normales, nuevos, reingresos y prepagos
             ArrayList listaArchivosAnalizadosAportacion = ear.traerArchivosParaRevisionDeSolicitudAportacion(NegConstantes.SolicitudAportacion.ARCHIVO_EN_REVISION);
@@ -104,22 +103,21 @@ public final class AportacionBatchListener implements Runnable {
                 ObjArchivoAportacion objArchivoAportacion = (ObjArchivoAportacion) listaArchivosAnalizadosAportacion.get(i);
 
                 ArrayList listaElementosSolicitudRevision = ear.traerElementosParaRevisionDeSolicitudAportacion(objArchivoAportacion.getIdArchivo(), NegConstantes.SolicitudAportacion.ELEMENTO_VALIDADO);
-                 if (listaElementosSolicitudRevision.size()<=0) {
-            }
-                 
+                if (listaElementosSolicitudRevision.size() <= 0) {
+                }
+
                 ObjInsertaAportacion objInsertaAportacion = ear.verificarReingresosPorSolicitud(objArchivoAportacion.getIdGrupo(), plan, listaElementosSolicitudRevision);
 
 //             
                 //En este proceso se aportarán los elementos que serán aportaciones normales, nuevos, reingresos y prepagos
                 if (elementosConError.size() > 0) {
 //                    String elementosError = "Hay elementos con error y el proceso se detuvo";
-                  ear.cambiarEstatusArchivoAportacion(elementosConError, objArchivoAportacion.getIdArchivo(), NegConstantes.SolicitudAportacion.ARCHIVO_ERROR); // MONEXCAMBIOS8 Se agregó para que se muestre el esttus correcto del archvio / Si hay errores
+                    ear.cambiarEstatusArchivoAportacion(elementosConError, objArchivoAportacion.getIdArchivo(), NegConstantes.SolicitudAportacion.ARCHIVO_ERROR); // MONEXCAMBIOS8 Se agregó para que se muestre el esttus correcto del archvio / Si hay errores
                     break;
                 } else {
-
                     ear.aportarNormalBatch(objArchivoAportacion.getIdGrupo(), objInsertaAportacion, new Date(objArchivoAportacion.getFechaAplicacion()), plan, null, objArchivoAportacion.getIdArchivo());
                     //TODO: Crear un método aportarConPrepago que sea una copia del proceso que existe para hacer la inserción.
-                   // ear.cambiarEstatusArchivoAportacion(elementosValidados, objArchivoAportacion.getIdArchivo(), NegConstantes.SolicitudAportacion.ARCHIVO_APORTADO);
+                    // ear.cambiarEstatusArchivoAportacion(elementosValidados, objArchivoAportacion.getIdArchivo(), NegConstantes.SolicitudAportacion.ARCHIVO_APORTADO);
                     // ear.cambiarEstatusElementosAportacion(elementosConError, objArchivoAportacion.getIdArchivo(), NegConstantes.SolicitudAportacion.ELEMENTO_APORTADO);
 
                 }
@@ -156,7 +154,6 @@ public final class AportacionBatchListener implements Runnable {
 //                return false;
 //            }
 //        if (objElementoArchivoAportacion.getSpei() != 18) {
-//            System.out.println("> Error: el SPEI debe contener 18 digitos: " + objElementoArchivoAportacion.getSpei());
 //            errroresDatos.add("> Error: el SPEI debe contener 18 digitos: " + objElementoArchivoAportacion.getSpei());
 //            elementosConError.add(objElementoArchivoAportacion);
 //            return false;
@@ -170,11 +167,11 @@ public final class AportacionBatchListener implements Runnable {
 
             maximopctj = (Double.parseDouble((String) parametros.get("100")) / 100) * objElementoArchivoAportacion.getSueldo();
             inc = (Double.parseDouble((String) parametros.get("104")) / 100) * objElementoArchivoAportacion.getSueldo();
-            
+
             String nombreAportacionPatrimonial = "Aportacion patrimonial";
             String nombreAportacionOrdinaria = "Aportacion ordinaria";
             String nombreAportacionExtraordinaria = "Aportacion universitaria";
-            if(parametrosEtiquetas==null){
+            if (parametrosEtiquetas == null) {
                 nombreAportacionPatrimonial = (String) parametrosEtiquetas.get("1001");
                 nombreAportacionOrdinaria = (String) parametrosEtiquetas.get("1002");
                 nombreAportacionExtraordinaria = (String) parametrosEtiquetas.get("1003");
@@ -196,15 +193,18 @@ public final class AportacionBatchListener implements Runnable {
                     return false;
 
                 }
-                if (inc>0 &&(objElementoArchivoAportacion.getAportacionPatrimonial() - minimopctj) % inc != 0) {
-                    String cantidadNoValida = "> La cantidad $" + objElementoArchivoAportacion.getAportacionPatrimonial() + " no cumple con los incrementos requeridos de Aportación " + nombreAportacionPatrimonial + " " + parametros.get("104") + "% del objElementoArchivoAportacion.getSueldo() ($" + inc + ")";
+                /*
+                 * //TODO. Eliminando la validación del incremento mínimo, revisar si está implementado correctamente.
+                if (inc > 0 && (objElementoArchivoAportacion.getAportacionPatrimonial() - minimopctj) % inc != 0) {
+                    String cantidadNoValida = "> La cantidad $" + objElementoArchivoAportacion.getAportacionPatrimonial() + " no cumple con los incrementos requeridos de Aportación " + nombreAportacionPatrimonial + " " + parametros.get("104") + "% del objElementoArchivoAportacion.getSueldo() ($" + inc + ") (La diferencia entre la aportación patrimonial: "+objElementoArchivoAportacion.getAportacionPatrimonial()+" y el mínimo porcentaje de aportación ("""))");
                     errroresDatos.add("> La cantidad $" + objElementoArchivoAportacion.getAportacionPatrimonial() + " no cumple con los incrementos requeridos de Aportación " + nombreAportacionPatrimonial + " " + parametros.get("104") + "% del objElementoArchivoAportacion.getSueldo() ($" + inc + ")");
                     elementosConError.add(objElementoArchivoAportacion);
                     ear.cambiarEstatusYObservacionesVerificacionAportacion(cantidadNoValida, NegConstantes.SolicitudAportacion.ELEMENTO_ERROR, objElementoArchivoAportacion.getIdArchivo(), elementosConError);
                     return false;
                 }
+                 */
             }
-                
+
             if (objElementoArchivoAportacion.getAportacionPatrimonial() > maximo) {
                 String maximoAportar = "> Se excede el Máximo para Aportación 1A" + nombreAportacionPatrimonial + " ($" + parametros.get("101") + " Monto) con $" + objElementoArchivoAportacion.getAportacionPatrimonial();
                 errroresDatos.add("> Se excede el Máximo para Aportación 1A" + nombreAportacionPatrimonial + " ($" + parametros.get("101") + " Monto) con $" + objElementoArchivoAportacion.getAportacionPatrimonial());
@@ -277,7 +277,7 @@ public final class AportacionBatchListener implements Runnable {
                     String maximoAportar4 = "> Se excede el Máximo para Aportación 3" + nombreAportacionExtraordinaria + " (" + parametros.get("109") + "% del Salario) con $" + objElementoArchivoAportacion.getAportacionUniversitaria();
                     errroresDatos.add("> Se excede el Máximo para Aportación 3" + nombreAportacionExtraordinaria + " (" + parametros.get("109") + "% del Salario) con $" + objElementoArchivoAportacion.getAportacionUniversitaria());
                     elementosConError.add(objElementoArchivoAportacion);
-                    ear.cambiarEstatusYObservacionesVerificacionAportacion(maximoAportar4, NegConstantes.SolicitudAportacion.ARCHIVO_ERROR, objElementoArchivoAportacion.getIdArchivo(), elementosConError);
+                    ear.cambiarEstatusYObservacionesVerificacionAportacion(maximoAportar4, NegConstantes.SolicitudAportacion.ELEMENTO_ERROR, objElementoArchivoAportacion.getIdArchivo(), elementosConError);
 
                     return false;
                 }
@@ -285,7 +285,7 @@ public final class AportacionBatchListener implements Runnable {
                     String minimoAportar3 = "> Se esta bajo el Mínimo para Aportación 3" + nombreAportacionExtraordinaria + " (" + parametros.get("111") + "% del Salario) con $" + objElementoArchivoAportacion.getAportacionUniversitaria();
                     errroresDatos.add("> Se esta bajo el Mínimo para Aportación 3" + nombreAportacionExtraordinaria + " (" + parametros.get("111") + "% del Salario) con $" + objElementoArchivoAportacion.getAportacionUniversitaria());
                     elementosConError.add(objElementoArchivoAportacion);
-                    ear.cambiarEstatusYObservacionesVerificacionAportacion(minimoAportar3, NegConstantes.SolicitudAportacion.ARCHIVO_ERROR, objElementoArchivoAportacion.getIdArchivo(), elementosConError);
+                    ear.cambiarEstatusYObservacionesVerificacionAportacion(minimoAportar3, NegConstantes.SolicitudAportacion.ELEMENTO_ERROR, objElementoArchivoAportacion.getIdArchivo(), elementosConError);
                     return false;
                 }
             }
@@ -293,7 +293,7 @@ public final class AportacionBatchListener implements Runnable {
                 String maximoAportar3 = "> Se excede el Máximo para Aportación 3A" + nombreAportacionExtraordinaria + " ($" + parametros.get("110") + " Monto) con $" + objElementoArchivoAportacion.getAportacionUniversitaria();
                 errroresDatos.add("> Se excede el Máximo para Aportación 3A" + nombreAportacionExtraordinaria + " ($" + parametros.get("110") + " Monto) con $" + objElementoArchivoAportacion.getAportacionUniversitaria());
                 elementosConError.add(objElementoArchivoAportacion);
-                ear.cambiarEstatusYObservacionesVerificacionAportacion(maximoAportar3, NegConstantes.SolicitudAportacion.ARCHIVO_ERROR, objElementoArchivoAportacion.getIdArchivo(), elementosConError);
+                ear.cambiarEstatusYObservacionesVerificacionAportacion(maximoAportar3, NegConstantes.SolicitudAportacion.ELEMENTO_ERROR, objElementoArchivoAportacion.getIdArchivo(), elementosConError);
                 return false;
             }
 
@@ -301,14 +301,22 @@ public final class AportacionBatchListener implements Runnable {
                 String bajoAportacion = "> Se esta bajo el Mínimo para Aportación 3A" + nombreAportacionExtraordinaria + " ($" + parametros.get("112") + " Monto) con $" + objElementoArchivoAportacion.getAportacionUniversitaria();
                 errroresDatos.add("> Se esta bajo el Mínimo para Aportación 3A" + nombreAportacionExtraordinaria + " ($" + parametros.get("112") + " Monto) con $" + objElementoArchivoAportacion.getAportacionUniversitaria());
                 elementosConError.add(objElementoArchivoAportacion);
-                ear.cambiarEstatusYObservacionesVerificacionAportacion(bajoAportacion, NegConstantes.SolicitudAportacion.ARCHIVO_ERROR, objElementoArchivoAportacion.getIdArchivo(), elementosConError);
+                ear.cambiarEstatusYObservacionesVerificacionAportacion(bajoAportacion, NegConstantes.SolicitudAportacion.ELEMENTO_ERROR, objElementoArchivoAportacion.getIdArchivo(), elementosConError);
                 return false;
             }
 
             elementosValidados.add(objElementoArchivoAportacion);
 
-        } catch (Exception ex) {
-            Logger.getLogger(AportacionBatchListener.class).error("Error en el proceso de aportación por batch", ex);
+        } catch (Exception e) {
+            e.printStackTrace();
+            String observaciones = "> Ocurrió un error no identificado en el proceso de aportación" + e.getMessage();
+            errroresDatos.add(observaciones);
+            elementosConError.add(objElementoArchivoAportacion);
+            try {
+                ear.cambiarEstatusYObservacionesVerificacionAportacion(observaciones, NegConstantes.SolicitudAportacion.ELEMENTO_ERROR, objElementoArchivoAportacion.getIdArchivo(), elementosConError);
+            } catch (Exception e2) {
+                e2.printStackTrace();
+            }
             return false;
         }
         return true;

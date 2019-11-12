@@ -50,8 +50,10 @@
                         <TD BGCOLOR="#C9E0ED">
                             <select name="tipoArchivoAportacion">
                                 <option value="1" selected>Aportación</option>
+                                <!--
                                 <option value="2">Carga Inicial</option>
                                 <option value="3">Pagos</option>
+                                -->
                             </select>
                         </TD>
                     </TR>

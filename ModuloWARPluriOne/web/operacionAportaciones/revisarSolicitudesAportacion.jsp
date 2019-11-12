@@ -1,3 +1,4 @@
+<%@page import="sis.ser.AportacionBatchListener"%>
 <%@page import="sis.obj.ObjElementoArchivoAportacion"%>
 <%@page import="java.text.NumberFormat"%>
 <%@page import="java.text.DecimalFormat"%>
@@ -39,7 +40,7 @@
 <script src="../popcalendar.js" type="" ></script>
 <BR><BR>
 <CENTER>
-    <form method="POST" action="autorizarSolicitudesaportacionFAConBatch.jsp" name="apo">
+    <form method="POST" action="autorizarSolicitudesAportacionFA.jsp" name="apo">
         <INPUT type="hidden" value="aportacion" name="tipoSolicitud">
         <TABLE width="60%" BGCOLOR="#0089CF">
             <TR><TD CLASS="Subseccion">&nbsp;&nbsp;<B>REVISAR SOLICITUDES DE APORTACION</B></TD></TR>
@@ -83,15 +84,18 @@
                         ObjArchivoAportacion aportacionesValidadas = (ObjArchivoAportacion) mapAportaciones.get("" + NegConstantes.SolicitudAportacion.ELEMENTO_VALIDADO);
                         ObjArchivoAportacion aportacionesRealizadas = (ObjArchivoAportacion) mapAportaciones.get("" + NegConstantes.SolicitudAportacion.ELEMENTO_APORTADO);
                         ObjArchivoAportacion aportacionesError = (ObjArchivoAportacion) mapAportaciones.get("" + NegConstantes.SolicitudAportacion.ELEMENTO_ERROR);
+
+                        AportacionBatchListener ablai = new AportacionBatchListener();
+                        Thread t = new Thread(ablai);
+                        t.start();
                     %>
                     <TR>
                         <TD CLASS="campo" colspan="2" BGCOLOR="#C9E0ED">Estas aportaciones se encuentran en proceso.</TD>
                     </TR>
                     <%if (aportacionesPendientes != null && aportacionesPendientes.getNumRegistros() > 0) {
 
-                        int[] elementosAportados = ear.contarElementosAportados(objGrupo.getIdGrupo(), idArchivo);
-                        ObjArchivoAportacion sumaElementos
-                                = new sis.ejb.AccesoEJB().inicializaEjbAportacion().sumaTotalArchivoAportacion(objArchivoAportacion.getIdArchivo());
+                            int[] elementosAportados = ear.contarElementosAportados(objGrupo.getIdGrupo(), idArchivo);
+                            ObjArchivoAportacion sumaElementos = new sis.ejb.AccesoEJB().inicializaEjbAportacion().sumaTotalArchivoAportacion(objArchivoAportacion.getIdArchivo());
                     %>
                     <TR>
                         <TD CLASS="campo" BGCOLOR="#C9E0ED">Registros pendientes de revisión:</TD>
@@ -151,8 +155,7 @@
                     </TR>
                     <%if (aportacionesRealizadas != null && aportacionesRealizadas.getNumRegistros() > 0) {
                             int[] elementosAportados = ear.contarElementosAportadosAntesDeFecha(objGrupo.getIdGrupo(), idArchivo);
-                            ObjArchivoAportacion sumaElementos
-                                    = new sis.ejb.AccesoEJB().inicializaEjbAportacion().sumaTotalArchivoAportacion(objArchivoAportacion.getIdArchivo());
+                            ObjArchivoAportacion sumaElementos = new sis.ejb.AccesoEJB().inicializaEjbAportacion().sumaTotalArchivoAportacion(objArchivoAportacion.getIdArchivo());
                     %>
                     <TR>
                         <TD CLASS="campo" BGCOLOR="#C9E0ED">Numero de participantes nuevos:</TD>
@@ -202,12 +205,12 @@
                     <TR>
                         <TD CLASS="campo" colspan="2" BGCOLOR="#C9E0ED">&nbsp;</TD>
                     </TR>
-                    <%for(int i=0; i<elementosConError.size(); i++) {
-                        ObjElementoArchivoAportacion objElementoArchivoAportacion = (ObjElementoArchivoAportacion) elementosConError.get(i);%>
-                        <TR>
-                            <TD CLASS="campo" BGCOLOR="#C9E0ED"><%=objElementoArchivoAportacion.getIdParticipante()%></TD>
-                            <TD CLASS="campo" BGCOLOR="#C9E0ED"><%=objElementoArchivoAportacion.getObservaciones()%></TD>
-                        </TR>
+                    <%for (int i = 0; i < elementosConError.size(); i++) {
+                            ObjElementoArchivoAportacion objElementoArchivoAportacion = (ObjElementoArchivoAportacion) elementosConError.get(i);%>
+                    <TR>
+                        <TD CLASS="campo" BGCOLOR="#C9E0ED"><%=objElementoArchivoAportacion.getIdParticipante()%></TD>
+                        <TD CLASS="campo" BGCOLOR="#C9E0ED"><%=objElementoArchivoAportacion.getObservaciones()%></TD>
+                    </TR>
                     <%}%>
                     <TR>
                         <TD CLASS="campo" colspan="2" BGCOLOR="#C9E0ED">&nbsp;</TD>

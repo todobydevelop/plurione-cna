@@ -159,7 +159,7 @@
                         <TD colspan="2">&nbsp;</TD>
                     </TR>
                     <TR>
-                        <td colspan="2"><A HREF="../operacionAportaciones/aportarFA.jsp"><img id="botonAceptar" name="botonAceptar" src="../imagenes/botonAceptar.gif" border="0" alt=""/></A></td>
+                        <td colspan="2"><A HREF="../operacionAportaciones/aportacionFAConBatch.jsp"><img id="botonAceptar" name="botonAceptar" src="../imagenes/botonAceptar.gif" border="0" alt=""/></A></td>
                     </TR>
                     <%}%>
                 </TABLE>

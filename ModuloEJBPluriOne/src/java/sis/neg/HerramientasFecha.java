@@ -685,7 +685,7 @@ public class HerramientasFecha {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return gc2.getTime().getTime();
+        return gc2.getTime().getTime()+999l;
 
     }
 
@@ -1412,18 +1412,22 @@ public static long adicionaDiasHabilesAFinMes(long fechaLong, int dias) {
     }
 
     public static void main(String args[]) {
-        String cadena = "31/12/2017";
-        long result = HerramientasFecha.convierteCadenaCortaALong(cadena);
-        System.out.println("result="+result);
+//        String cadena = "31/12/2017";
+//        long result = HerramientasFecha.convierteCadenaCortaALong(cadena);
+//        System.out.println("result="+result);
+//        
+//        long fechaFinDia = sis.neg.HerramientasFecha.obtenFinDia(sis.neg.HerramientasFecha.convierteCadenaCortaALong("31/12/2017"));
+//        System.out.println("fechaFinDia="+fechaFinDia);
+//        
+//        long fechaFinDia2 = sis.neg.HerramientasFecha.obtenFinAnioAnterior(sis.neg.HerramientasFecha.convierteCadenaCortaALong("09/10/2018"));
+//        System.out.println("fechaFinDia2="+fechaFinDia2);
+//        
+//        String anioActual = sis.neg.HerramientasFecha.obtenerAnioActual("09/10/2018");
+//        System.out.println("anioActual="+anioActual);
         
-        long fechaFinDia = sis.neg.HerramientasFecha.obtenFinDia(sis.neg.HerramientasFecha.convierteCadenaCortaALong("31/12/2017"));
-        System.out.println("fechaFinDia="+fechaFinDia);
-        
-        long fechaFinDia2 = sis.neg.HerramientasFecha.obtenFinAnioAnterior(sis.neg.HerramientasFecha.convierteCadenaCortaALong("09/10/2018"));
-        System.out.println("fechaFinDia2="+fechaFinDia2);
-        
-        String anioActual = sis.neg.HerramientasFecha.obtenerAnioActual("09/10/2018");
-        System.out.println("anioActual="+anioActual);
+        long fechaUltimoMovimiento=1573538399093l;
+        System.out.println("fecha1 = "+fechaUltimoMovimiento);
+        System.out.println("fecha2 = "+HerramientasFecha.obtenFinDia(fechaUltimoMovimiento));
     }
 }
 

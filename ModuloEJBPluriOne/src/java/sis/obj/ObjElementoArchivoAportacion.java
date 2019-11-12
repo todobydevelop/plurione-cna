@@ -253,7 +253,7 @@ public class ObjElementoArchivoAportacion implements java.io.Serializable{
         datAportacionFA.setRFC(this.getRfc());
         datAportacionFA.setBanco(this.getBanco());
         datAportacionFA.setCurp(this.getRfc());//Revisar, porque la clase ObjElementoArchivoAportacion no tiene Curp 
-        datAportacionFA.setNumeroDeCuenta("0");//Revisar porque la clase ObjElementoArchivoAportacion no tiene Número de cuenta  //MODIFICACIONWL8 19/07/018
+        datAportacionFA.setNumeroDeCuenta("" + this.getSpei());//Se pone el mismo SPEI como número de cuenta,
         datAportacionFA.setClaveSpei("" + this.getSpei());
         datAportacionFA.setSueldo("" + this.getSueldo());
         datAportacionFA.setEmpresa(this.getAportacionPatrimonial());
@@ -261,6 +261,8 @@ public class ObjElementoArchivoAportacion implements java.io.Serializable{
         datAportacionFA.setAdicional(this.aportacionUniversitaria);
         datAportacionFA.setExtraordinaria(this.aportacionExtraordinaria);
         datAportacionFA.setVecSeguroBeneficiario(null);
+        datAportacionFA.setSalarioBruto(this.getSueldo());
+        datAportacionFA.setSalarioNeto(this.getSueldo());
         return datAportacionFA;
     }
 

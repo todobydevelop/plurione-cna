@@ -345,7 +345,7 @@ public class MbdBitacora extends Mbd {
 	 }
 
     public String obtenerVersion(){
-        return "Revision 20190924";
+        return "Revision 20191114";
     }
     
     public String obtenerVersionBD() throws NamingException, SQLException, RemoteException {

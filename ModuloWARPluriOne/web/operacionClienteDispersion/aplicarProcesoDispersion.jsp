@@ -75,13 +75,30 @@ System.out.println("conComision : " + conComision);
             aplicaDisperion = new sis.ejb.AccesoEJB().inicializaEjbLiquidaciones().aplicarDispersiones2(lista, montoPrestamo, conComision, idGrupo, 1, tipoLiq, tipo);
         } catch (Exception e) {
             errorInsertarDatos = true;
+        e.printStackTrace();
         }
-        if (!errorInsertarDatos) {
 
-            String folio = (String) aplicaDisperion.get("folio");
-            String password = (String) aplicaDisperion.get("password");
+    String folio = "SIN FOLIO";
+    String password = "NO HAY PASSWORD";
+    String strMonto = "";
+    
+    String msgError = "";
+    
+    if(aplicaDisperion!=null){
+        folio = (String)aplicaDisperion.get("folio");
+        password = (String)aplicaDisperion.get("password");
+        strMonto = (String)aplicaDisperion.get("monto");
+        
+        if(folio==null){
+            errorInsertarDatos = true;
+            msgError = "No se gener&oacute; folio. Imposible generar la carta.";
+        }
+    }else{
+            errorInsertarDatos = true;
+            msgError = "No se termin&oacute; el proceso de dispersi&oacute;n. Imposible generar la carta.";
+    }
 
-            String strMonto = (String) aplicaDisperion.get("monto");
+    if(!errorInsertarDatos){
             double monto = strMonto != null ? Double.parseDouble(strMonto) : 0;
 
             if (tipo.equals("0")) {
@@ -137,6 +154,7 @@ System.out.println("conComision : " + conComision);
         <CENTER>
             <TABLE CELLSPACING="2" CELLPADDING="1" BORDER="0" WIDTH="90%">
                 <TR><TD CLASS="instruccion" BGCOLOR="#C9E0ED">Ocurri&oacute; un Error al aplicar la dispersi&oacute;n, verificar que el contrato sea válido.</TD></TR>
+                <TR><TD CLASS="instruccion" BGCOLOR="#C9E0ED"><%=msgError%></TD></TR>
                 <%if(usuario==null){%><TR><TD CLASS="instruccion" BGCOLOR="#C9E0ED">No se han definido ejecutivos para esta empresa.</TD></TR><%}%>
                 <TR><TD align="center"><a href="validacionCifras.jsp?plan=<%=planUtilizado%>&tipo=<%=tipo%>&operacion=<%=operacion%>"><img alt="" src="../imagenes/botonRegresar.gif" border="0"/></a></TD></TR>
             </TABLE>

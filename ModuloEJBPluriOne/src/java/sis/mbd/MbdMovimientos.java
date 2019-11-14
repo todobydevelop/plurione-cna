@@ -1966,7 +1966,7 @@ public class MbdMovimientos extends Mbd {
 		getConexion();
         stmt = conn.createStatement();
 		rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+				"SELECT SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante = " + idParticipante + " AND " +
 				"participantes.idGrupo = " + idGrupo + " AND " +

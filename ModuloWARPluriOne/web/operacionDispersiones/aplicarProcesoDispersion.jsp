@@ -64,17 +64,33 @@ if(operacion.equals("0")){
     String montoPrestamo[] =(String[]) session.getAttribute("montoPrestamo");
 
     try{
-        aplicaDisperion = new sis.ejb.AccesoEJB().inicializaEjbLiquidaciones().aplicarDispersiones2(lista,montoPrestamo, conComision, idGrupo, 1,tipoLiq);
+            aplicaDisperion = new sis.ejb.AccesoEJB().inicializaEjbLiquidaciones().aplicarDispersiones2(lista, montoPrestamo, conComision, idGrupo, 1, tipoLiq, tipo);
     }catch (Exception e){
         errorInsertarDatos = true;
     }
 
+    String folio = "SIN FOLIO";
+    String password = "NO HAY PASSWORD";
+    String strMonto = "";
+    
+    String msgError = "";
+    
+    if(aplicaDisperion!=null){
+        folio = (String)aplicaDisperion.get("folio");
+        password = (String)aplicaDisperion.get("password");
+        strMonto = (String)aplicaDisperion.get("monto");
+        
+        if(folio==null){
+            errorInsertarDatos = true;
+            msgError = "No se gener&oacute; folio. Imposible generar la carta.";
+        }
+    }else{
+            errorInsertarDatos = true;
+            msgError = "No se termin&oacute; el proceso de dispersi&oacute;n. Imposible generar la carta.";
+    }
+
     if(!errorInsertarDatos){
-
-    String folio = (String)aplicaDisperion.get("folio");
-    String password = (String)aplicaDisperion.get("password");
-
-    double monto = Double.parseDouble((String)aplicaDisperion.get("monto"));
+            double monto = strMonto != null ? Double.parseDouble(strMonto) : 0;
     if(tipo.equals("0")){
         cad = new NegInformacionMail().completaInformacionMailDispersiones(objGrupo.getNombre(), folio, password, (""+(numParticipantes-1)), monto, parametros);
     }else{
@@ -111,6 +127,7 @@ response.sendRedirect("/"+sis.neg.NegConstantes.CONTEXTO_PUBLICO+"/operacionDisp
 			<CENTER>
 			<TABLE CELLSPACING="2" CELLPADDING="1" BORDER="0" WIDTH="90%">
                             <TR><TD CLASS="instruccion" BGCOLOR="#C9E0ED">Ocurri&oacute; un Error al aplicar la dispersi&oacute;n, verificar que el contrato sea válido.</TD></TR>
+                            <TR><TD CLASS="instruccion" BGCOLOR="#C9E0ED"><%=msgError%></TD></TR>
 				<TR><TD align="center"><a href="validacionCifras.jsp?plan=<%=plan%>&tipo=<%=tipo%>&operacion=<%=operacion%>"><img alt="" src="../imagenes/botonRegresar.gif" border="0"/></a></TD></TR>
 			</TABLE>
 			</CENTER>

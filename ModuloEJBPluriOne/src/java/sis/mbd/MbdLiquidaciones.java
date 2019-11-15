@@ -46,7 +46,10 @@ public class MbdLiquidaciones extends Mbd {
         stmt = conn.createStatement();
 
         try {
-            stmt.executeUpdate("UPDATE cuentas SET estatus = '" + tipoLiquidacion + "' WHERE idCuenta = " + idCuenta);
+            ps = conn.prepareStatement("UPDATE cuentas SET estatus = ? WHERE idCuenta = ?");
+            ps.setString(1, ""+tipoLiquidacion);
+            ps.setInt(2, idCuenta);
+            ps.executeUpdate();
 
             //Se elimino, porque esto no va con seguro de vida - No hay regla que lo especifique -
             //if(((String)parametros.get("59")).equals("3")|((String)parametros.get("59")).equals("6")){
@@ -136,7 +139,10 @@ public class MbdLiquidaciones extends Mbd {
         stmt = conn.createStatement();
 
         try {
-            stmt.executeUpdate("UPDATE cuentas SET estatus = '" + tipoLiquidacion + "' WHERE idCuenta = " + idCuenta);
+            ps = conn.prepareStatement("UPDATE cuentas SET estatus = ? WHERE idCuenta = ?");
+            ps.setString(1, ""+tipoLiquidacion);
+            ps.setInt(2, idCuenta);
+            ps.executeUpdate();
             //	if(comision>0.0){
             //		insertaMovimiento(stmt, fecha.getTime(), idCuenta,idMovTransito, monto, monto); // Pone el monto en la cuenta de transito
             //	}
@@ -190,8 +196,10 @@ public class MbdLiquidaciones extends Mbd {
         getConexion();
         stmt = conn.createStatement();
         try {
-            rst = stmt.executeQuery("SELECT fecha from movimientos where idCuenta=" + idCuenta + " and tipo='1014'"
+            ps = conn.prepareStatement("SELECT fecha from movimientos where idCuenta=? and tipo='1014'"
                     + " AND estadoDeRegistro = 1");
+            ps.setInt(1, idCuenta);
+            rst = ps.executeQuery(); 
             if (rst.next()) {
                 return rst.getLong(1);
             }
@@ -219,14 +227,17 @@ public class MbdLiquidaciones extends Mbd {
         }
 
         try {
-            rst = stmt.executeQuery("SELECT SUM(movimientos.monto) from participantes,cuentas,movimientos WHERE"
-                    + " participantes.idGrupo = " + idEmpresa
-                    + " AND participantes.estadoDeRegistro = 1"
+            ps = conn.prepareStatement("SELECT SUM(movimientos.monto) from participantes,cuentas,movimientos WHERE"
+                    + " participantes.idGrupo = ? AND participantes.estadoDeRegistro = 1"
                     + " AND participantes.idParticipante = cuentas.idParticipante"
                     + " AND cuentas.estadoDeRegistro = 1"
-                    + " AND (movimientos.tipo = '" + idMovTransito + "' OR movimientos.tipo = '" + intMovTransito + "')"
+                    + " AND (movimientos.tipo = ? OR movimientos.tipo = ?)"
                     + " AND movimientos.estadoDeRegistro = 1"
                     + " AND movimientos.idCuenta = cuentas.idCuenta");
+            ps.setInt(1, idEmpresa);
+            ps.setInt(2, idMovTransito);
+            ps.setInt(3, intMovTransito);
+            rst = ps.executeQuery();
             if (rst.next()) {
                 return rst.getDouble(1);
             }
@@ -257,18 +268,19 @@ public class MbdLiquidaciones extends Mbd {
 
         try {
 
-            rst = stmt.executeQuery("SELECT participantes.claveParticipante, participantes.nombreParticipante, movimientos.fecha, movimientos.monto, cuentas.idCuenta "
+            ps = conn.prepareStatement("SELECT participantes.claveParticipante, participantes.nombreParticipante, movimientos.fecha, movimientos.monto, cuentas.idCuenta "
                     + "FROM participantes,cuentas,movimientos WHERE"
-                    + " participantes.idGrupo = " + idEmpresa
-                    + " AND participantes.estadoDeRegistro = 1"
+                    + " participantes.idGrupo = ? AND participantes.estadoDeRegistro = 1"
                     + " AND participantes.idParticipante = cuentas.idParticipante"
-                    + " AND movimientos.tipo = '" + idMovTransito + "'"
+                    + " AND movimientos.tipo = ?"
                     + " AND movimientos.monto<>0"
                     + " AND movimientos.estadoDeRegistro = 1"
                     + " AND cuentas.idCuenta = movimientos.idCuenta"
                     + " AND cuentas.estadoDeRegistro = 1"
                     + " ORDER BY movimientos.fecha DESC");
-
+            ps.setInt(1, idEmpresa);
+            ps.setInt(2, idMovTransito);
+            rst = ps.executeQuery();
 
             while (rst.next()) {
                 valores = new String[5];
@@ -302,7 +314,11 @@ public class MbdLiquidaciones extends Mbd {
         }
 
         try {
-            stmt.executeUpdate("UPDATE movimientos SET monto = 0, saldo = 0 WHERE (tipo = '" + idMovTransito + "' OR tipo = '" + intMovTransito + "') AND idCuenta = '" + cuenta + "'");
+            ps = conn.prepareStatement("UPDATE movimientos SET monto = 0, saldo = 0 WHERE (tipo = ? OR tipo = ?) AND idCuenta = ?");
+            ps.setInt(1, idMovTransito);
+            ps.setInt(2, intMovTransito);
+            ps.setInt(3, cuenta);
+            ps.executeUpdate();
         } catch (Exception e) {
             e.printStackTrace();
             System.out.println("Error Consulta : " + consultaSQL);
@@ -313,26 +329,29 @@ public class MbdLiquidaciones extends Mbd {
     }
 
     private void insertaMovimiento(Statement stmt, long fecha, int idCuenta, int idTipoMovimiento, double monto, String saldo) throws SQLException {
-        stmt.executeUpdate("INSERT INTO movimientos (fecha, idCuenta, tipo, monto, saldo,estadoDeRegistro,fechaAplicacion) VALUES"
-                + " ( '" + fecha + "',"
-                + "'" + idCuenta + "',"
-                + "'" + idTipoMovimiento + "',"
-                + "'" + monto + "',"
-                + "'0',1," + sis.neg.HerramientasFecha.obtenFechaRegistro(new java.util.Date().getTime()) + ")");
-
+        ps = conn.prepareStatement("INSERT INTO movimientos (fecha, idCuenta, tipo, monto, saldo,estadoDeRegistro,fechaAplicacion)"
+                + " VALUES ( ?,?,?,?,'0',1,?)");
+        ps.setLong(1, fecha);
+        ps.setInt(2, idCuenta);
+        ps.setInt(3, idTipoMovimiento);
+        ps.setDouble(4, monto);
+        ps.setLong(5, sis.neg.HerramientasFecha.obtenFechaRegistro(new java.util.Date().getTime()));
+        ps.executeUpdate();
     }
 
     public void insertaMovimientoLquidacionInteres(long fecha, int idCuenta, int idTipoMovimiento, String monto, String saldo) throws SQLException {
         try {
             getConexion();
             stmt = conn.createStatement();
-            stmt.executeUpdate(
-                    "INSERT INTO movimientos (fecha, idCuenta, tipo, monto, saldo, estadoDeRegistro,fechaAplicacion) VALUES"
-                    + " ( '" + fecha + "',"
-                    + "'" + idCuenta + "',"
-                    + "'" + idTipoMovimiento + "',"
-                    + "'" + monto + "',"
-                    + "'0',1," + sis.neg.HerramientasFecha.obtenFechaRegistro(new java.util.Date().getTime()) + ")");
+            ps = conn.prepareStatement(
+                    "INSERT INTO movimientos (fecha, idCuenta, tipo, monto, saldo, estadoDeRegistro,fechaAplicacion)"
+                + " VALUES ( ?,?,?,?,'0',1,?)");
+        ps.setLong(1, fecha);
+        ps.setInt(2, idCuenta);
+        ps.setInt(3, idTipoMovimiento);
+        ps.setString(4, monto);
+        ps.setLong(5, sis.neg.HerramientasFecha.obtenFechaRegistro(new java.util.Date().getTime()));
+        ps.executeUpdate();
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
@@ -346,7 +365,6 @@ public class MbdLiquidaciones extends Mbd {
         long hoy = new java.util.Date().getTime();
         try {
             getConexion();
-            stmt = conn.createStatement();
 
             Hashtable parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(idGrupo);
             String numContrato = (String) parametros.get("7");
@@ -365,28 +383,23 @@ public class MbdLiquidaciones extends Mbd {
             sis.ejb.EjbParticipantesRemote epr = new sis.ejb.AccesoEJB().inicializaEjbParticipantes();
 
             //Se obtiene el Folio para la dispersión actual
-            //rst = stmt.executeQuery("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
-            rst = stmt.executeQuery("select FONDOS.SQ01_FAHO_DISP_FOLIO.NEXTVAL FROM DUAL");
+            //- rst = ps.executeQuery(); ps.prepareStatement("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
+            ps = conn.prepareStatement("select FONDOS.SQ01_FAHO_DISP_FOLIO.NEXTVAL FROM DUAL");
+            rst = ps.executeQuery();
             if (rst.next()) {
                 folio = rst.getInt(1);
             }
             if (folio > 1) {
                 resultados.put("folio", String.valueOf(folio));
 
-                stmt.executeUpdate("INSERT INTO FAHO_DISP_FOLIO VALUES(" + folio + ",1)");
+                ps = conn.prepareStatement("INSERT INTO FAHO_DISP_FOLIO VALUES(?,1)");
+                ps.setInt(1, folio);
+                ps.executeUpdate();
 
                 String contrasenia = sis.neg.NegPassword.getPassword(16);
                 resultados.put("password", contrasenia);
                 
                 if (lista != null) {
-
-                    ps = conn.prepareStatement("INSERT INTO FAHO_DISP_DETALLE (FOLIO,REF_NUM_CONTRATO,NOM_BENEFICIARIO,IMP_DISPERSION,CLABE_CUENTA,ID_BANCO,SIT_DETALLE) VALUES( "
-                            + " ?, "
-                            + " ENCRYPTION.encrypt(?,?), "
-                            + " ENCRYPTION.encrypt(?,?), "
-                            + " ENCRYPTION.encrypt(?,?), "
-                            + " ENCRYPTION.encrypt(?,?), "
-                            + " ENCRYPTION.encrypt(?,?),?)");
 
                     int limite = lista.length - 1;
                     int id = 0;
@@ -415,34 +428,57 @@ public class MbdLiquidaciones extends Mbd {
                         //El siguiente if es para realizar el movimiento correspondiente a cada participante que se le realiza la dispersión
 
                         if (tipo.equals("0")) { // Si es liquidación
-                            stmt.executeUpdate("INSERT INTO movimientosDispersion VALUES(" + hoy + ",(SELECT c.idcuenta FROM cuentas c, participantes p "
+                            ps = conn.prepareStatement("INSERT INTO movimientosDispersion VALUES(?,(SELECT c.idcuenta FROM cuentas c, participantes p "
                                     + "WHERE c.idparticipante=p.idparticipante "
-                                    + "AND p.idparticipante=" + Integer.parseInt((String) lista[id]) + "),1014," + montoMovimiento + ",10,1)"); //1014 es el tipo Liquidación Fondo de Ahorro. El 10 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión
+                                    + "AND p.idparticipante=?),1014,?,10,1)"); //1014 es el tipo Liquidación Fondo de Ahorro. El 10 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión
+                            ps.setLong(1, hoy);
+                            ps.setInt(2, Integer.parseInt((String) lista[id]));
+                            ps.setDouble(3, montoMovimiento);
+                            ps.executeUpdate();
                             if (parametros.get("146").equals("Si")) { //Se cobrará comisión
-                                stmt.executeUpdate("INSERT INTO movimientosDispersion VALUES(" + hoy + ",(SELECT c.idcuenta FROM cuentas c, participantes p "
+                                ps = conn.prepareStatement("INSERT INTO movimientosDispersion VALUES(?,(SELECT c.idcuenta FROM cuentas c, participantes p "
                                         + "WHERE c.idparticipante=p.idparticipante "
-                                        + "AND p.idparticipante=" + Integer.parseInt((String) lista[id]) + "),1033," + parametros.get("147") + ",10,1)"); //1033 es el tipo Comisión por Liquidación. El 10 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión. El parámetro 147 es el monto de la comisión por liquidación
+                                        + "AND p.idparticipante=?),1033,?,10,1)"); //1033 es el tipo Comisión por Liquidación. El 10 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión. El parámetro 147 es el monto de la comisión por liquidación
+                                ps.setLong(1, hoy);
+                                ps.setInt(2, Integer.parseInt((String) lista[id]));
+                                ps.setString(3, (String)parametros.get("147"));
+                                ps.executeUpdate();
                             }
                         } else if (tipo.equals("1")) { // Si es préstamo
-                            stmt.executeUpdate("INSERT INTO movimientosDispersion VALUES(" + hoy + ",(SELECT c.idcuenta FROM cuentas c, participantes p "
+                            ps = conn.prepareStatement("INSERT INTO movimientosDispersion VALUES(?,(SELECT c.idcuenta FROM cuentas c, participantes p "
                                     + "WHERE c.idparticipante=p.idparticipante "
-                                    + "AND p.idparticipante=" + Integer.parseInt((String) lista[id]) + "),1007," + montoMovimiento + ",11,1)"); //1007 es el tipo Préstamo. El 11 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión
+                                    + "AND p.idparticipante=?),1007,?,11,1)"); //1007 es el tipo Préstamo. El 11 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión
+                            ps.setLong(1, hoy);
+                            ps.setInt(2, Integer.parseInt((String) lista[id]));
+                            ps.setDouble(3, montoMovimiento);
+                            ps.executeUpdate();
                         }
 
                     }
                     id = 0;
 
-                    String consulta = "INSERT INTO FAHO_DISP_ENCABEZADO (FOLIO,F_OPERACION,REF_NUM_CONTRATO,CVE_USUARIO,IMP_TOTAL,NUM_REGISTROS,SIT_DISPERSION) VALUES("
-                            + folio + ","
-                            + " to_date('" + sis.neg.HerramientasFecha.fechaDiaMesAnio(new java.util.Date()) + "','dd/mm/yyyy'),"
-                            + "'" + numContrato + "',"
-                            + "'" + String.valueOf(idUsuario) + "',"
-                            + "ENCRYPTION.encrypt('" + sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(String.valueOf(acumulado), 32, ' ', false) + "','" + contrasenia + "'),"
-                            + "ENCRYPTION.encrypt('" + sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(String.valueOf(limite), 8, ' ', false) + "','" + contrasenia + "'),"
-                            + "'PE')";
+                    ps = conn.prepareStatement("INSERT INTO FAHO_DISP_ENCABEZADO (FOLIO,F_OPERACION,REF_NUM_CONTRATO,CVE_USUARIO,IMP_TOTAL,NUM_REGISTROS,SIT_DISPERSION) VALUES(?,"
+                            + "?,?,?,"
+                            + "ENCRYPTION.encrypt(?,?),"
+                            + "ENCRYPTION.encrypt(?,?),"
+                            + "'PE')");
+                    ps.setInt(1, folio);
+                    ps.setDate(2, new java.sql.Date(System.currentTimeMillis()));
+                    ps.setString(3, numContrato);
+                    ps.setString(4, String.valueOf(idUsuario));
+                    ps.setString(5, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(String.valueOf(acumulado), 32, ' ', false));
+                    ps.setString(6, contrasenia);
+                    ps.setString(7, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(String.valueOf(limite), 8, ' ', false));
+                    ps.setString(8, contrasenia);
+                    ps.executeUpdate();
 
-                    stmt.executeUpdate(consulta);
-
+                    ps = conn.prepareStatement("INSERT INTO FAHO_DISP_DETALLE (FOLIO,REF_NUM_CONTRATO,NOM_BENEFICIARIO,IMP_DISPERSION,CLABE_CUENTA,ID_BANCO,SIT_DETALLE) VALUES( "
+                            + " ?, "
+                            + " ENCRYPTION.encrypt(?,?), "
+                            + " ENCRYPTION.encrypt(?,?), "
+                            + " ENCRYPTION.encrypt(?,?), "
+                            + " ENCRYPTION.encrypt(?,?), "
+                            + " ENCRYPTION.encrypt(?,?),?)");
                     for (int i = 0; i < limite; i++) {
                         id++;
                         ObjSaldosMovimientosFA objSaldosMovimientosFA = emr.obtenSaldosParticipanteFA(Integer.parseInt((String) lista[id]), idGrupo);

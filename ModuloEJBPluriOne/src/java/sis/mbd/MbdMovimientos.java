@@ -1964,18 +1964,19 @@ public class MbdMovimientos extends Mbd {
 		try {
 
 		getConexion();
-        stmt = conn.createStatement();
-		rst = stmt.executeQuery(
+                ps = conn.prepareStatement(
 				"SELECT SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
-				"participantes.idParticipante = " + idParticipante + " AND " +
-				"participantes.idGrupo = " + idGrupo + " AND " +
+				"participantes.idParticipante = ? AND " +
+				"participantes.idGrupo = ? AND " +
 				"cuentas.idParticipante= participantes.idParticipante AND " +
 				"(cuentas.estatus='1' OR cuentas.estatus='0' OR cuentas.estatus='312') AND " +
 				"cuentas.estadoDeRegistro = 1 AND " +
 				"movimientos.idCuenta=cuentas.idCuenta " +
 				"AND movimientos.estadoDeRegistro = 1 GROUP BY movimientos.tipo");
-
+                ps.setInt(1, idParticipante);
+                ps.setInt(2, idGrupo);
+                rst = ps.executeQuery();
         while(rst.next()){
                 tipo = rst.getInt("tipo");
 				if(tipo == NegConstantes.movimientosFA.APORTACION_EMPRESA){

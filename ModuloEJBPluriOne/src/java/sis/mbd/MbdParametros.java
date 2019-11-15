@@ -355,11 +355,12 @@ public class MbdParametros extends Mbd {
 
     public Hashtable obtenerParametrosDeGrupo(int idGrupo) throws SQLException, NamingException {
         getConexion();
-        stmt = conn.createStatement();
 
         Hashtable parametros = new Hashtable();
         try {
-            rst = stmt.executeQuery("SELECT idTipoParametroComercial, valor FROM parametrosComerciales WHERE estadoDeRegistro = 1 AND idGrupo = " + idGrupo);
+            ps = conn.prepareStatement("SELECT idTipoParametroComercial, valor FROM parametrosComerciales WHERE estadoDeRegistro = 1 AND idGrupo = ?");
+            ps.setInt(1, idGrupo);
+            rst = ps.executeQuery();
             while (rst.next()) {
                 parametros.put(rst.getString(1), rst.getString(2));
             }

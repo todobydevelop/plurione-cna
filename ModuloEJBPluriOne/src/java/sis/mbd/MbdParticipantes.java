@@ -22,9 +22,11 @@ public class MbdParticipantes extends Mbd {
 
 		ObjParticipante objParticipante = null;
 		try {
-			rst = stmt.executeQuery("SELECT p.idGrupo,p.idParticipante,p.claveParticipante,p.nombreParticipante,p.rfc,p.loginParticipante,p.passwordParticipante,p.fechaDeIngreso,p.idStatus,p.salarioBruto,p.salarioNeto,p.passwordOriginal,p.clabe,p.spei,c.idCuenta " +
-									"FROM participantes p, cuentas c WHERE p.estadoDeRegistro = 1 AND p.idParticipante = " + idParticipante +
-                                                                        " AND  p.idParticipante = c.idParticipante AND c.estadoDeRegistro = 1");
+                    ps = conn.prepareStatement("SELECT p.idGrupo,p.idParticipante,p.claveParticipante,p.nombreParticipante,p.rfc,p.loginParticipante,p.passwordParticipante,p.fechaDeIngreso,p.idStatus,p.salarioBruto,p.salarioNeto,p.passwordOriginal,p.clabe,p.spei,c.idCuenta " +
+                                                "FROM participantes p, cuentas c WHERE p.estadoDeRegistro = 1 AND p.idParticipante = ?" +
+                                                " AND  p.idParticipante = c.idParticipante AND c.estadoDeRegistro = 1");
+                    ps.setInt(1, idParticipante);
+                    rst = ps.executeQuery();
 			if (rst.next()) {
 				objParticipante = new ObjParticipante();
 				objParticipante.setIdGrupo(rst.getInt(1));
@@ -3884,12 +3886,14 @@ return administradores;
         try {
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT i.idParticipante,i.id_tipo, i.valor "
+            ps = conn.prepareStatement("SELECT i.idParticipante,i.id_tipo, i.valor "
                     + " FROM informacionparticipantes i,participantes p "
                     + " WHERE i.estadoDeRegistro = 1 "
                     + " AND i.idparticipante=p.idparticipante "
-                    + " AND p.idParticipante = " + idParticipante
+                    + " AND p.idParticipante = ?"
                     + " AND p.estadoderegistro=1");
+            ps.setInt(1, idParticipante);
+            rst = ps.executeQuery();
 
             while (rst.next()) {
                 if (rst.getInt("ID_TIPO") == 1) {

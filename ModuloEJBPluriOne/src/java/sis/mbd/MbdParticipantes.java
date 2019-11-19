@@ -2301,13 +2301,16 @@ public class MbdParticipantes extends Mbd {
 		Hashtable resultado = new Hashtable();
 		ObjParticipante objParticipante = null;
 		try {
-			rst = stmt.executeQuery("SELECT participantes.idGrupo, participantes.idParticipante, participantes.claveParticipante, participantes.nombreParticipante, participantes.rfc, participantes.loginParticipante, participantes.passwordParticipante, participantes.fechaDeIngreso, participantes.idStatus, participantes.salarioBruto, participantes.salarioNeto, participantes.spei, cuentas.idCuenta " +
+                    ps = conn.prepareStatement("SELECT participantes.idGrupo, participantes.idParticipante, participantes.claveParticipante, participantes.nombreParticipante, participantes.rfc, participantes.loginParticipante, participantes.passwordParticipante, participantes.fechaDeIngreso, participantes.idStatus, participantes.salarioBruto, participantes.salarioNeto, participantes.spei, cuentas.idCuenta " +
 									"FROM participantes,cuentas WHERE " +
 									"participantes.estadoDeRegistro = 1 AND " +
-									"participantes.idGrupo = " + idGrupo +
+									"participantes.idGrupo = ?"+
 									" AND participantes.idParticipante=cuentas.idParticipante" +
-									" AND cuentas.plan=" + plan +
+									" AND cuentas.plan=?"+
 									" AND cuentas.estatus IN(" + estatus + ") AND cuentas.estadoDeRegistro = 1 ORDER BY participantes.nombreParticipante ASC");
+                    ps.setInt(1,idGrupo);
+                    ps.setString(2,plan);
+                    rst = ps.executeQuery();
 			while (rst.next()) {
 				objParticipante = new ObjParticipante();
 				objParticipante.setIdGrupo(rst.getInt(1));
@@ -2324,7 +2327,6 @@ public class MbdParticipantes extends Mbd {
                                 objParticipante.setSpei(rst.getString(12));
                                 objParticipante.setIdCuenta(rst.getInt("idCuenta"));
 				resultado.put(""+ objParticipante.getClave(), objParticipante);
-                                System.out.println("***ELEMENTOS DE traerTodosLosParticipantesDeUnGrupo "+objParticipante.getClave());
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -2816,13 +2818,16 @@ return administradores;
 
 		int numero = 0;
 		try {
-			rst = stmt.executeQuery("SELECT /*+ index(cuentas ind01_cuentas) */ COUNT(participantes.idParticipante) FROM participantes,cuentas WHERE " +
+                    ps = conn.prepareStatement("SELECT COUNT(participantes.idParticipante) FROM participantes,cuentas WHERE " +
 									"participantes.estadoDeRegistro = 1 AND " +
 									"participantes.idParticipante=cuentas.idParticipante AND " +
-									"participantes.idGrupo=" + idGrupo + " AND " +
-									"cuentas.plan=" + plan +
+									"participantes.idGrupo=? AND " +
+									"cuentas.plan=?" +
                                                                         " AND cuentas.estatus = " + sis.neg.NegConstantes.EstatusParticipantes.idsParticipantesActivos +
 									" AND cuentas.estadoDeRegistro = 1");
+                    ps.setInt(1, idGrupo);
+                    ps.setString(numero, plan);
+			rst = ps.executeQuery();
 			if(rst.next()){
 				numero = rst.getInt(1);
 			}

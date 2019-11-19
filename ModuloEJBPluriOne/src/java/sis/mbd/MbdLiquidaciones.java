@@ -363,6 +363,7 @@ public class MbdLiquidaciones extends Mbd {
     public Hashtable aplicarDispersiones2(String lista[], String monto[], String conComision, int idGrupo, int idUsuario, String tipoLiq, String tipo) throws Exception {
         Hashtable resultados = new Hashtable();
         long hoy = new java.util.Date().getTime();
+        String error = "";
         try {
             getConexion();
 
@@ -404,9 +405,11 @@ public class MbdLiquidaciones extends Mbd {
                     int limite = lista.length - 1;
                     int id = 0;
 
+                    error = "Insertando movimientosDispersion";
                     double montoMovimiento = 0.0; //Servirá para registrar los movimientos correspondientes (liquidación o préstamo) en la tabla movimientos
                     for (int i = 0; i < limite; i++) {
                         id++;
+                        error = "obteniendo saldos de participante "+((String) lista[id]);
                         ObjSaldosMovimientosFA objSaldosMovimientosFA = emr.obtenSaldosParticipanteFA(Integer.parseInt((String) lista[id]), idGrupo);
                         if (null != monto) {
                             if (((String) parametros.get("160")).equals("Si")) {
@@ -425,8 +428,9 @@ public class MbdLiquidaciones extends Mbd {
                                 montoMovimiento = ((double) objSaldosMovimientosFA.getSaldoSinIntereses() - comsion - objSaldosMovimientosFA.aportacionExtraordinaria - objSaldosMovimientosFA.intAportacionExtraordinaria + objSaldosMovimientosFA.retiroExtraordinarias);
                             }
                         }
+                        
+                        error = "Insertando movimientosDispersion "+((String) lista[id]);
                         //El siguiente if es para realizar el movimiento correspondiente a cada participante que se le realiza la dispersión
-
                         if (tipo.equals("0")) { // Si es liquidación
                             ps = conn.prepareStatement("INSERT INTO movimientosDispersion VALUES(?,(SELECT c.idcuenta FROM cuentas c, participantes p "
                                     + "WHERE c.idparticipante=p.idparticipante "
@@ -456,6 +460,8 @@ public class MbdLiquidaciones extends Mbd {
 
                     }
                     id = 0;
+                    
+                    error = "Insertando informacion de encabezado de dispersi&oacuten.";
 
                     ps = conn.prepareStatement("INSERT INTO FAHO_DISP_ENCABEZADO (FOLIO,F_OPERACION,REF_NUM_CONTRATO,CVE_USUARIO,IMP_TOTAL,NUM_REGISTROS,SIT_DISPERSION) VALUES(?,"
                             + "?,?,?,"
@@ -471,6 +477,8 @@ public class MbdLiquidaciones extends Mbd {
                     ps.setString(7, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(String.valueOf(limite), 8, ' ', false));
                     ps.setString(8, contrasenia);
                     ps.executeUpdate();
+
+                    error = "Insertando detalle de dispersi&oacuten.";
 
                     ps = conn.prepareStatement("INSERT INTO FAHO_DISP_DETALLE (FOLIO,REF_NUM_CONTRATO,NOM_BENEFICIARIO,IMP_DISPERSION,CLABE_CUENTA,ID_BANCO,SIT_DETALLE) VALUES( "
                             + " ?, "
@@ -526,14 +534,24 @@ public class MbdLiquidaciones extends Mbd {
 
                         ps.addBatch();
                     }
-
+                    
+                    error = "Ejecutando el conjunto de dispersiones con detalle.";
+                    
                     ps.executeBatch();
+                    
+                    error = "Limpiando par&aacute;ametros del batch.";
+                    
                     ps.clearParameters();
+                    error = "";
+                }else{//Fin de la validación de la lista va vacía
+                    error = "La lista de participantes va vacía";
                 }
-            }//Fin del if si teiene folio
-
+            }else{//Fin del if si teiene folio
+                error = "No se generó el folio";
+            }
 //            resultados.put("folio", String.valueOf(folio));
 //            resultados.put("password", contrasenia);
+            resultados.put("error", error);
             resultados.put("monto", String.valueOf(acumulado));
 
         } catch (Exception e) {

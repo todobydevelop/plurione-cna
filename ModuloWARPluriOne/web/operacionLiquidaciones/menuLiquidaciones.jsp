@@ -42,6 +42,8 @@ if(error==null){
 				<%if(objGrupo != null){%>
 					<TR><TD BGCOLOR="#C9E0ED"><A CLASS="lista" HREF="../operacionLiquidaciones/liquidacion.jsp?plan=<%=plan%>">Herramienta de Liquidaciones</A></TD></TR>
 					<TR><TD BGCOLOR="#C9E0ED"><A CLASS="lista" HREF="../operacionLiquidaciones/solicitarPorCSV.jsp?plan=<%=plan%>">Archivo CSV</A></TD></TR>
+					<TR><TD BGCOLOR="#C9E0ED">&nbsp;</TD></TR>
+					<TR><TD BGCOLOR="#C9E0ED"><A CLASS="lista" HREF="../operacionClienteDispersion/inicioDispersion.jsp??plan=<%=plan%>">Proceso de dispersión (Beta)</A></TD></TR>
 				<%}else{%>
 					<TR><TD CLASS="instruccion" BGCOLOR="#C9E0ED">No ha escogido un cliente</TD></TR>
 				<%}%>

@@ -72,6 +72,7 @@ if(operacion.equals("0")){
     String folio = "SIN FOLIO";
     String password = "NO HAY PASSWORD";
     String strMonto = "";
+    String errorDispersion = "";
     
     String msgError = "";
     
@@ -79,10 +80,16 @@ if(operacion.equals("0")){
         folio = (String)aplicaDisperion.get("folio");
         password = (String)aplicaDisperion.get("password");
         strMonto = (String)aplicaDisperion.get("monto");
+        errorDispersion = (String)aplicaDisperion.get("error");
         
         if(folio==null){
             errorInsertarDatos = true;
             msgError = "No se gener&oacute; folio. Imposible generar la carta.";
+        }
+        
+        if(errorDispersion!=null && errorDispersion.length()>0){
+            errorInsertarDatos = true;
+            msgError = errorDispersion;
         }
     }else{
             errorInsertarDatos = true;

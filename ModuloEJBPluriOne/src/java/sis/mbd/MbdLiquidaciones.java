@@ -385,7 +385,7 @@ public class MbdLiquidaciones extends Mbd {
 
             //Se obtiene el Folio para la dispersión actual
             //- rst = ps.executeQuery(); ps.prepareStatement("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
-            ps = conn.prepareStatement("select FONDOS.SQ01_FAHO_DISP_FOLIO.NEXTVAL FROM DUAL");
+            ps = conn.prepareStatement("select SQ01_FAHO_DISP_FOLIO.NEXTVAL FROM DUAL");
             rst = ps.executeQuery();
             if (rst.next()) {
                 folio = rst.getInt(1);
@@ -445,7 +445,8 @@ public class MbdLiquidaciones extends Mbd {
                                         + "AND p.idparticipante=?),1033,?,10,1)"); //1033 es el tipo Comisión por Liquidación. El 10 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión. El parámetro 147 es el monto de la comisión por liquidación
                                 ps.setLong(1, hoy);
                                 ps.setInt(2, Integer.parseInt((String) lista[id]));
-                                ps.setString(3, (String)parametros.get("147"));
+                                //ps.setString(3, (String)parametros.get("147"));
+                                ps.setDouble(3, Double.parseDouble((String)parametros.get("147")));
                                 ps.executeUpdate();
                             }
                         } else if (tipo.equals("1")) { // Si es préstamo
@@ -559,6 +560,7 @@ public class MbdLiquidaciones extends Mbd {
         } finally {
             returnConexion(conn, ps, rst, stmt);
         }
+        resultados.put("error", error);
         return resultados;
     }
 }

@@ -8,14 +8,6 @@ String tipoLiq = request.getParameter("tipoLiq");
 String tipo = request.getParameter("tipo");
 String formaIngreso = request.getParameter("formaIngreso");
 
-/*
-System.out.println("numPlan : " + numPlan);
-System.out.println("operacion : " + operacion);
-System.out.println("tipoLiq : " + tipoLiq);
-System.out.println("tipo : " + tipo);
-System.out.println("formaIngreso : " + formaIngreso);
-*/
-
 NegPrestamos negPrestamos = new NegPrestamos();
 NegPrestamos.VerificaPosibilidadPrestamo verifica = negPrestamos.new VerificaPosibilidadPrestamo();
 
@@ -98,15 +90,8 @@ if(formaIngreso.equals("0")){
     if(criterioDeBusqueda.equals("especifico")){
         totalesParticipante             = new sis.ejb.AccesoEJB().inicializaEjbReporteFiniquito().obtenSaldosParticipanteActivosAFecha(new Date().getTime(),objGrupo.getIdGrupo(),numPlan,objUsuario.getTipo(),parametros,tipoDeMovimientos,"0","0",orden,datosFinales);
         participantes = (Vector)totalesParticipante.get("cuentasActivas");
-        /*
-        System.out.println("participantes: " + participantes.size());
-        System.out.println("OK2");
-        System.out.println("datosFinales: " + datosFinales);
-        System.out.println("A111");
-        System.out.println("participantes: " + participantes.size());
-        */
+
     }else{
-        //System.out.println("A222");
 	if(objUsuario.getTipo() == 5||objUsuario.getTipo() == 6){
        if (!criterioDeBusqueda.equals("")){
         if(!criterioDeBusqueda.equals("porTodos")){
@@ -121,7 +106,6 @@ if(formaIngreso.equals("0")){
       if (!criterioDeBusqueda.equals("")){
 
         if(!criterioDeBusqueda.equals("porTodos")){
-            //System.out.println("A222");
             if(criterioDeBusqueda.equals("porNombre")){
                 totalesParticipante		= new sis.ejb.AccesoEJB().inicializaEjbReporteFiniquito().obtenSaldosParticipanteActivosAFecha(new Date().getTime(),objGrupo.getIdGrupo(),numPlan,objUsuario.getTipo(),parametros,tipoDeMovimientos,criterio,"0",orden,"0");
             }else{
@@ -130,21 +114,8 @@ if(formaIngreso.equals("0")){
             participantes = (Vector)totalesParticipante.get("cuentasActivas");
             numeroDePaginas = epr.traerNumeroDePaginas(tamanioDePagina,objGrupo.getIdGrupo(), plan, criterioDeBusqueda, criterio);
         }else{
-            /*
-            System.out.println("A333");
-            System.out.println("Aqui");
-            System.out.println("f1: " + new Date().getTime());
-            System.out.println("grupo: " + objGrupo.getIdGrupo());
-            System.out.println("tipoUsuario: " + objUsuario.getTipo());
-            System.out.println("tipoDeMovimientos: " + tipoDeMovimientos);
-            System.out.println("filtroNombre: 0");
-            System.out.println("filtroClabe: 0");
-            System.out.println("orden: " + orden);
-            System.out.println("idsParticipantesA: 0");
-            System.out.println("OK55555555");
-            */
+
             totalesParticipante		= new sis.ejb.AccesoEJB().inicializaEjbReporteFiniquito().obtenSaldosParticipanteActivosAFecha(new Date().getTime(),objGrupo.getIdGrupo(),numPlan,objUsuario.getTipo(),parametros,tipoDeMovimientos,"0","0",orden,"0");
-            //System.out.println("OK66666666");
             participantes = (Vector)totalesParticipante.get("cuentasActivas");
             numeroDePaginas = epr.traerNumeroDePaginas(tamanioDePagina,objGrupo.getIdGrupo(), plan);
         }
@@ -175,7 +146,6 @@ if(formaIngreso.equals("0")){
 var reportesFiniquito = 0;
 var reportesEstadoCta = 0;
 function enviaValores(plan,tipo,operacion,tipoLiq){
-    
 	var arraye=document.getElementsByName("checkbuton");
 	var enviar=0;
 	//alert(arraye.length);
@@ -372,7 +342,6 @@ lista = request.getParameterValues("checkbuton");
 
                     Hashtable participantesRepetidos = new Hashtable();
 
-                    //System.out.println("participantesTTT: " + participantes.size());
                     String mensajePrestamo = "";
                     double saldoPublicar = 0;
                     

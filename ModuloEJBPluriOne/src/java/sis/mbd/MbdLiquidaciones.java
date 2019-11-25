@@ -367,6 +367,7 @@ public class MbdLiquidaciones extends Mbd {
         String error = "";
         
         try {
+            error = "Obteniendo los saldos";
             Vector participantesParaSaldo = new Vector();
             //Llenando la lista de participantes para obtener sus saldos
             for(int i=0; i<lista.length; i++){
@@ -377,6 +378,7 @@ public class MbdLiquidaciones extends Mbd {
             //Obteniendo los saldos de los participantes para no consultarlos uno por uno (Se hace fuera de la conexión
             Hashtable saldosDeParticipantes = new sis.ejb.AccesoEJB().inicializaEjbMovimientos().obtenSaldosParticipantesFA(participantesParaSaldo, idGrupo);
             
+            error = "Llenando la informacion de los participantes con dispersion";
             sis.ejb.EjbParticipantesRemote epr = new sis.ejb.AccesoEJB().inicializaEjbParticipantes();
             Hashtable infoParticipantes = new Hashtable();
             //Llenando la información de los participantes
@@ -404,6 +406,7 @@ public class MbdLiquidaciones extends Mbd {
                 }
             }
 
+            error = "Insertando el folio";
             //Se obtiene el Folio para la dispersión actual
             //- rst = ps.executeQuery(); ps.prepareStatement("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
             ps = conn.prepareStatement("select SQ01_FAHO_DISP_FOLIO.NEXTVAL FROM DUAL");

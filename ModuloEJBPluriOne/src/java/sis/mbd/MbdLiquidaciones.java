@@ -1,11 +1,12 @@
 package sis.mbd;
 
-import java.io.OutputStream;
 import sis.obj.ObjSaldosMovimientosFA;
 import java.sql.*;
 import java.sql.Date.*;
 import java.util.*;
 import javax.naming.*;
+import sis.dat.DatInformacionParticipante;
+import sis.obj.ObjListaParticipantes;
 import sis.obj.ObjParticipante;
 import sis.obj.ObjResultadoLiquidacion;
 import sis.obj.ObjSaldosMovimientosPP;
@@ -364,7 +365,30 @@ public class MbdLiquidaciones extends Mbd {
         Hashtable resultados = new Hashtable();
         long hoy = new java.util.Date().getTime();
         String error = "";
+        
         try {
+            Vector participantesParaSaldo = new Vector();
+            //Llenando la lista de participantes para obtener sus saldos
+            for(int i=0; i<lista.length; i++){
+                ObjListaParticipantes olp = new ObjListaParticipantes();
+                olp.setIdParticipante(Integer.parseInt(lista[i]));
+                participantesParaSaldo.add(olp);
+            }
+            //Obteniendo los saldos de los participantes para no consultarlos uno por uno (Se hace fuera de la conexión
+            Hashtable saldosDeParticipantes = new sis.ejb.AccesoEJB().inicializaEjbMovimientos().obtenSaldosParticipantesFA(participantesParaSaldo, idGrupo);
+            
+            sis.ejb.EjbParticipantesRemote epr = new sis.ejb.AccesoEJB().inicializaEjbParticipantes();
+            Hashtable infoParticipantes = new Hashtable();
+            //Llenando la información de los participantes
+            for(int i=0; i<participantesParaSaldo.size(); i++){
+                ObjListaParticipantes olp = (ObjListaParticipantes) participantesParaSaldo.get(i);
+                ObjParticipante objParticipante = epr.buscaParticipante(olp.getIdParticipante());
+                sis.dat.DatInformacionParticipante dip = epr.traeInformacionParticipante(olp.getIdParticipante());
+                dip.setNombre(objParticipante.getNombre());
+                dip.setClabe(objParticipante.getClabe());
+                infoParticipantes.put(""+olp.getIdParticipante(), dip);
+            }
+            
             getConexion();
 
             Hashtable parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(idGrupo);
@@ -379,9 +403,6 @@ public class MbdLiquidaciones extends Mbd {
                     comsion = (Double.parseDouble((String) parametros.get("147")));
                 }
             }
-
-            sis.ejb.EjbMovimientosRemote emr = new sis.ejb.AccesoEJB().inicializaEjbMovimientos();
-            sis.ejb.EjbParticipantesRemote epr = new sis.ejb.AccesoEJB().inicializaEjbParticipantes();
 
             //Se obtiene el Folio para la dispersión actual
             //- rst = ps.executeQuery(); ps.prepareStatement("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
@@ -410,7 +431,7 @@ public class MbdLiquidaciones extends Mbd {
                     for (int i = 0; i < limite; i++) {
                         id++;
                         error = "obteniendo saldos de participante "+((String) lista[id]);
-                        ObjSaldosMovimientosFA objSaldosMovimientosFA = emr.obtenSaldosParticipanteFA(Integer.parseInt((String) lista[id]), idGrupo);
+                        ObjSaldosMovimientosFA objSaldosMovimientosFA = (ObjSaldosMovimientosFA) saldosDeParticipantes.get((String) lista[id]);
                         if (null != monto) {
                             if (((String) parametros.get("160")).equals("Si")) {
                                 acumulado += Double.parseDouble(monto[i]) - comsion;
@@ -490,16 +511,18 @@ public class MbdLiquidaciones extends Mbd {
                             + " ENCRYPTION.encrypt(?,?),?)");
                     for (int i = 0; i < limite; i++) {
                         id++;
-                        ObjSaldosMovimientosFA objSaldosMovimientosFA = emr.obtenSaldosParticipanteFA(Integer.parseInt((String) lista[id]), idGrupo);
-                        ObjParticipante objParticipante = epr.buscaParticipante(Integer.parseInt((String) lista[id]));
-                        sis.dat.DatInformacionParticipante dip = epr.traeInformacionParticipante(objParticipante.getIdParticipante());
+                        ObjSaldosMovimientosFA objSaldosMovimientosFA = (ObjSaldosMovimientosFA) saldosDeParticipantes.get((String) lista[id]);
+                        //ObjParticipante objParticipante = epr.buscaParticipante(Integer.parseInt((String) lista[id]));
+                        //sis.dat.DatInformacionParticipante dip = epr.traeInformacionParticipante(objParticipante.getIdParticipante());
+                        DatInformacionParticipante dip = (DatInformacionParticipante) infoParticipantes.get((String) lista[id]);
 
                         ps.setInt(1, folio);
                         ps.setString(2, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(numContrato, 16, ' ', false));
                         ps.setString(3, contrasenia);//NUM_CONTRATO
 
-                        ps.setString(4, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(objParticipante.getNombre(), 64, ' ', false));
-                        ps.setString(5, contrasenia);//BENEFICIARIO
+                        //ps.setString(4, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(objParticipante.getNombre(), 64, ' ', false));
+                        ps.setString(4, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(dip.getNombre(), 64, ' ', false));
+                        ps.setString(5, contrasenia);
 
                         if (null != monto) {
                             if (((String) parametros.get("160")).equals("Si")) {
@@ -516,7 +539,8 @@ public class MbdLiquidaciones extends Mbd {
                         }
                         ps.setString(7, contrasenia);//MONTO
 
-                        ps.setString(8, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(objParticipante.getClabe(), 32, ' ', false));
+                        //ps.setString(8, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(objParticipante.getClabe(), 32, ' ', false));
+                        ps.setString(8, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(dip.getClabe(), 32, ' ', false));
                         ps.setString(9, contrasenia);//CLABE/CUENTA
 
                         ps.setString(10, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(dip.getBanco(), 64, ' ', false));

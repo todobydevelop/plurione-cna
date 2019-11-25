@@ -2826,7 +2826,7 @@ return administradores;
                                                                         " AND cuentas.estatus = " + sis.neg.NegConstantes.EstatusParticipantes.idsParticipantesActivos +
 									" AND cuentas.estadoDeRegistro = 1");
                     ps.setInt(1, idGrupo);
-                    ps.setString(numero, plan);
+                    ps.setString(2, plan);
 			rst = ps.executeQuery();
 			if(rst.next()){
 				numero = rst.getInt(1);

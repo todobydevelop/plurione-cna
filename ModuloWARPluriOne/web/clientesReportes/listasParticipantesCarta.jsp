@@ -28,18 +28,9 @@ String buscar = request.getParameter("buscar");
 String criterio = request.getParameter("criterio");
 String formaIngreso = request.getParameter("formaIngreso");
 
-/*
-System.out.println("tipo: " + tipo);
-System.out.println("operacion: " + operacion);
-System.out.println("tipoLiq : " + tipo);
-System.out.println("orden : " + tipo);
-System.out.println("buscar : " + tipo);
-System.out.println("criterio : " + tipo);
-System.out.println("formaIngreso : " + tipo);
-*/
-
 NegPrestamos negPrestamos = new NegPrestamos();
 NegPrestamos.VerificaPosibilidadPrestamo verifica = negPrestamos.new VerificaPosibilidadPrestamo();
+
 
 String participante[] = null;
 if(null != request.getParameterValues("participante")){
@@ -53,8 +44,6 @@ df.applyPattern("$###,###,###,##0.00");
 double acumulado = 0;
 int contador = 0;
 boolean mostrarBotonAceptacion = true;
-
-
 
 if(lista==null && participante==null){
     lista = (String []) session.getAttribute("lista");
@@ -203,7 +192,6 @@ function validaEnvio(){
                 String existenSaldosMayores = "";
                 String existenDispersionesNegativas = "";
                 String problemas = "";
-                
                 if(lista!=null){
 			Hashtable bancos = epr.traerBancos();
                         double saldoParticipante = 0;
@@ -212,6 +200,7 @@ function validaEnvio(){
                             
                                 String revision = "";
                                 boolean tieneProblemas = false;
+                                
 				ObjSaldosMovimientosFA  objSaldosMovimientosFA=emr.obtenSaldosParticipanteFA(Integer.parseInt((String)lista[i]),objGrupo.getIdGrupo());
                                 ObjParticipante objParticipante=epr.buscaParticipante(Integer.parseInt((String)lista[i]));
                                 sis.dat.DatInformacionParticipante dip = (sis.dat.DatInformacionParticipante)epr.traeInformacionParticipante(objParticipante.getIdParticipante());

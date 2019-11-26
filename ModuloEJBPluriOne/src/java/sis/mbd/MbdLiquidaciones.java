@@ -370,9 +370,9 @@ public class MbdLiquidaciones extends Mbd {
             error = "Obteniendo los saldos";
             Vector participantesParaSaldo = new Vector();
             //Llenando la lista de participantes para obtener sus saldos
-            for(int i=0; i<lista.length; i++){
+            for(int i=1; i<lista.length; i++){
                 ObjListaParticipantes olp = new ObjListaParticipantes();
-                olp.setIdParticipante(Integer.parseInt(lista[i]));
+                olp.setIdParticipante(Integer.parseInt((String)lista[i]));
                 participantesParaSaldo.add(olp);
             }
             //Obteniendo los saldos de los participantes para no consultarlos uno por uno (Se hace fuera de la conexión

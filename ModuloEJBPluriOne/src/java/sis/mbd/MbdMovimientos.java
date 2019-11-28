@@ -2278,8 +2278,9 @@ public class MbdMovimientos extends Mbd {
                 resultado.put("" + op.getIdParticipante(), objSaldosMovimientosFA);
             }
 
-        } catch (Exception e) {
+        } catch (SQLException e) {
             e.printStackTrace();
+            throw e;
         } finally {
             returnConexion(conn, null, rst, stmt);
         }

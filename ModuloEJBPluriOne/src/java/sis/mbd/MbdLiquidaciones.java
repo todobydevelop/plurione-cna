@@ -48,7 +48,7 @@ public class MbdLiquidaciones extends Mbd {
 
         try {
             ps = conn.prepareStatement("UPDATE cuentas SET estatus = ? WHERE idCuenta = ?");
-            ps.setString(1, ""+tipoLiquidacion);
+            ps.setString(1, "" + tipoLiquidacion);
             ps.setInt(2, idCuenta);
             ps.executeUpdate();
 
@@ -141,7 +141,7 @@ public class MbdLiquidaciones extends Mbd {
 
         try {
             ps = conn.prepareStatement("UPDATE cuentas SET estatus = ? WHERE idCuenta = ?");
-            ps.setString(1, ""+tipoLiquidacion);
+            ps.setString(1, "" + tipoLiquidacion);
             ps.setInt(2, idCuenta);
             ps.executeUpdate();
             //	if(comision>0.0){
@@ -200,7 +200,7 @@ public class MbdLiquidaciones extends Mbd {
             ps = conn.prepareStatement("SELECT fecha from movimientos where idCuenta=? and tipo='1014'"
                     + " AND estadoDeRegistro = 1");
             ps.setInt(1, idCuenta);
-            rst = ps.executeQuery(); 
+            rst = ps.executeQuery();
             if (rst.next()) {
                 return rst.getLong(1);
             }
@@ -346,13 +346,13 @@ public class MbdLiquidaciones extends Mbd {
             stmt = conn.createStatement();
             ps = conn.prepareStatement(
                     "INSERT INTO movimientos (fecha, idCuenta, tipo, monto, saldo, estadoDeRegistro,fechaAplicacion)"
-                + " VALUES ( ?,?,?,?,'0',1,?)");
-        ps.setLong(1, fecha);
-        ps.setInt(2, idCuenta);
-        ps.setInt(3, idTipoMovimiento);
-        ps.setString(4, monto);
-        ps.setLong(5, sis.neg.HerramientasFecha.obtenFechaRegistro(new java.util.Date().getTime()));
-        ps.executeUpdate();
+                    + " VALUES ( ?,?,?,?,'0',1,?)");
+            ps.setLong(1, fecha);
+            ps.setInt(2, idCuenta);
+            ps.setInt(3, idTipoMovimiento);
+            ps.setString(4, monto);
+            ps.setLong(5, sis.neg.HerramientasFecha.obtenFechaRegistro(new java.util.Date().getTime()));
+            ps.executeUpdate();
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
@@ -361,36 +361,37 @@ public class MbdLiquidaciones extends Mbd {
         }
     }
     //tipo=1 préstamos, tipo=0 liquidaciones
+
     public Hashtable aplicarDispersiones2(String lista[], String monto[], String conComision, int idGrupo, int idUsuario, String tipoLiq, String tipo) throws Exception {
         Hashtable resultados = new Hashtable();
         long hoy = new java.util.Date().getTime();
         String error = "";
-        
+
         try {
             error = "Obteniendo los saldos";
             Vector participantesParaSaldo = new Vector();
             //Llenando la lista de participantes para obtener sus saldos
-            for(int i=1; i<lista.length; i++){
+            for (int i = 1; i < lista.length; i++) {
                 ObjListaParticipantes olp = new ObjListaParticipantes();
-                olp.setIdParticipante(Integer.parseInt((String)lista[i]));
+                olp.setIdParticipante(Integer.parseInt((String) lista[i]));
                 participantesParaSaldo.add(olp);
             }
             //Obteniendo los saldos de los participantes para no consultarlos uno por uno (Se hace fuera de la conexión
             Hashtable saldosDeParticipantes = new sis.ejb.AccesoEJB().inicializaEjbMovimientos().obtenSaldosParticipantesFA(participantesParaSaldo, idGrupo);
-            
+
             error = "Llenando la informacion de los participantes con dispersion";
             sis.ejb.EjbParticipantesRemote epr = new sis.ejb.AccesoEJB().inicializaEjbParticipantes();
             Hashtable infoParticipantes = new Hashtable();
             //Llenando la información de los participantes
-            for(int i=0; i<participantesParaSaldo.size(); i++){
+            for (int i = 0; i < participantesParaSaldo.size(); i++) {
                 ObjListaParticipantes olp = (ObjListaParticipantes) participantesParaSaldo.get(i);
                 ObjParticipante objParticipante = epr.buscaParticipante(olp.getIdParticipante());
                 sis.dat.DatInformacionParticipante dip = epr.traeInformacionParticipante(olp.getIdParticipante());
                 dip.setNombre(objParticipante.getNombre());
                 dip.setClabe(objParticipante.getClabe());
-                infoParticipantes.put(""+olp.getIdParticipante(), dip);
+                infoParticipantes.put("" + olp.getIdParticipante(), dip);
             }
-            
+
             getConexion();
 
             Hashtable parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(idGrupo);
@@ -409,7 +410,7 @@ public class MbdLiquidaciones extends Mbd {
             error = "Insertando el folio";
             //Se obtiene el Folio para la dispersión actual
             //- rst = ps.executeQuery(); ps.prepareStatement("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
-            ps = conn.prepareStatement("select SQ01_FAHO_DISP_FOLIO.NEXTVAL FROM DUAL");
+            ps = conn.prepareStatement("select FONDOS.SQ01_FAHO_DISP_FOLIO.NEXTVAL FROM DUAL");
             rst = ps.executeQuery();
             if (rst.next()) {
                 folio = rst.getInt(1);
@@ -423,17 +424,28 @@ public class MbdLiquidaciones extends Mbd {
 
                 String contrasenia = sis.neg.NegPassword.getPassword(16);
                 resultados.put("password", contrasenia);
-                
+
                 if (lista != null) {
 
                     int limite = lista.length - 1;
                     int id = 0;
 
-                    error = "Insertando movimientosDispersion";
+                    error = "Insertando movimientos en movimientosDispersion";
                     double montoMovimiento = 0.0; //Servirá para registrar los movimientos correspondientes (liquidación o préstamo) en la tabla movimientos
+
+                    //El siguiente if es para realizar el movimiento correspondiente a cada participante que se le realiza la dispersión
+                    if (tipo.equals("0")) { // Si es liquidación
+                        ps = conn.prepareStatement("INSERT INTO movimientosDispersion VALUES(?,(SELECT c.idcuenta FROM cuentas c, participantes p "
+                                + "WHERE c.idparticipante=p.idparticipante "
+                                + "AND p.idparticipante=?),1014,?,10,1)"); //1014 es el tipo Liquidación Fondo de Ahorro. El 10 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión
+                    } else if (tipo.equals("1")) { // Si es préstamo
+                        ps = conn.prepareStatement("INSERT INTO movimientosDispersion VALUES(?,(SELECT c.idcuenta FROM cuentas c, participantes p "
+                                + "WHERE c.idparticipante=p.idparticipante "
+                                + "AND p.idparticipante=?),1007,?,11,1)"); //1007 es el tipo Préstamo. El 11 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión
+                    }
                     for (int i = 0; i < limite; i++) {
                         id++;
-                        error = "obteniendo saldos de participante "+((String) lista[id]);
+                        error = "No se pudo obtener el saldo del participante " + ((String) lista[id] + " en movimientosDispersion");
                         ObjSaldosMovimientosFA objSaldosMovimientosFA = (ObjSaldosMovimientosFA) saldosDeParticipantes.get((String) lista[id]);
                         if (null != monto) {
                             if (((String) parametros.get("160")).equals("Si")) {
@@ -452,40 +464,36 @@ public class MbdLiquidaciones extends Mbd {
                                 montoMovimiento = ((double) objSaldosMovimientosFA.getSaldoSinIntereses() - comsion - objSaldosMovimientosFA.aportacionExtraordinaria - objSaldosMovimientosFA.intAportacionExtraordinaria + objSaldosMovimientosFA.retiroExtraordinarias);
                             }
                         }
-                        
-                        error = "Insertando movimientosDispersion "+((String) lista[id]);
-                        //El siguiente if es para realizar el movimiento correspondiente a cada participante que se le realiza la dispersión
-                        if (tipo.equals("0")) { // Si es liquidación
-                            ps = conn.prepareStatement("INSERT INTO movimientosDispersion VALUES(?,(SELECT c.idcuenta FROM cuentas c, participantes p "
-                                    + "WHERE c.idparticipante=p.idparticipante "
-                                    + "AND p.idparticipante=?),1014,?,10,1)"); //1014 es el tipo Liquidación Fondo de Ahorro. El 10 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión
+
+                        error = "Insertando movimientos en movimientosDispersion del participante " + ((String) lista[id]);
+                        ps.setLong(1, hoy);
+                        ps.setInt(2, Integer.parseInt((String) lista[id]));
+                        ps.setDouble(3, montoMovimiento);
+                        ps.addBatch();
+                    }
+                    ps.executeBatch();
+                    ps.clearBatch();
+                    id = 0;
+
+                    if (tipo.equals("0") && parametros.get("146").equals("Si")) { //Se cobrará comisión
+                        error = "Insertando comisiones en movimientosDispersion ";
+                        ps = conn.prepareStatement("INSERT INTO movimientosDispersion VALUES(?,(SELECT c.idcuenta FROM cuentas c, participantes p "
+                                + "WHERE c.idparticipante=p.idparticipante "
+                                + "AND p.idparticipante=?),1033,?,10,1)"); //1033 es el tipo Comisión por Liquidación. El 10 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión. El parámetro 147 es el monto de la comisión por liquidación
+                        for (int i = 0; i < limite; i++) {
+                            id++;
                             ps.setLong(1, hoy);
                             ps.setInt(2, Integer.parseInt((String) lista[id]));
-                            ps.setDouble(3, montoMovimiento);
-                            ps.executeUpdate();
-                            if (parametros.get("146").equals("Si")) { //Se cobrará comisión
-                                ps = conn.prepareStatement("INSERT INTO movimientosDispersion VALUES(?,(SELECT c.idcuenta FROM cuentas c, participantes p "
-                                        + "WHERE c.idparticipante=p.idparticipante "
-                                        + "AND p.idparticipante=?),1033,?,10,1)"); //1033 es el tipo Comisión por Liquidación. El 10 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión. El parámetro 147 es el monto de la comisión por liquidación
-                                ps.setLong(1, hoy);
-                                ps.setInt(2, Integer.parseInt((String) lista[id]));
-                                //ps.setString(3, (String)parametros.get("147"));
-                                ps.setDouble(3, Double.parseDouble((String)parametros.get("147")));
-                                ps.executeUpdate();
-                            }
-                        } else if (tipo.equals("1")) { // Si es préstamo
-                            ps = conn.prepareStatement("INSERT INTO movimientosDispersion VALUES(?,(SELECT c.idcuenta FROM cuentas c, participantes p "
-                                    + "WHERE c.idparticipante=p.idparticipante "
-                                    + "AND p.idparticipante=?),1007,?,11,1)"); //1007 es el tipo Préstamo. El 11 se almacenará en la columna 'saldo' para representar que este movimiento fue agregado por medio de la dispersión
-                            ps.setLong(1, hoy);
-                            ps.setInt(2, Integer.parseInt((String) lista[id]));
-                            ps.setDouble(3, montoMovimiento);
-                            ps.executeUpdate();
+                            //ps.setString(3, (String)parametros.get("147"));
+                            ps.setDouble(3, Double.parseDouble((String) parametros.get("147")));
+                            ps.addBatch();
                         }
 
+                        ps.executeBatch();
+                        ps.clearBatch();
+                        id = 0;
                     }
-                    id = 0;
-                    
+
                     error = "Insertando informacion de encabezado de dispersi&oacuten.";
 
                     ps = conn.prepareStatement("INSERT INTO FAHO_DISP_ENCABEZADO (FOLIO,F_OPERACION,REF_NUM_CONTRATO,CVE_USUARIO,IMP_TOTAL,NUM_REGISTROS,SIT_DISPERSION) VALUES(?,"
@@ -562,19 +570,19 @@ public class MbdLiquidaciones extends Mbd {
 
                         ps.addBatch();
                     }
-                    
+
                     error = "Ejecutando el conjunto de dispersiones con detalle.";
-                    
+
                     ps.executeBatch();
-                    
+
                     error = "Limpiando par&aacute;ametros del batch.";
-                    
+
                     ps.clearParameters();
                     error = "";
-                }else{//Fin de la validación de la lista va vacía
+                } else {//Fin de la validación de la lista va vacía
                     error = "La lista de participantes va vacía";
                 }
-            }else{//Fin del if si teiene folio
+            } else {//Fin del if si teiene folio
                 error = "No se generó el folio";
             }
 //            resultados.put("folio", String.valueOf(folio));
@@ -589,5 +597,21 @@ public class MbdLiquidaciones extends Mbd {
         }
         resultados.put("error", error);
         return resultados;
+    }
+
+    public int testObteniendoFolio() throws Exception {
+        int folio = 0;
+        try {
+            ps = conn.prepareStatement("select SQ01_FAHO_DISP_FOLIO.NEXTVAL FROM DUAL");
+            rst = ps.executeQuery();
+            if (rst.next()) {
+                folio = rst.getInt(1);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            returnConexion(conn, ps, rst, stmt);
+        }
+        return folio;
     }
 }

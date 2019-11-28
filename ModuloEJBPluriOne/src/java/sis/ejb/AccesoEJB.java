@@ -613,6 +613,37 @@ public class  AccesoEJB {
 	// Utility Methods
 	//----------------------------------------------------------------------------
 
+        
+
+	//----------------------------------------------------------------------------
+	// Utility Methods
+	//----------------------------------------------------------------------------
+
+	//Para las pruebas en la máquina de Juan.
+        public Context getInitialContext() throws Exception {
+		String url = "t3://127.0.0.1:7001";
+
+		String user = "weblogic";
+		String password = "monex2017";
+		Properties properties;
+		try {
+			properties = new Properties();
+			properties.put(Context.INITIAL_CONTEXT_FACTORY,
+						   "weblogic.jndi.WLInitialContextFactory");
+			properties.put(Context.PROVIDER_URL, url);
+			if (user != null) {
+				properties.put(Context.SECURITY_PRINCIPAL, user);
+				properties.put(Context.SECURITY_CREDENTIALS,
+							   password == null ? "" : password);
+			}
+			return new javax.naming.InitialContext(properties);
+		} catch (Exception e) {
+			System.out.println("Unable to connect to WebLogic server at " + url);
+			System.out.println("Please make sure that the server is running.");
+			throw e;
+		}
+	}
+        
 	//Para las pruebas locales
 /*
         public Context getInitialContext() throws Exception {
@@ -641,7 +672,7 @@ public class  AccesoEJB {
 */
         
 	///Para las pruebas en Monex
-
+/*
 	public static Context getInitialContext() throws Exception {
 		InfoSeguridad info = new InfoSeguridad();
 
@@ -666,7 +697,7 @@ public class  AccesoEJB {
 			throw e;
 		}
 	}
-
+*/
 	private static void log(String message) {
 
 		if (message == null) {

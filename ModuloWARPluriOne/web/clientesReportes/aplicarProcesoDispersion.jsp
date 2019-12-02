@@ -12,6 +12,7 @@ String problemas;
 String claveA;
 String planUtilizado;
 String lista[] = (String[]) session.getAttribute("lista");
+System.out.println("aplicarProcesoDispersion.jsp . Se hará dispersión de "+lista+"participantes");
 comision    = (String)session.getAttribute("comision");
 tipo        = (String)session.getAttribute("tipo");
 tipoLiq     = (String)session.getAttribute("tipoLiq");
@@ -46,6 +47,7 @@ request.setAttribute("swf", "../clientes/menuCajadeAhorroCliente.swf?"+parametro
 %>
 <%@ include file="../clientes/menu.jsp" %>
 <%
+    long t0 = System.currentTimeMillis();
 int idGrupo = objGrupo.getIdGrupo();
 String nombreArchivo = "dispersion.xls";
 
@@ -69,13 +71,16 @@ boolean envio = false;
 if(operacion.equals("0")){
     descripcion = "Se completo carta de dispersion de "+ (numParticipantes-1) +" participantes";
     String montoPrestamo[] =(String[]) session.getAttribute("montoPrestamo");
-
+    long t1 = System.currentTimeMillis();
+    System.out.println("aplicarProcesoDispersion.jsp . Inicio del proceso de dispersión (1): "+(t1-t0)+"ms");
     try{
         aplicaDisperion = new sis.ejb.AccesoEJB().inicializaEjbLiquidaciones().aplicarDispersiones2(lista,montoPrestamo, conComision, idGrupo, 1,tipoLiq, tipo);
     }catch (Exception e){
         errorInsertarDatos = true;
         e.printStackTrace();
     }
+    long t2 = System.currentTimeMillis();
+    System.out.println("aplicarProcesoDispersion.jsp . Tiempo de la llamada al metodo aplicarDispersiones2: "+(t2-t1)+"ms");
 
     String folio = "SIN FOLIO";
     String password = "NO HAY PASSWORD";
@@ -123,6 +128,9 @@ if(operacion.equals("0")){
         envio = false;
         e.printStackTrace();
     }
+    
+    long t3 = System.currentTimeMillis();
+    System.out.println("aplicarProcesoDispersion.jsp . Tiempo del envío de correos: "+(t3-t2)+"ms");
 ////////////////////////////////////////////////////////////////////////////////
 String confirmacion = null;
 String tipoCarta = (String)session.getAttribute("tipoCarta");
@@ -143,6 +151,9 @@ if(!claveA.equals("claveA")) { // Registro de las reglas que no se cumplieron, p
     sis.neg.NegBitacora.insertaBitacora(idUsuarioAP, 102, sis.neg.NegConstantes.TIPO_USUARIO_EJECUTIVO_CUENTA_AP, objGrupo.getIdGrupo(), hora, 0.0, descripcionAP, hora, hora, planUtilizado);
 }
 
+    long t4 = System.currentTimeMillis();
+    System.out.println("aplicarProcesoDispersion.jsp . Tiempo de la insercion en bitacora: "+(t4-t3)+"ms");
+    System.out.println("aplicarProcesoDispersion.jsp . Tiempo total de la aplicacion de la dispersion: "+(t4-t0)+"ms");
 /*SECCION DEL REGISTRO DE CARTAS EN PDF*/
 response.sendRedirect("pagCartaDispersionGeneral.jsp?comision="+comision+"&tipoLiq="+tipoLiq+"&tipo="+tipo+"&operacion="+operacion+"&plan="+planUtilizado+"&guardar=si"+"&descripcion="+descripcion+"&folio="+folio+"&contrasenia="+password+"&monto="+monto+"&idGrupo="+idGrupo+"&visualizacionCarta="+parametros.get("201"));
 %>

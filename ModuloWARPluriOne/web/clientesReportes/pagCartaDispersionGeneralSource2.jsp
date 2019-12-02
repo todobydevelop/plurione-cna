@@ -9,6 +9,7 @@
     </head>
     <body>
 <%
+    long t0 = System.currentTimeMillis();
     ObjGrupo grupo = (ObjGrupo) session.getAttribute("ObjGrupo");
     Hashtable parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(grupo.getIdGrupo());
     response.setContentType("application/word");
@@ -52,6 +53,8 @@
         comision = (Double.parseDouble((String) parametros.get("147")));
     }
 
+    long t1 = System.currentTimeMillis();
+    System.out.println("pagCartaDispercionGeneralSource2.jsp . Tiempo obteniendo los parámetros (1): "+(t1-t0)+"ms");
     String lista[] = (String[]) session.getAttribute("lista");
 
     if(tipo.equals("0")){
@@ -128,7 +131,10 @@
             elPlan = "la \"Caja de Ahorro\"";
         }
     }
-
+    
+    long t2 = System.currentTimeMillis();
+    System.out.println("pagCartaDispercionGeneralSource2.jsp . Tiempo obteniendo los parámetros (2): "+(t2-t1)+"ms");
+    
 
 /*
     Número de participantes por hoja completa: 59
@@ -192,6 +198,9 @@
 
                     //System.out.println("listaNombre.length: " + listaNombre.length);
 
+    
+    long t3 = System.currentTimeMillis();
+    System.out.println("pagCartaDispercionGeneralSource2.jsp . Tiempo generando encabezado de la carta (1): "+(t3-t2)+"ms");
                     for(int i=1; i<lista.length; i++){
 
                         contadorParticipantes++;
@@ -238,6 +247,8 @@
                             <%}
                             //Resultado de partifipantes en la última hoja
                             //System.out.println("contadorParticipantes: " + contadorParticipantes);
+    long t4 = System.currentTimeMillis();
+    System.out.println("pagCartaDispercionGeneralSource2.jsp . Tiempo publicando lista en la carta (1): "+(t4-t3)+"ms");
 
                             int limiteFirma = 0;
                             if(listaNombre.length == 1 | listaNombre.length == 2 | listaNombre.length == 3){
@@ -452,6 +463,11 @@
                                 }
                                 }
                                 out.print("</table>");
+                                
+    long t5 = System.currentTimeMillis();
+    System.out.println("pagCartaDispercionGeneralSource2.jsp . Tiempo publicando final de la carta (3): "+(t5-t4)+"ms");
+    
+    System.out.println("pagCartaDispercionGeneralSource2.jsp . Tiempo total publicando la carta: "+(t5-t0)+"ms");
                         %></td>
                 </tr>
                 <tr><td colspan="2">&nbsp;</td></tr>

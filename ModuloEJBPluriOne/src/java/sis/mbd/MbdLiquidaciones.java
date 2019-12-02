@@ -363,6 +363,7 @@ public class MbdLiquidaciones extends Mbd {
     //tipo=1 préstamos, tipo=0 liquidaciones
 
     public Hashtable aplicarDispersiones2(String lista[], String monto[], String conComision, int idGrupo, int idUsuario, String tipoLiq, String tipo) throws Exception {
+        long t0 = System.currentTimeMillis();
         Hashtable resultados = new Hashtable();
         long hoy = new java.util.Date().getTime();
         String error = "";
@@ -378,7 +379,9 @@ public class MbdLiquidaciones extends Mbd {
             }
             //Obteniendo los saldos de los participantes para no consultarlos uno por uno (Se hace fuera de la conexión
             Hashtable saldosDeParticipantes = new sis.ejb.AccesoEJB().inicializaEjbMovimientos().obtenSaldosParticipantesFA(participantesParaSaldo, idGrupo);
-
+    long t1 = System.currentTimeMillis();
+    System.out.println("MbdLiquidaciones.java . Tiempo Obteniendo los saldos: "+(t1-t0)+"ms");
+    
             error = "Llenando la informacion de los participantes con dispersion";
             sis.ejb.EjbParticipantesRemote epr = new sis.ejb.AccesoEJB().inicializaEjbParticipantes();
             Hashtable infoParticipantes = new Hashtable();
@@ -391,6 +394,8 @@ public class MbdLiquidaciones extends Mbd {
                 dip.setClabe(objParticipante.getClabe());
                 infoParticipantes.put("" + olp.getIdParticipante(), dip);
             }
+    long t2 = System.currentTimeMillis();
+    System.out.println("MbdLiquidaciones.java . Tiempo Llenando la informacion de los participantes con dispersion: "+(t2-t1)+"ms");
 
             getConexion();
 
@@ -415,6 +420,9 @@ public class MbdLiquidaciones extends Mbd {
             if (rst.next()) {
                 folio = rst.getInt(1);
             }
+            
+    long t3 = System.currentTimeMillis();
+    System.out.println("MbdLiquidaciones.java . Tiempo Insertando el folio: "+(t3-t2)+"ms");
             if (folio > 1) {
                 resultados.put("folio", String.valueOf(folio));
 
@@ -493,6 +501,9 @@ public class MbdLiquidaciones extends Mbd {
                         ps.clearBatch();
                         id = 0;
                     }
+                    
+    long t4 = System.currentTimeMillis();
+    System.out.println("MbdLiquidaciones.java . Tiempo Insertando movimientos en movimientosDispersion: "+(t4-t3)+"ms");
 
                     error = "Insertando informacion de encabezado de dispersi&oacuten.";
 
@@ -510,6 +521,9 @@ public class MbdLiquidaciones extends Mbd {
                     ps.setString(7, sis.neg.HerramientasStrings.ajustaANCaracteresTruncando(String.valueOf(limite), 8, ' ', false));
                     ps.setString(8, contrasenia);
                     ps.executeUpdate();
+                    
+    long t5 = System.currentTimeMillis();
+    System.out.println("MbdLiquidaciones.java . Tiempo Insertando informacion de encabezado de dispersi&oacuten: "+(t5-t4)+"ms");
 
                     error = "Insertando detalle de dispersi&oacuten.";
 
@@ -570,12 +584,18 @@ public class MbdLiquidaciones extends Mbd {
 
                         ps.addBatch();
                     }
+                    
+    long t6 = System.currentTimeMillis();
+    System.out.println("MbdLiquidaciones.java . Tiempo Insertando detalle de dispersion.: "+(t6-t5)+"ms");
 
                     error = "Ejecutando el conjunto de dispersiones con detalle.";
 
                     ps.executeBatch();
-
-                    error = "Limpiando par&aacute;ametros del batch.";
+                    
+    long t7 = System.currentTimeMillis();
+    System.out.println("MbdLiquidaciones.java . Tiempo Ejecutando el conjunto de dispersiones con detalle.: "+(t7-t6)+"ms");
+    
+                    error = "Limpiando par&aacute;metros del batch.";
 
                     ps.clearParameters();
                     error = "";
@@ -590,6 +610,8 @@ public class MbdLiquidaciones extends Mbd {
             resultados.put("error", error);
             resultados.put("monto", String.valueOf(acumulado));
 
+    long t8 = System.currentTimeMillis();
+    System.out.println("MbdLiquidaciones.java . Tiempo total aplicarDispersiones2: "+(t8-t0)+"ms");
         } catch (Exception e) {
             e.printStackTrace();
         } finally {

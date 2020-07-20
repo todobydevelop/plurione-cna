@@ -359,3 +359,43 @@ BODY {
 	color : #FFFFFF;
 	text-decoration : none;
 }
+
+.boton_general {
+            font-size : 15px;
+            font-family: 'Avenir', 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+            text-decoration : none;
+            color : #202C44;
+}
+
+.boton_general:hover {
+            font-size : 15px;
+            font-family: 'Avenir', 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+            color : #202C44;
+            text-decoration : underline;
+}
+.lista-alternada tr:nth-child(even) {background: #eaeaea}
+.lista-alternada tr:nth-child(odd) {background: #FFF}
+
+.boton_general_Form {
+            font-size : 15px;
+            font-family: 'Avenir', 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+            text-decoration : none;
+            color : #202C44;
+}
+
+.boton_general_Form:hover {
+            font-size : 15px;
+            font-family: 'Avenir', 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+            color : #202C44;
+            text-decoration : underline;
+}
+
+::-moz-selection { /* Code for Firefox */
+    color: #f1f1f2;
+    background: #0140A5;
+}
+
+::selection {
+    color: #f1f1f2;
+    background: #0140A5;
+}

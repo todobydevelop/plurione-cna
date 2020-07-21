@@ -522,7 +522,7 @@ public class MbdMovimientos extends Mbd {
 		} catch (Exception e) {
 			e.printStackTrace();
 			String metodo =
-				"ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivos(" +
+				"ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivosYL(" +
 				idGrupo + "," + fechaInicio + "," + fechaFin + ")";
 			throw new SQLException("\n Error BD: " + metodo);
 		} finally {
@@ -786,7 +786,7 @@ public class MbdMovimientos extends Mbd {
         }catch(Exception e){
             e.printStackTrace();
             String metodo =
-                "ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivosSeg(" +
+                "ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivosYLSeg(" +
 		idGrupo + "," + fechaInicio + "," + fechaFin + ")";
             throw new SQLException("\n Error BD: " + metodo);
 	}finally{
@@ -945,7 +945,7 @@ public class MbdMovimientos extends Mbd {
 		} catch (Exception e) {
 			e.printStackTrace();
 			String metodo =
-				"ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivos(" +
+				"ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivosReporte(" +
 				idGrupo + "," + fechaInicio + "," + fechaFin + ")";
 			throw new SQLException("\n Error BD: " + metodo);
 		} finally {
@@ -1107,7 +1107,7 @@ public class MbdMovimientos extends Mbd {
 		} catch (Exception e) {
 			e.printStackTrace();
 			String metodo =
-				"ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivos(" +
+				"ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivosSegReporte(" +
 				idGrupo + "," + fechaInicio + "," + fechaFin + ")";
 			throw new SQLException("\n Error BD: " + metodo);
 		} finally {

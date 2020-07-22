@@ -60,7 +60,7 @@
 %>
 <html>
     <head>
-        <title>Grupo Salinas - Record Keeping</title>
+        <title>MONEX Grupo Financiero - Servicios y Productos Financieros</title>
         <link rel="icon" href="../favicon.ico" type="image/vnd.microsoft.icon" /> 
         <link rel="shortcut icon" href="../favicon.ico" type="image/vnd.microsoft.icon" /> 
         <link rel="stylesheet" href="../general.css">
@@ -117,8 +117,6 @@
             }
             .boton_general{ 
                 width:86px;
-                border:1px solid #202C44; 
-                -webkit-border-radius: 1px; 
                 -moz-border-radius: 1px;border-radius: 1px;
                 font-size:14px;
                 font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif; 
@@ -129,18 +127,10 @@
                 display:inline-block;
                 text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
                 color: #FFFFFF;
-                background-color: #202C44; background-image: -webkit-gradient(linear, left top, left bottom, from(#202C44), to(#202C44));
-                background-image: -webkit-linear-gradient(top, #202C44, #202C44);
-                background-image: -moz-linear-gradient(top, #202C44, #202C44);
-                background-image: -ms-linear-gradient(top, #202C44, #202C44);
-                background-image: -o-linear-gradient(top, #202C44, #202C44);
-                background-image: linear-gradient(to bottom, #202C44, #202C44);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#202C44, endColorstr=#202C44);
+                background-color: #0090D7;
             }
             .boton_general:hover{   
                 width:86px;
-                border:1px solid #202C44; 
-                -webkit-border-radius: 1px; 
-                -moz-border-radius: 1px;border-radius: 1px;
                 font-size:14px;
                 font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
                 padding-top: 12px; 
@@ -150,12 +140,12 @@
                 display:inline-block;
                 text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
                 color: #FFFFFF;
-                background-color: #202C44; background-image: -webkit-gradient(linear, left top, left bottom, from(#202C44), to(#506895));
-                background-image: -webkit-linear-gradient(top, #202C44, #506895);
-                background-image: -moz-linear-gradient(top, #202C44, #506895);
-                background-image: -ms-linear-gradient(top, #202C44, #506895);
-                background-image: -o-linear-gradient(top, #202C44, #506895);
-                background-image: linear-gradient(to bottom, #202C44, #506895);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#202C44, endColorstr=#506895);
+                background-color: #0090D7; background-image: -webkit-gradient(linear, left top, left bottom, from(#0140A5), to(#0090D7));
+                background-image: -webkit-linear-gradient(top, #0140A5, #0090D7);
+                background-image: -moz-linear-gradient(top, #0140A5, #0090D7);
+                background-image: -ms-linear-gradient(top, #0140A5, #0090D7);
+                background-image: -o-linear-gradient(top, #0140A5, #0090D7);
+                background-image: linear-gradient(to bottom, #0140A5, #0090D7);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#0140A5, endColorstr=#0090D7);
                 color: #FFFFFF;
             }
             #contenedor{
@@ -165,13 +155,17 @@
             }  
             #cabecera{
                 position:relative;
-                height:192px;  
+                height:182px;
+                background-color: #ccc;
+                background-image: url("../imagenes/fondo_menu.jpg");
+                background-repeat: no-repeat;
+                background-size: 100%;
             }
             #menu{  
                 position:absolute;
                 height:5%;  
                 top:160px;
-                left:200px;
+                right:10%;
                 width: 75%;
                 height: 90px;
                 z-index:100;
@@ -213,10 +207,9 @@
                 z-index:100;
             }
             .boton_menu{
-                border:1px solid #fff;
                 position:relative;
                 width:88px;
-                float: left;
+                float: right;
             }
             .boton_menu a:visited{
                 color:#fff;
@@ -224,7 +217,12 @@
             .logo{
                 position:absolute;
                 padding-top: 20px;
-                left:1%;
+                left:5%;
+				top:0;
+				width:250px;
+				height:80px;
+				background-color: #0090D7;
+				text-align: center;
             }
             .ligas{
                 position:absolute;
@@ -265,7 +263,7 @@
                 left: 10px;
                 width: 184px;
                 height: 27px;
-                background-color:#0140A5;  
+                background-color:#0090D7;  
                 text-align: right;
             }   
 
@@ -285,7 +283,7 @@
                 top: 34px;
                 width: 21px;
                 height: 420px;
-                background-color:#eaeaea;  
+                background-color:#EAEAEA;  
             }  
 
             #contenido_menu_lateral{
@@ -294,7 +292,7 @@
                 top: 34px;
                 width: 163px;
                 height: 420px;
-                background-color:#eaeaea;  
+                background-color:#EAEAEA;  
             }  
 
             #ligas_menu_lateral{
@@ -308,7 +306,7 @@
             #ligas_menu_lateral p{
                 position:relative;
                 left: 6px;
-                color: #FFF;
+                color: #000;
                 font-size : 12px;
                 font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
                 font-weight: bold;
@@ -321,7 +319,7 @@
             }  
 
             #ligas_menu_lateral p a:hover{
-                color: #202C44;
+                color: #0090D7;
             }
 
             #titulo_menu_superior{
@@ -330,7 +328,7 @@
                 left: 10px;
                 width: 184px;
                 height: 42px;
-                background-color:#0140A5;  
+                background-color:#0090D7;  
                 text-align: right;
             }   
 
@@ -347,25 +345,20 @@
 
             #datos_encabezado{
                 position:absolute;
-                top: 30px;
+                top: 10px;
                 right: 10%;
-                left:280px;
+                width:480px;
                 height: 120px;
                 color: #fff;
                 font-size : 12px;
                 font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
                 padding: 10px;
-                border-radius: 10px;
-                background: #00227B;
-                background: -webkit-linear-gradient(#00227B, #0145AA); /* For Safari 5.1 to 6.0 */
-                background: -o-linear-gradient(#00227B, #0145AA); /* For Opera 11.1 to 12.0 */
-                background: -moz-linear-gradient(#00227B, #0145AA); /* For Firefox 3.6 to 15 */
-                background: linear-gradient(#00227B, #0145AA); /* Standard syntax */
+                background: #000;
             }
 
             #datos_encabezado_nombre_usuario{
                 position:absolute;
-                top: 2px;
+                top: 12px;
                 right: 10px;
                 width: 378px;
                 height: 18px;
@@ -375,7 +368,7 @@
 
             #datos_encabezado_nombre_empresa{
                 position:absolute;
-                top: 20px;
+                top: 30px;
                 right: 10px;
                 width: 600px;
                 height: 18px; 
@@ -386,7 +379,7 @@
 
             #datos_encabezado_fecha_inicio_titulo{
                 position:absolute;
-                top: 48px;
+                top: 58px;
                 right: 335px;
                 width: 140px;
                 height: 18px; 
@@ -396,7 +389,7 @@
 
             #datos_encabezado_fecha_inicio_input{
                 position:absolute;
-                top: 48px;
+                top: 58px;
                 right: 265px;
                 width: 66px;
                 height: 18px; 
@@ -405,7 +398,7 @@
 
             #datos_encabezado_fecha_fin_titulo{
                 position:absolute;
-                top: 66px;
+                top: 76px;
                 right: 335px;
                 width: 140px;
                 height: 18px; 
@@ -415,7 +408,7 @@
 
             #datos_encabezado_fecha_fin_input{
                 position:absolute;
-                top: 66px;
+                top: 76px;
                 right: 265px;
                 width: 66px;
                 height: 18px; 
@@ -424,7 +417,7 @@
 
             #datos_encabezado_dias_fin_fondo_titulo{
                 position:absolute;
-                top: 84px;
+                top: 94px;
                 right: 335px;
                 width: 140px;
                 height: 18px; 
@@ -434,7 +427,7 @@
 
             #datos_encabezado_dias_fin_fondo_input{
                 position:absolute;
-                top: 84px;
+                top: 94px;
                 right: 265px;
                 width: 66px;
                 height: 18px; 
@@ -443,7 +436,7 @@
 
             #datos_encabezado_numero_participantes_titulo{
                 position:absolute;
-                top: 48px;
+                top: 58px;
                 right: 95px;
                 width: 170px;
                 height: 18px; 
@@ -453,7 +446,7 @@
 
             #datos_encabezado_numero_participantes_input{
                 position:absolute;
-                top: 48px;
+                top: 58px;
                 right: 10px;
                 width: 78px;
                 height: 18px; 
@@ -462,7 +455,7 @@
 
             #datos_encabezado_fecha_ultimo_movimiento_titulo{
                 position:absolute;
-                top: 66px;
+                top: 76px;
                 right: 95px;
                 width: 170px;
                 height: 18px; 
@@ -472,7 +465,7 @@
 
             #datos_encabezado_fecha_ultimo_movimiento_input{
                 position:absolute;
-                top: 66px;
+                top: 76px;
                 right: 10px;
                 width: 78px;
                 height: 18px; 
@@ -481,7 +474,7 @@
 
             #datos_encabezado_solicitudes_titulo{
                 position:absolute;
-                top: 84px;
+                top: 94px;
                 right: 95px;
                 width: 170px;
                 height: 18px; 
@@ -491,7 +484,7 @@
 
             #datos_encabezado_solicitudes_input{
                 position:absolute;
-                top: 84px;
+                top: 94px;
                 right: 10px;
                 width: 78px;
                 height: 18px; 
@@ -500,7 +493,7 @@
 
             #datos_encabezado_saldo_total_titulo{
                 position:absolute;
-                top: 102px;
+                top: 112px;
                 right: 95px;
                 width: 120px;
                 height: 30px;
@@ -511,7 +504,7 @@
 
             #datos_encabezado_saldo_total_input{
                 position:absolute;
-                top: 104px;
+                top: 114px;
                 right: 0px;
                 width: 88px;
                 height: 18px; 
@@ -520,10 +513,10 @@
 
             #menu_user_logout{
                 position:absolute;
-                top: 0px;
-                right: 5%;
-                width: 400px;
-                height: 50px; 
+                top: 50px;
+                right: 1%;
+                width: 100px;
+                height: 150px; 
                 text-align: left;
                 color: #0140A5;
                 font-size : 13px;
@@ -543,32 +536,25 @@
 
             #menu_user_logout a{
                 position: relative; 
-                color: #0140A5;
+                color: #0090D7;
+				text-shadow: 1px 1px #fff;
                 font-size : 13px;
                 font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
                 display: block; 
                 padding: 5px 5px; 
-                margin-bottom: -1px; 
+                margin-left: 1px; 
                 float: left;
             }
 
             #menu_user_logout a:hover{
-                color: #FFF;
+                color: #fff;
+				text-shadow: 0px 0px #fff;
                 font-size : 13px;
                 font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
                 display: block; 
                 padding: 5px 5px; 
-                margin-bottom: -1px; 
-                border:1px solid #202C44; 
-                -webkit-border-radius: 1px; 
-                -moz-border-radius: 1px;border-radius: 1px;
-                text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
-                background-color: #202C44; background-image: -webkit-gradient(linear, left top, left bottom, from(#202C44), to(#506895));
-                background-image: -webkit-linear-gradient(top, #202C44, #506895);
-                background-image: -moz-linear-gradient(top, #202C44, #506895);
-                background-image: -ms-linear-gradient(top, #202C44, #506895);
-                background-image: -o-linear-gradient(top, #202C44, #506895);
-                background-image: linear-gradient(to bottom, #202C44, #506895);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#202C44, endColorstr=#506895);
+                margin-left: 1px; 
+                background-color: #0090D7;
             }
             .imagen_empresa {
                 width: 80px;

@@ -17,7 +17,7 @@
 <%} else {%>
 <html>
     <head>
-        <title>Grupo Salinas - PluriOne</title>
+        <title>MONEX Grupo Financiero - Servicios y Productos Financieros</title>
         <link rel="stylesheet" href="../general.css">
         <style type="text/css">
             .fondo{
@@ -26,75 +26,119 @@
                 left:0;
                 width:100%;
                 height:100%;
-                background: #00227B;
-                background: -webkit-linear-gradient(#00227B, #0145AA); /* For Safari 5.1 to 6.0 */
-                background: -o-linear-gradient(#00227B, #0145AA); /* For Opera 11.1 to 12.0 */
-                background: -moz-linear-gradient(#00227B, #0145AA); /* For Firefox 3.6 to 15 */
-                background: linear-gradient(#00227B, #0145AA); /* Standard syntax */
+                background: #136aa0;
+                background: -webkit-linear-gradient(#136aa0, #136aa0); /* For Safari 5.1 to 6.0 */
+                background: -o-linear-gradient(#136aa0, #136aa0); /* For Opera 11.1 to 12.0 */
+                background: -moz-linear-gradient(#136aa0, #136aa0); /* For Firefox 3.6 to 15 */
+                background: linear-gradient(#136aa0, #136aa0); /* Standard syntax */
             }
-            .boton_general{
-                border:1px solid #202C44; -webkit-border-radius: 1px; -moz-border-radius: 1px;border-radius: 1px;
-                font-size:12px;font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif; padding: 15px 30px 15px 30px; text-decoration:none; display:inline-block;text-shadow: -1px -1px 0 rgba(0,0,0,0.3); color: #FFFFFF;
-                background-color: #202C44; background-image: -webkit-gradient(linear, left top, left bottom, from(#202C44), to(#202C44));
-                background-image: -webkit-linear-gradient(top, #202C44, #202C44);
-                background-image: -moz-linear-gradient(top, #202C44, #202C44);
-                background-image: -ms-linear-gradient(top, #202C44, #202C44);
-                background-image: -o-linear-gradient(top, #202C44, #202C44);
-                background-image: linear-gradient(to bottom, #202C44, #202C44);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#202C44, endColorstr=#202C44);
+            .boton_general{ 
+                width:86px;
+                -moz-border-radius: 1px;border-radius: 1px;
+                font-size:14px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif; 
+                padding-top: 12px; 
+                padding-bottom: 12px; 
+                text-decoration:none; 
+                text-align: center;
+                display:inline-block;
+                text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
+                color: #FFFFFF;
+                background-color: #0090D7;
             }
-            .boton_general:hover{
-                font-size:12px;font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif; padding: 15px 30px 15px 30px; text-decoration:none; display:inline-block;text-shadow: -1px -1px 0 rgba(0,0,0,0.3); color: #FFFFFF;
-                border:1px solid #202C44; color: #FFFFFF;
-                background-color: #202C44; background-image: -webkit-gradient(linear, left top, left bottom, from(#202C44), to(#506895));
-                background-image: -webkit-linear-gradient(top, #202C44, #506895);
-                background-image: -moz-linear-gradient(top, #202C44, #506895);
-                background-image: -ms-linear-gradient(top, #202C44, #506895);
-                background-image: -o-linear-gradient(top, #202C44, #506895);
-                background-image: linear-gradient(to bottom, #202C44, #506895);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#202C44, endColorstr=#506895);
-            }
-            .boton_general:visited{
-                color:#FFF;
+            .boton_general:hover{   
+                width:86px;
+                font-size:14px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                padding-top: 12px; 
+                padding-bottom: 12px; 
+                text-decoration:none; 
+                text-align: center;
+                display:inline-block;
+                text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
+                color: #FFFFFF;
+                background-color: #0090D7; background-image: -webkit-gradient(linear, left top, left bottom, from(#0140A5), to(#0090D7));
+                background-image: -webkit-linear-gradient(top, #0140A5, #0090D7);
+                background-image: -moz-linear-gradient(top, #0140A5, #0090D7);
+                background-image: -ms-linear-gradient(top, #0140A5, #0090D7);
+                background-image: -o-linear-gradient(top, #0140A5, #0090D7);
+                background-image: linear-gradient(to bottom, #0140A5, #0090D7);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#0140A5, endColorstr=#0090D7);
+                color: #FFFFFF;
             }
             #contenedor{
-                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                position:relative;
+                height:100%;
+                min-height: 600px;
             }  
             #cabecera{
                 position:relative;
-                height:25%;  
-            }  
+                height:182px;
+                background-color: #ccc;
+                background-image: url("../imagenes/fondo_menu.jpg");
+                background-repeat: no-repeat;
+                background-size: 100%;
+            }
             #menu{  
-                position:relative;
+                position:absolute;
                 height:5%;  
-            }  
-            #izquierda{  
+                top:160px;
+                right:10%;
+                width: 75%;
+                height: 90px;
+                z-index:100;
+            }
+            #izquierda{
+                position: absolute;
+                top:180px;
                 height:70%;
                 float:left;  
                 width:0%;  
             }  
             #contenido{
-                position: absolute;
-                left:10%;  
-                align-content: center;
-                right: 10%;
-                top: 250px;
+                top: 0;
+		left: 190px;
+                position: relative;
+                height:auto;  
+                width:80%;
             } 
             #contenido_centrable{
                 width:200px;height:50px;margin:5px auto;text-align: center;
             } 
             #pie{  
-                height:5%;  
-                background-color:#f1f1f2;  
-                clear:both;  
-            } 
+                clear: both;
+                position: relative;
+                height:32px;  
+                width:100%;
+                background-color:#0140A5;  
+                bottom : 0px;
+            }  
             .boton_salir{
+                border:1px solid #fff;
                 position:absolute;
-                bottom:0;
-                right:8%;
+                right:0;
+            }
+            .boton_salir_2{
+                position:absolute;
+                right:100px;
+                z-index:100;
+            }
+            .boton_menu{
+                position:relative;
+                width:88px;
+                float: right;
+            }
+            .boton_menu a:visited{
+                color:#fff;
             }
             .logo{
                 position:absolute;
-                top:10%;
+                padding-top: 20px;
                 left:5%;
+                top:0;
+                width:250px;
+                height:100px;
+                background-color: #0090D7;
+                text-align: center;
             }
             .ligas{
                 position:absolute;
@@ -102,23 +146,33 @@
                 left:15%;
             }
             .textoLinks {
-                font-size : 20px;
+                font-size : 16px;
                 font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
                 font-weight: bold;
-                color: #000;
+                color: #0090D7;
                 padding: 5px;
             }
+
+            .textoLinks:Visited {
+                color: #000;
+                font-size : 16px;
+            }
+
+            .textoLinks:Active {
+                color: #000;
+                font-size : 16px;
+            }
+
             .textoLinks:Hover {
-                color: #0140A5;
-                font-size : 20px;
-                font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
-                font-weight: bold;
+                color: #000;
+                font-size : 16px;
                 text-decoration:underline;
             }
 
             .centrado{
                 align-items: center;
                 padding: 10px;
+                top:50px;
             }
             .centrado:Hover{
                 color: #0140A5;
@@ -136,8 +190,7 @@
     <body>
         <div id ="contenedor">
             <div id ="cabecera">
-                <div class="fondo"></div>
-                <div class="logo"><img src="../logo_blanco.png" height="90" width="auto"></div>
+                <div class="logo"><img width="180" height="auto" src="../logo_blanco.png"></div>
             </div>  
             <div id ="menu">
                 <div class="boton_salir">
@@ -165,8 +218,8 @@
                     </div>
                 </div>
             </div>  
-            <div id ="pie"></div>  
-        </div>  
+        </div> 
+        <div id ="pie"></div>  
     </body>
 </html>
 <%}%>

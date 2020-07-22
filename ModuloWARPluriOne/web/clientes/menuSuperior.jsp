@@ -87,40 +87,40 @@ if(null != objGrupo){
 </div>  
 <div id ="menu">
     <div class="boton_menu">
-        <a class="boton_general" href="../clientes/entrada.jsp?ran=<%=Math.random()%>">Inicio</a>
+        <a class="boton_general" href="../clientes/salir.jsp">Salir</a>
     </div>
-    <%if(numPlan.equals("1")) {%>
-    <div class="boton_menu">
-        <a class="boton_general" href="../clientes/menuFA.jsp?ran=<%=Math.random()%>">Fondos de Ahorro</a>
-    </div>
-    <%}
-    if(numPlan.equals("3") || (numPlan3!=null && numPlan3.equals("3"))) {%>
-    <div class="boton_menu">
-        <a class="boton_general" href="../clientes/menuCA.jsp?ran=<%=Math.random()%>">Cajas de Ahorro</a>
-    </div>
-    <%}
-    if(numPlan.equals("2") || (numPlan2!=null && numPlan2.equals("2"))) {%>
-    <div class="boton_menu">
-        <a class="boton_general" href="../clientes/menuPP.jsp?ran=<%=Math.random()%>">Pensiones</a>
-    </div>
-    <%}
-    if(esCorporativo) {%>
-    <div class="boton_menu">
-        <a class="boton_general" href="../clientes/menuCorporativosGral.jsp?ran=<%=Math.random()%>">Corporativo</a>
-    </div>
-    <%}
-    if(permisoUsuarios!=null && permisoUsuarios.equals("true")) {%>
-    <div class="boton_menu">
-        <a class="boton_general" href="../clientesUsuarios/administracionUsuarios4.jsp?ran=<%=Math.random()%>">Usuarios</a>
-    </div>
-    <%}%>
     <%if(permisoPersonales!=null && permisoPersonales.equals("true")) {%>
     <div class="boton_menu">
         <a class="boton_general" href="../clientesDatosPersonales/modificarDatosPersonalesCliente.jsp?ran=<%=Math.random()%>">Personales</a>
     </div>
     <%}%>
+    <%if(permisoUsuarios!=null && permisoUsuarios.equals("true")) {%>
     <div class="boton_menu">
-        <a class="boton_general" href="../clientes/salir.jsp">Salir</a>
+        <a class="boton_general" href="../clientesUsuarios/administracionUsuarios4.jsp?ran=<%=Math.random()%>">Usuarios</a>
+    </div>
+    <%}%>
+    <%if(esCorporativo) {%>
+    <div class="boton_menu">
+        <a class="boton_general" href="../clientes/menuCorporativosGral.jsp?ran=<%=Math.random()%>">Corporativo</a>
+    </div>
+    <%}%>
+    <%if(numPlan.equals("2") || (numPlan2!=null && numPlan2.equals("2"))) {%>
+    <div class="boton_menu">
+        <a class="boton_general" href="../clientes/menuPP.jsp?ran=<%=Math.random()%>">Pensiones</a>
+    </div>
+    <%}%>
+    <%if(numPlan.equals("3") || (numPlan3!=null && numPlan3.equals("3"))) {%>
+    <div class="boton_menu">
+        <a class="boton_general" href="../clientes/menuCA.jsp?ran=<%=Math.random()%>">Cajas de Ahorro</a>
+    </div>
+    <%}%>
+    <%if(numPlan.equals("1")) {%>
+    <div class="boton_menu">
+        <a class="boton_general" href="../clientes/menuFA.jsp?ran=<%=Math.random()%>">Fondos de Ahorro</a>
+    </div>
+    <%}%>
+    <div class="boton_menu">
+        <a class="boton_general" href="../clientes/entrada.jsp?ran=<%=Math.random()%>">Inicio</a>
     </div>
 </div>
 <%} else {

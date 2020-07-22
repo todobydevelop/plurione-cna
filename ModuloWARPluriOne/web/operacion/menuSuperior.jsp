@@ -58,10 +58,10 @@
 <div id="menu_user_logout">
     <a class="menu_user_logout_item" href="../operacion/entrada.jsp?ran=<%=Math.random()%>"><i class="fa fa-home fa-fw"></i>&nbsp; Inicio</a>
     <%if (permisos.get("6") != null || objUsuarioEnSesion.getTipo() == 1) {%>
-    <a class="menu_user_logout_item" href="../operacionDatosPersonales/modificarDatosPersonales.jsp?ran=<%=Math.random()%>"><i class="fa fa-user fa-fw"></i>Mis datos</a>
+    <a class="menu_user_logout_item" href="../operacionDatosPersonales/modificarDatosPersonales.jsp?ran=<%=Math.random()%>"><i class="fa fa-user fa-fw"></i>&nbsp; Mis datos</a>
     <%}%>
-    <a class="menu_user_logout_item" href="../operacion/seleccionPlan.jsp?ran=<%=Math.random()%>"><i class="fa fa-list-alt fa-fw"></i>Cambiar plan</a>
-    <a class="menu_user_logout_item" href="../operacion/salir.jsp?ran=<%=Math.random()%>"><i class="fa fa-sign-out-alt fa-fw"></i>Salir</a>
+    <a class="menu_user_logout_item" href="../operacion/seleccionPlan.jsp?ran=<%=Math.random()%>"><i class="fa fa-list-alt fa-fw"></i>&nbsp; Cambiar plan</a>
+    <a class="menu_user_logout_item" href="../operacion/salir.jsp?ran=<%=Math.random()%>"><i class="fa fa-sign-out-alt fa-fw"></i>&nbsp; Salir</a>
 
 </div>			
 <div id ="datos_encabezado">

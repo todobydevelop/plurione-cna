@@ -135,7 +135,7 @@
                                 <td align="right" class="TitulosGris">Usuario</td>
                                 <td class="inp"><label>
                                         <div align="left">
-                                            <input name="j_username" type="text" class="estilos_menu" size="12" maxlength="<%=NegConstantes.LongitudesCampos.USUARIO%>"/>
+                                            <input name="txtUsr" type="text" class="estilos_menu" size="12" maxlength="<%=NegConstantes.LongitudesCampos.USUARIO%>"/>
                                             <input type="hidden" name="usr"/>
                                         </div>
                                     </label></td>
@@ -144,7 +144,7 @@
                             <tr>
                                 <td align="right" class="TitulosGris">Clave</td>
                                 <td class="inp"><div align="left">
-                                        <input name="j_password" type="password" class="estilos_menu" size="12" maxlength="<%=NegConstantes.LongitudesCampos.CONTRASENIA%>"/>
+                                        <input name="txtPas" type="password" class="estilos_menu" size="12" maxlength="<%=NegConstantes.LongitudesCampos.CONTRASENIA%>"/>
                                         <input type="hidden" name="psw"/>
                                     </div>          
                                 </td>                  

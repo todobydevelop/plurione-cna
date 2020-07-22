@@ -144,7 +144,7 @@ if(verIndividuales.equals("5")){%>
     String verDepositosExtraordinarios = request.getParameter("verDepositosExtraordinarios");
     
     if(verDepositosExtraordinarios!=null && verDepositosExtraordinarios.equals("1")){%>
-    <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../operacionDepositosExtraordinarios/listaTipoDepositos.jsp.jsp?idGrupo=<%=idGrupo%>&ran=<%=Math.random()%>">Dep&oacute;sitos Extraordinarios</a></p>
+    <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../operacionDepositosExtraordinarios/listaTipoDepositos.jsp?idGrupo=<%=idGrupo%>&ran=<%=Math.random()%>">Dep&oacute;sitos Extraordinarios</a></p>
     <%}
     
     if(verIncidencias!=null && verIncidencias.equals("1")){%>

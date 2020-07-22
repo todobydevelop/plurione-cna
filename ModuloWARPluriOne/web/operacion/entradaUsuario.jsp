@@ -1,4 +1,4 @@
-<%@page contentType="text/html" import="mx.com.plurione.obj.*,mx.com.plurione.neg.*,java.util.*" session="true"%>
+<%@page contentType="text/html" import="sis.obj.*,sis.neg.*,java.util.*" session="true"%>
 <%
     response.setHeader("Cache-Control", "no-cache");
     response.setHeader("Cache-Control", "no-store");
@@ -72,14 +72,14 @@
                 text-decoration:none; 
                 text-align: center;
                 display:inline-block;
-                text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
+                text-shadow: -1px -1px 0 rgba(0,0,0,0.3);
                 color: #FFFFFF;
-                background-color: #117F40; background-image: -webkit-gradient(linear, left top, left bottom, from(#117F40), to(#117F40));
-                background-image: -webkit-linear-gradient(top, #117F40, #117F40);
-                background-image: -moz-linear-gradient(top, #117F40, #117F40);
-                background-image: -ms-linear-gradient(top, #117F40, #117F40);
-                background-image: -o-linear-gradient(top, #117F40, #117F40);
-                background-image: linear-gradient(to bottom, #117F40, #117F40);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#117F40, endColorstr=#117F40);
+                background-color: #202C44; background-image: -webkit-gradient(linear, left top, left bottom, from(#202C44), to(#202C44));
+                background-image: -webkit-linear-gradient(top, #202C44, #202C44);
+                background-image: -moz-linear-gradient(top, #202C44, #202C44);
+                background-image: -ms-linear-gradient(top, #202C44, #202C44);
+                background-image: -o-linear-gradient(top, #202C44, #202C44);
+                background-image: linear-gradient(to bottom, #202C44, #202C44);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#202C44, endColorstr=#202C44);
             }
             .boton_general:hover{   
                 width:110px;
@@ -94,13 +94,12 @@
                 text-align: center;
                 display:inline-block;
                 text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
-                color: #FFFFFF;
-                background-color: #117F40; background-image: -webkit-gradient(linear, left top, left bottom, from(#117F40), to(#3CB353));
-                background-image: -webkit-linear-gradient(top, #117F40, #3CB353);
-                background-image: -moz-linear-gradient(top, #117F40, #3CB353);
-                background-image: -ms-linear-gradient(top, #117F40, #3CB353);
-                background-image: -o-linear-gradient(top, #117F40, #3CB353);
-                background-image: linear-gradient(to bottom, #117F40, #3CB353);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#117F40, endColorstr=#3CB353);
+                background-color: #202C44; background-image: -webkit-gradient(linear, left top, left bottom, from(#202C44), to(#506895));
+                background-image: -webkit-linear-gradient(top, #202C44, #506895);
+                background-image: -moz-linear-gradient(top, #202C44, #506895);
+                background-image: -ms-linear-gradient(top, #202C44, #506895);
+                background-image: -o-linear-gradient(top, #202C44, #506895);
+                background-image: linear-gradient(to bottom, #202C44, #506895);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#202C44, endColorstr=#506895);
                 color: #FFFFFF;
             }
 

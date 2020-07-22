@@ -100,7 +100,7 @@
     </div>
     <%if(fechaUltimoMov.equals("31/12/1969")){%>
     <div id ="datos_encabezado_fecha_ultimo_movimiento_titulo">
-        La empresa no tiene movimientos.
+        Sin movimientos
     </div>  
     <div id ="datos_encabezado_fecha_ultimo_movimiento_input">
     </div> 

@@ -143,7 +143,7 @@
     <%if (permisos.get("2") != null || objUsuarioEnSesion.getTipo() == 1) {%>
     <div class="boton_menu">
         <%if (((String) session.getAttribute("plan")).equals("1") ||((String) session.getAttribute("plan")).equals("3") ||((String) session.getAttribute("plan")).equals("4")){%>
-        <a class="boton_general" href="../operacionAportaciones/aportacionFA.jsp.jsp?ran=<%=Math.random()%>">Operaci&oacute;n</a>
+        <a class="boton_general" href="../operacionAportaciones/aportacionFA.jsp?ran=<%=Math.random()%>">Operaci&oacute;n</a>
         <%}else if(((String) session.getAttribute("plan")).equals("2")) {%>
         <a class="boton_general" href="../operacionAportaciones/aportacionPP.jsp?ran=<%=Math.random()%>">Operaci&oacute;n</a>
         <%}else{%>

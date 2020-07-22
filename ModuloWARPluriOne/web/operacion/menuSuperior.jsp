@@ -129,36 +129,30 @@
     <%}%>
 </div>  
 <div id ="menu">
-    <%if (permisos.get("1") != null || objUsuarioEnSesion.getTipo() == 1 || objUsuarioEnSesion.getTipo() == 5 || objUsuarioEnSesion.getTipo() == sis.neg.NegConstantes.TiposDeUsuarios.CONTRALORIA) {%>
+    <%
+        if (objUsuarioEnSesion.getTipo() == 1) {%>
     <div class="boton_menu">
-        <a class="boton_general" href="../operacionGrupos/listaGrupos.jsp?ran=<%=Math.random()%>">Empresas</a>
+        <a class="boton_general" href="../operacionOperativos/menuOperativos.jsp?ran=<%=Math.random()%>">Operativos</a>
     </div>
     <%}%>
-    <%if (permisos.get("11") != null || objUsuarioEnSesion.getTipo() == 1) {%>
+    <%if (permisos.get("7") != null || objUsuarioEnSesion.getTipo() == 1) {%>
     <div class="boton_menu">
-        <a class="boton_general" href="../operacionCorporativos/listaCorporativos.jsp?ran=<%=Math.random()%>">Corporativos</a>
+        <a class="boton_general" href="../bitacora/bitacora.jsp?ran=<%=Math.random()%>">Bit&aacute;cora</a>
     </div>
     <%}%>
-    <%if(grupoObj!=null){%>
-    <%if (permisos.get("2") != null || objUsuarioEnSesion.getTipo() == 1) {%>
+    <%if (permisos.get("5") != null || permisos.get("12") != null || objUsuarioEnSesion.getTipo() == 1) {%>
     <div class="boton_menu">
-        <%if (((String) session.getAttribute("plan")).equals("1") ||((String) session.getAttribute("plan")).equals("3") ||((String) session.getAttribute("plan")).equals("4")){%>
-        <a class="boton_general" href="../operacionAportaciones/aportacionFA.jsp?ran=<%=Math.random()%>">Operaci&oacute;n</a>
-        <%}else if(((String) session.getAttribute("plan")).equals("2")) {%>
-        <a class="boton_general" href="../operacionAportaciones/aportacionPP.jsp?ran=<%=Math.random()%>">Operaci&oacute;n</a>
+        <%if(grupoObj!=null){%>
+        <a class="boton_general" href="../operacionUsuarios/administracionUsuarios3.jsp?ran=<%=Math.random()%>">Usuarios</a>
         <%}else{%>
-        <a class="boton_general" href="../operacion/menuOperacion.jsp?ran=<%=Math.random()%>">Operaci&oacute;n</a>
+        <a class="boton_general" href="../operacionUsuarios/administracionUsuarios2.jsp?ran=<%=Math.random()%>">Usuarios</a>
         <%}%>
     </div>
     <%}%>
-    <%if (permisos.get("10") != null || objUsuarioEnSesion.getTipo() == 1) {%>
+    <%if(grupoObj!=null){%>
+    <%if (permisos.get("4") != null || objUsuarioEnSesion.getTipo() == 1) {%>
     <div class="boton_menu">
-        <a class="boton_general" href="../operacionReglas/definicionValores.jsp?ran=<%=Math.random()%>">Reglas</a>
-    </div>
-    <%}%>
-    <%if (permisos.get("3") != null || objUsuarioEnSesion.getTipo() == 1) {%>
-    <div class="boton_menu">
-        <a class="boton_general" href="../operacionIndices/reglasDelPlan.jsp?ran=<%=Math.random()%>">&Iacute;ndices</a>
+        <a class="boton_general" href="../operacionFondos/fondos.jsp?ran=<%=Math.random()%>">Fondos</a>
     </div>
     <%}%>
     <%
@@ -178,31 +172,36 @@
         </div>
     <%}%>
     <%}%>
-    <%if (permisos.get("4") != null || objUsuarioEnSesion.getTipo() == 1) {%>
+    <%if (permisos.get("3") != null || objUsuarioEnSesion.getTipo() == 1) {%>
     <div class="boton_menu">
-        <a class="boton_general" href="../operacionFondos/fondos.jsp?ran=<%=Math.random()%>">Fondos</a>
+        <a class="boton_general" href="../operacionIndices/reglasDelPlan.jsp?ran=<%=Math.random()%>">&Iacute;ndices</a>
     </div>
     <%}%>
-    <%}%>
-    <%if (permisos.get("5") != null || permisos.get("12") != null || objUsuarioEnSesion.getTipo() == 1) {%>
+    <%if (permisos.get("10") != null || objUsuarioEnSesion.getTipo() == 1) {%>
     <div class="boton_menu">
-        <%if(grupoObj!=null){%>
-        <a class="boton_general" href="../operacionUsuarios/administracionUsuarios3.jsp?ran=<%=Math.random()%>">Usuarios</a>
+        <a class="boton_general" href="../operacionReglas/definicionValores.jsp?ran=<%=Math.random()%>">Reglas</a>
+    </div>
+    <%}%>
+    <%if (permisos.get("2") != null || objUsuarioEnSesion.getTipo() == 1) {%>
+    <div class="boton_menu">
+        <%if (((String) session.getAttribute("plan")).equals("1") ||((String) session.getAttribute("plan")).equals("3") ||((String) session.getAttribute("plan")).equals("4")){%>
+        <a class="boton_general" href="../operacionAportaciones/aportacionFA.jsp?ran=<%=Math.random()%>">Operaci&oacute;n</a>
+        <%}else if(((String) session.getAttribute("plan")).equals("2")) {%>
+        <a class="boton_general" href="../operacionAportaciones/aportacionPP.jsp?ran=<%=Math.random()%>">Operaci&oacute;n</a>
         <%}else{%>
-        <a class="boton_general" href="../operacionUsuarios/administracionUsuarios2.jsp?ran=<%=Math.random()%>">Usuarios</a>
+        <a class="boton_general" href="../operacion/menuOperacion.jsp?ran=<%=Math.random()%>">Operaci&oacute;n</a>
         <%}%>
     </div>
     <%}%>
-    <%if (permisos.get("7") != null || objUsuarioEnSesion.getTipo() == 1) {%>
+    <%}%>
+    <%if (permisos.get("11") != null || objUsuarioEnSesion.getTipo() == 1) {%>
     <div class="boton_menu">
-        <a class="boton_general" href="../bitacora/bitacora.jsp?ran=<%=Math.random()%>">Bit&aacute;cora</a>
+        <a class="boton_general" href="../operacionCorporativos/listaCorporativos.jsp?ran=<%=Math.random()%>">Corporativos</a>
     </div>
     <%}%>
-
-    <%
-        if (objUsuarioEnSesion.getTipo() == 1) {%>
+    <%if (permisos.get("1") != null || objUsuarioEnSesion.getTipo() == 1 || objUsuarioEnSesion.getTipo() == 5 || objUsuarioEnSesion.getTipo() == sis.neg.NegConstantes.TiposDeUsuarios.CONTRALORIA) {%>
     <div class="boton_menu">
-        <a class="boton_general" href="../operacionOperativos/menuOperativos.jsp?ran=<%=Math.random()%>">Operativos</a>
+        <a class="boton_general" href="../operacionGrupos/listaGrupos.jsp?ran=<%=Math.random()%>">Empresas</a>
     </div>
     <%}%>
 </div>

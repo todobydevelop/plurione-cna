@@ -350,6 +350,7 @@
                 width:480px;
                 height: 120px;
                 color: #fff;
+                opacity: 0.8;
                 font-size : 12px;
                 font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
                 padding: 10px;

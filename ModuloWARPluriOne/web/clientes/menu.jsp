@@ -557,7 +557,7 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
                 position:absolute;
                 top: 50px;
                 right: 1%;
-                width: 100px;
+                width: 120px;
                 height: 150px; 
                 text-align: left;
                 color: #0140A5;

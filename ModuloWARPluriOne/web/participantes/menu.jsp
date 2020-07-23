@@ -74,7 +74,7 @@
             <div class="am-header-left">
                 <a id="naviconLeft" href="" class="am-navicon d-none d-lg-flex"><i class="icon ion-navicon-round"></i></a>
                 <a id="naviconLeftMobile" href="" class="am-navicon d-lg-none"><i class="icon ion-navicon-round"></i></a>
-                <a href="index.html" class="am-logo"><img src="../img/logo.png" height="50px" width="auto"/></a>
+                <a href="entrada.jsp" class="am-logo"><img src="../img/logo.png" height="42px" width="auto"/></a>
             </div><!-- am-header-left -->
 
             <div class="am-header-right">

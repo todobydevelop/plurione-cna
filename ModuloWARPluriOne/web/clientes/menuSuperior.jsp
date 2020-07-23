@@ -119,9 +119,6 @@ if(null != objGrupo){
         <a class="boton_general" href="../clientes/menuFA.jsp?ran=<%=Math.random()%>">Fondos de Ahorro</a>
     </div>
     <%}%>
-    <div class="boton_menu">
-        <a class="boton_general" href="../clientes/entrada.jsp?ran=<%=Math.random()%>">Inicio</a>
-    </div>
 </div>
 <%} else {
         

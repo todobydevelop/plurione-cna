@@ -1,7 +1,7 @@
 
       </div><!-- am-pagebody -->
       <div class="am-footer">
-        <span>Copyright &copy;. PluriOne Financial Services 2019.</span>
+        <span></span>
       </div><!-- am-footer -->
     </div><!-- am-mainpanel -->
 

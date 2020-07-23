@@ -38,6 +38,7 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
     //System.out.println("vecPensiones: " + vecPensiones.size());
 
 
+    int tamCuadroNegro = 0;
     try{
 
         objUsuario = (ObjUsuario)session.getAttribute("ObjUsuario");
@@ -53,6 +54,17 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
 	permisosPlan = (Hashtable)(session.getAttribute("permisosPlan"));
 
 	objGrupo= new sis.ejb.AccesoEJB().inicializaEjbGrupos().traerGrupoParaUsuarioCliente(objUsuario);
+        int tamMaxNombreYGrupo = 0;
+        int tamNombre = (objUsuario!=null&&objUsuario.getNombre()!=null)?objUsuario.getNombre().length():0;
+        int tamGrupo = (objGrupo!=null&&objGrupo.getNombre()!=null)?objGrupo.getNombre().length():0;
+        tamMaxNombreYGrupo=tamGrupo>=tamNombre?tamGrupo:tamNombre;
+        if(tamMaxNombreYGrupo<20){
+            tamCuadroNegro = 200;
+        }else if(tamMaxNombreYGrupo>=20&&tamMaxNombreYGrupo<50){
+            tamCuadroNegro = (tamMaxNombreYGrupo*10)+50;
+        }else{
+            tamCuadroNegro=550;
+        }
         
         Hashtable parametrosA = null;
         Hashtable permisosAux = new sis.ejb.AccesoEJB().inicializaEjbPermisos().buscaPermisos(objUsuario.getIdUsuario());
@@ -389,8 +401,8 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
                 position:absolute;
                 top: 10px;
                 right: 10%;
-                width:480px;
-                height: 120px;
+                width:<%=tamCuadroNegro%>px;
+                height: 40px;
                 color: #fff;
                 opacity: 0.8;
                 font-size : 12px;

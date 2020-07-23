@@ -178,7 +178,7 @@
                 width:0%;  
             }  
             #contenido{
-                top: 0;
+                top: 50px;
 		left: 190px;
                 position: relative;
                 height:auto;  

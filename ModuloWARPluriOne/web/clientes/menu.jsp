@@ -171,27 +171,26 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
             }
             .boton_general{ 
                 width:86px;
+                display: table-cell;
+                vertical-align: middle;
                 -moz-border-radius: 1px;border-radius: 1px;
                 font-size:14px;
                 font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif; 
-                padding-top: 12px; 
-                padding-bottom: 12px; 
                 text-decoration:none; 
                 text-align: center;
-                display:inline-block;
                 text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
                 color: #FFFFFF;
                 background-color: #0090D7;
+                border:1px solid #fff;
             }
             .boton_general:hover{   
                 width:86px;
+                display: table-cell;
+                vertical-align: middle;
                 font-size:14px;
                 font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
-                padding-top: 12px; 
-                padding-bottom: 12px; 
                 text-decoration:none; 
                 text-align: center;
-                display:inline-block;
                 text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
                 color: #FFFFFF;
                 background-color: #0090D7; background-image: -webkit-gradient(linear, left top, left bottom, from(#0140A5), to(#0090D7));
@@ -264,6 +263,8 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
                 position:relative;
                 width:88px;
                 float: right;
+                display: table;
+                height:50px;
             }
             .boton_menu a:visited{
                 color:#fff;

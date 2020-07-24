@@ -20,7 +20,7 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
     Hashtable permisosPlan = null;
     String colorFondoMenuAbajo = "";
     ObjGrupo objGrupo = null;
-    String plan="0";
+    String plan= (String) session.getAttribute("plan");;
 
 
     Hashtable empEnCorporativo = null;

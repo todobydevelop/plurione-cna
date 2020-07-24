@@ -20,6 +20,7 @@ if(session.getAttribute("ObjGrupoSess") != null){
     request.setAttribute("swf", "../clientes/menuFondodeAhorroCliente.swf?"+(String)session.getAttribute("parametrosMenu") );
 }
 
+    session.setAttribute("plan", "1");
 %>
 <SCRIPT LANGUAGE='JavaScript' type="">
 <!--

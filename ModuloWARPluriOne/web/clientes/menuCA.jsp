@@ -17,7 +17,7 @@ if(session.getAttribute("ObjGrupoSess") != null){
     objGrupoA=new sis.ejb.AccesoEJB().inicializaEjbGrupos().traerGrupoParaUsuarioCliente((ObjUsuario)session.getAttribute("ObjUsuario"));
     parametros   = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(objGrupoA.getIdGrupo());
 }
-    
+    session.setAttribute("plan", "3");
 %>
 <SCRIPT LANGUAGE='JavaScript' type="">
 <!--

@@ -150,27 +150,24 @@
                             </a>
                         </li><!-- nav-item -->
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-gear-outline"></i>
+                            <a href="../participantes/menuReportesParticipante.jsp?plan=1" class="nav-link">
+                                <i class="icon ion-document-text"></i>
                                 <span>Reportes</span>
                             </a>
-                            <ul class="nav-sub">
-                                <li class="nav-item"><a href="../participantes/menuReportesParticipante.jsp?plan=1" class="nav-link">Ver reportes</a></li>
-                            </ul>
                         </li><!-- nav-item -->
                         <%if (((String) parametrosA.get("10")).equals("Si") & ((String) parametrosA.get("190")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-filing-outline"></i>
-                                <span><a href="../participantesPrestamo/solicitarPrestamo.jsp?plan=1">Solicitar pr&eacute;stamo</a></span>
+                            <a href="../participantesPrestamo/solicitarPrestamo.jsp?plan=1" class="nav-link with-sub">
+                                <i class="icon ion-cash"></i>
+                                <span>Solicitar pr&eacute;stamo</span>
                             </a>
                         </li><!-- nav-item -->
                         <%}
                             if (((String) parametrosA.get("217")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-analytics-outline"></i>
-                                <span><a href="../participantesRetiros/retirosSaldo.jsp?plan=1">Solicitar retiro</a></span>
+                            <a href="../participantesRetiros/retirosSaldo.jsp?plan=1" class="nav-link with-sub">
+                                <i class="icon ion-arrow-down-c"></i>
+                                <span>Solicitar retiro</span>
                             </a>
                         </li><!-- nav-item -->
                         <%}
@@ -206,7 +203,7 @@
                         </li><!-- nav-item -->
                         <li class="nav-item">
                             <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-gear-outline"></i>
+                                <i class="icon ion-document-text"></i>
                                 <span><a href="../participantes/menuReportesParticipante.jsp?plan=2">Reportes</a></span>
                             </a>
                         </li><!-- nav-item -->
@@ -223,69 +220,57 @@
                             </a>
                         </li><!-- nav-item -->
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-gear-outline"></i>
-                                <span>Reportes</span>
+                            <a href="../participantes/menuReportesParticipante.jsp?plan=3" class="nav-link">
+                                <i class="icon ion-document-text"></i>
+                                <span>Ver reportes</span>
                             </a>
-                            <ul class="nav-sub">
-                                <li class="nav-item"><a href="../participantes/menuReportesParticipante.jsp?plan=3" class="nav-link">Ver reportes</a></li>
-                            </ul>
                         </li><!-- nav-item -->
                         <%if (((String) parametrosA.get("10")).equals("Si") & ((String) parametrosA.get("190")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-gear-outline"></i>
-                                <span>Pr&eacute;stamo</span>
+                            <a href="../participantesPrestamo/solicitarPrestamo.jsp?plan=3" class="nav-link">
+                                <i class="icon ion-cash"></i>
+                                <span>Solicitar pr&eacute;stamo</span>
                             </a>
-                            <ul class="nav-sub">
-                                <li class="nav-item"><a href="../participantesPrestamo/solicitarPrestamo.jsp?plan=3" class="nav-link">Solicitar pr&eacute;stamo</a></li>
-                            </ul>
                         </li><!-- nav-item -->
                         <%}
                             if (((String) parametrosA.get("217")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-gear-outline"></i>
-                                <span>Retiros</span>
+                            <a href="../participantesRetiros/retirosSaldo.jsp?plan=3" class="nav-link">
+                                <i class="icon ion-arrow-down-c"></i>
+                                <span>Solicitar retiro</span>
                             </a>
-                            <ul class="nav-sub">
-                                <li class="nav-item"><a href="../participantesRetiros/retirosSaldo.jsp?plan=3" class="nav-link">Solicitar retiro</a></li>
-                            </ul>
                         </li><!-- nav-item -->
                         <%}
                             if (((String) parametrosA.get("248")).equals("Si") | ((String) parametrosA.get("212")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-gear-outline"></i>
-                                <span>Cuotas</span>
+                            <a href="../participantesHerramientas/cuotasApo.jsp?plan=3" class="nav-link with-sub">
+                                <i class="icon ion-android-sync"></i>
+                                <span>Modificaci&oacute;n de cuotas</span>
                             </a>
-                            <ul class="nav-sub">
-                                <li class="nav-item"><a href="../participantesHerramientas/cuotasApo.jsp?plan=3" class="nav-link">Modificaci&oacute;n de cuotas</a></li>
-                            </ul>
                         </li><!-- nav-item -->
                         <%}
                             if (((String) parametrosA.get("212")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-filing-outline"></i>
-                                <span><a href="../participantesHerramientas/reporteDeposito.jsp?plan=3">Reporte Dep&oacute;sito</a></span>
+                            <a href="../participantesHerramientas/reporteDeposito.jsp?plan=3" class="nav-link">
+                                <i class="icon ion-arrow-up-c"></i>
+                                <span>Reporte Dep&oacute;sito</span>
                             </a>
                         </li><!-- nav-item -->
                         <%}
                             if (((String) parametrosA.get("59")).equals("3")) {
                                 if (((String) parametrosA.get("240")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-filing-outline"></i>
-                                <span><a href="../participantesReportes/beneficiariosUniversidades.jsp?plan=3">Personas designadas</a></span>
+                            <a href="../participantesReportes/beneficiariosUniversidades.jsp?plan=3" class="nav-link">
+                                <i class="icon ion-ios-personadd"></i>
+                                <span>Personas designadas</span>
                             </a>
                         </li><!-- nav-item -->
                         <%}
                             if (((String) parametrosA.get("241")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-filing-outline"></i>
-                                <span><a href="../participantesReportes/beneficiariosAportaciones.jsp?plan=3">Beneficiarios aportaciones</a></span>
+                            <a href="../participantesReportes/beneficiariosAportaciones.jsp?plan=3" class="nav-link">
+                                <i class="icon ion-ios-people"></i>
+                                <span>Beneficiarios aportaciones</span>
                             </a>
                         </li><!-- nav-item -->
                         <%}
@@ -299,9 +284,9 @@
                         <%}
                             if (((String) parametrosA.get("243")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-filing-outline"></i>
-                                <span><a href="../participantesReportes/beneficiariosSeguros.jsp?plan=3">Aseguradora</a></span>
+                            <a href="../participantesReportes/beneficiariosSeguros.jsp?plan=3" class="nav-link with-sub">
+                                <i class="icon ion-ios-people-outline"></i>
+                                <span>Aseguradora</span>
                             </a>
                         </li><!-- nav-item -->
                         <%}
@@ -318,9 +303,9 @@
                                 }
                         %>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-navigate-outline"></i>
-                                <span><a href="<%=enlaceCalculadora%>">Calculadora</a></span>
+                            <a href="<%=enlaceCalculadora%>" class="nav-link with-sub">
+                                <i class="icon ion-ios-calculator"></i>
+                                <span>Calculadora</span>
                             </a>
                         </li><!-- nav-item -->
                         <%}%>
@@ -338,7 +323,7 @@
                         </li><!-- nav-item -->
                         <li class="nav-item">
                             <a href="" class="nav-link with-sub">
-                                <i class="icon ion-ios-gear-outline"></i>
+                                <i class="icon ion-document-text"></i>
                                 <span><a href="../participantes/menuReportesParticipante.jsp?plan=4">Reportes</a></span>
                             </a>
                         </li><!-- nav-item -->

@@ -514,48 +514,39 @@
 
             #menu_user_logout{
                 position:absolute;
-                top: 50px;
-                right: 1%;
-                width: 120px;
+                top: 20px;
+                right: 0;
+                width: 105px;
                 height: 150px; 
-                text-align: left;
-                color: #0140A5;
                 font-size : 13px;
                 font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
             }
-
-            #menu_user_logout_item{
+			
+            .menu_user_logout_item{
                 position: relative; 
-                color: #0140A5;
-                font-size : 13px;
-                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
-                display: block; 
-                padding: 10px 15px; 
-                margin-bottom: -1px; 
-                float: left;
-            }
-
-            #menu_user_logout a{
-                position: relative; 
-                color: #0090D7;
-				text-shadow: 1px 1px #fff;
-                font-size : 13px;
-                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
-                display: block; 
-                padding: 5px 5px; 
-                margin-left: 1px; 
-                float: left;
-            }
-
-            #menu_user_logout a:hover{
                 color: #fff;
-				text-shadow: 0px 0px #fff;
                 font-size : 13px;
                 font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
                 display: block; 
-                padding: 5px 5px; 
-                margin-left: 1px; 
+                padding: 4px 4px; 
+                float: right;
+                right: 0;
+                width: 105px;
                 background-color: #0090D7;
+				margin: 2px;
+            }
+
+            .menu_user_logout_item:hover{
+                color: #0090D7;
+                font-size : 13px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                display: block; 
+                padding: 4px 4px; 
+                float: right;
+                right: 0;
+                width: 105px;
+                background-color: #fff;
+				margin: 2px;
             }
             .imagen_empresa {
                 width: 80px;

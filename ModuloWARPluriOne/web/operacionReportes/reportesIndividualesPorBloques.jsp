@@ -99,9 +99,10 @@ function generaReporteResumenTodos(pagina,grupoNombre,idUsuario,tipoUsuario,plan
     }
 }
 
+iniciaVista();
 </script>
-<body onLoad="iniciaVista()">
 <BR><BR>
+<CENTER>
 <TABLE width="60%" BGCOLOR="#1369A2">
     <TR><TD CLASS="Subseccion">&nbsp;&nbsp;<B>REPORTES INDIVIDUALES POR BLOQUES</B></TD></TR>
     <TR><td BGCOLOR="#FFFFFF">
@@ -275,5 +276,5 @@ function generaReporteResumenTodos(pagina,grupoNombre,idUsuario,tipoUsuario,plan
 </td></TR>
 </TABLE>
 <A HREF="javascript:history.back()"><img src="../imagenes/botonRegresar.gif" border="0" alt=""/></A>
-</body>
+
 <%@ include file="../operacion/base.jsp" %>

@@ -6,7 +6,7 @@ String idGrupo = request.getParameter("idGrupo");
 sis.ejb.EjbBitacoraArchivosRemote ebar = new sis.ejb.AccesoEJB().inicializaEjbBitacoraArchivos();
 sis.ejb.EjbBitacoraDescripcionRemote ebdes = new sis.ejb.AccesoEJB().inicializaEjbBitacoraDescripcion();
 
-	String planB = request.getParameter("plan");
+	String planB = (String) session.getAttribute("plan");
         if(request.getParameter("idGrupo") == null){
 	if(planB.equals("1"))
 		request.setAttribute("swf", "../clientes/menuFondodeAhorroCliente.swf"+parametrosFlash);
@@ -50,15 +50,25 @@ sis.ejb.EjbBitacoraDescripcionRemote ebdes = new sis.ejb.AccesoEJB().inicializaE
     if((request.getParameter("criterio") != null) )
       criterio = request.getParameter("criterio").trim().toUpperCase();
 
-    if ((!criterio.equals("")) && (!criterioDeBusqueda.equals(""))){
+    if (!criterioDeBusqueda.equals("")){
 
         //SEGMENTOS
         if(objUsuario.getTipo() == sis.neg.NegConstantes.TIPO_USUARIO_SEGMENTACION_REGION ){
-		participantes = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerListaParticipantesGrupoPaginadoSeg(objGrupo.getIdGrupo(),plan,pagina,tamanioDePagina,criterioDeBusqueda,criterio,orden,sis.neg.NegConstantes.EstatusParticipantes.idsTodosLosParticipantes,(String)session.getAttribute("PatronClasificacion"));
-		numeroDePaginas = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerNumeroDePaginasSeg(tamanioDePagina,objGrupo.getIdGrupo(), plan, criterioDeBusqueda, criterio,(String)session.getAttribute("PatronClasificacion"));
+            if(!criterioDeBusqueda.equals("porTodos")){
+                participantes = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerListaParticipantesGrupoPaginadoSeg(objGrupo.getIdGrupo(),plan,pagina,tamanioDePagina,criterioDeBusqueda,criterio,orden,sis.neg.NegConstantes.EstatusParticipantes.idsTodosLosParticipantes,(String)session.getAttribute("PatronClasificacion"));
+                numeroDePaginas = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerNumeroDePaginasSeg(tamanioDePagina,objGrupo.getIdGrupo(), plan, criterioDeBusqueda, criterio,(String)session.getAttribute("PatronClasificacion"));
+            }else{
+                participantes = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerListaParticipantesGrupoPaginadoSeg(objGrupo.getIdGrupo(),plan,pagina,tamanioDePagina,orden,sis.neg.NegConstantes.EstatusParticipantes.idsTodosLosParticipantes,(String)session.getAttribute("PatronClasificacion"));
+                numeroDePaginas = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerNumeroDePaginasSeg(tamanioDePagina,objGrupo.getIdGrupo(), plan,(String)session.getAttribute("PatronClasificacion"));
+            }
         }else{
-		participantes = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerListaParticipantesGrupoPaginado(objGrupo.getIdGrupo(),plan,pagina,tamanioDePagina,criterioDeBusqueda,criterio,orden,sis.neg.NegConstantes.EstatusParticipantes.idsTodosLosParticipantes);
-		numeroDePaginas = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerNumeroDePaginas(tamanioDePagina,objGrupo.getIdGrupo(), plan, criterioDeBusqueda, criterio);
+            if(!criterioDeBusqueda.equals("porTodos")){
+                participantes = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerListaParticipantesGrupoPaginado(objGrupo.getIdGrupo(),plan,pagina,tamanioDePagina,criterioDeBusqueda,criterio,orden,sis.neg.NegConstantes.EstatusParticipantes.idsTodosLosParticipantes);
+                numeroDePaginas = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerNumeroDePaginas(tamanioDePagina,objGrupo.getIdGrupo(), plan, criterioDeBusqueda, criterio);
+            }else{
+                participantes = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerListaParticipantesGrupoPaginado(objGrupo.getIdGrupo(),plan,pagina,tamanioDePagina,orden,sis.neg.NegConstantes.EstatusParticipantes.idsTodosLosParticipantes);
+                numeroDePaginas = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerNumeroDePaginas(tamanioDePagina,objGrupo.getIdGrupo(), plan);
+            }
 	}
     }
 
@@ -75,15 +85,6 @@ sis.ejb.EjbBitacoraDescripcionRemote ebdes = new sis.ejb.AccesoEJB().inicializaE
 		estiloBusqueda="display: block";
 		estiloNombre="display: none";
 		estiloClave="display: block";
-	}else if(criterioDeBusqueda.equals("porTodos")){
-
-                if(objUsuario.getTipo() == sis.neg.NegConstantes.TIPO_USUARIO_SEGMENTACION_REGION ){
-                    participantes = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerListaParticipantesGrupoPaginadoSeg(objGrupo.getIdGrupo(),plan,pagina,tamanioDePagina,orden,sis.neg.NegConstantes.EstatusParticipantes.idsTodosLosParticipantes,(String)session.getAttribute("PatronClasificacion"));
-                    numeroDePaginas = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerNumeroDePaginasSeg(tamanioDePagina,objGrupo.getIdGrupo(), plan,(String)session.getAttribute("PatronClasificacion"));
-                }else{
-                    participantes = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerListaParticipantesGrupoPaginado(objGrupo.getIdGrupo(),plan,pagina,tamanioDePagina,orden,sis.neg.NegConstantes.EstatusParticipantes.idsTodosLosParticipantes);
-                    numeroDePaginas = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().traerNumeroDePaginas(tamanioDePagina,objGrupo.getIdGrupo(), plan);
-                }
 	}
 
     Hashtable obtenerIdParticipantesConPrestamo = new sis.ejb.AccesoEJB().inicializaEjbPrestamos().obtenerIdParticipantesConPrestamo(objGrupo.getIdGrupo(), plan);

@@ -40,12 +40,13 @@
             String verFormatos = request.getParameter("verFormatos");
             String verDescuentos = request.getParameter("verDescuentos");
             String botAportacion = request.getParameter("botAportacion");
+            String botDispersion = request.getParameter("botDispersion");
             %>
         <%if(botReportes.equals("1")){%>
         <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesReportes/menuReportesFA.jsp?plan=1&requestTituloFondo=<%=requestTituloFondo%>">REPORTES</a></p>
         <%}%>
-        <%if(usuarioSeg.equals("1")){
-            if(verDescuentos.equals("1")){%>
+        <%if(usuarioSeg.equals("0")){
+            if(botDispersion!=null && botDispersion.equals("1")){%>
         <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesReportes/validacionCifras.jsp?plan=1">PROCESO DE DISPERSION</a></p>
             <%}%>
         <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesCambios/listaParticipantesDatosPersonales.jsp?plan=1">DATOS PARTICIPANTES</a></p>
@@ -75,9 +76,9 @@
         <%if(botReportes.equals("1")){%>
         <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesReportes/menuReportesCA.jsp?plan=3&requestTituloFondo=<%=requestTituloFondo%>">REPORTES</a></p>
         <%}%>
-        <%if(usuarioSeg.equals("1")){%>
+        <%if(usuarioSeg.equals("0")){%>
         <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesCambios/listaParticipantesDatosPersonales.jsp?plan=3">DATOS PARTICIPANTES</a></p>
-            <%if(botDispersion.equals("1")){%>
+            <%if(botDispersion!=null && botDispersion.equals("1")){%>
         <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesReportes/validacionCifras.jsp?plan=3">PROCESO DE DISPERSION</a></p>
             <%}
         }

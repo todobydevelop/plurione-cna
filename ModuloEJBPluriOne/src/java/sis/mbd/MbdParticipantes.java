@@ -806,21 +806,16 @@ public class MbdParticipantes extends Mbd {
 	}
 
         public Vector traerParticipantesActDeUnGrupo(int idGrupo, String plan) throws SQLException, NamingException {
-            System.out.println("EMPIEZA EL METODO traerParticipantesActDeUnGrupo");
 		getConexion();
                 System.out.println("traerParticipantesActDeUnGrupo DESPUÉS DE GETCONEXION");
 		stmt = conn.createStatement();
 
 		Vector administradores = new Vector();
 		ObjParticipante objParticipante = null;
-                System.out.println("ANTES DEL SELECT DE traerParticipantesActDeUnGrupo");
 		try {
-                    System.out.println("DENTRO DEL TRY DE traerParticipantesActDeUnGrupo");
 			rst = stmt.executeQuery("SELECT participantes.idGrupo, participantes.idParticipante, participantes.claveParticipante, participantes.nombreParticipante, participantes.rfc, participantes.loginParticipante, participantes.passwordParticipante, participantes.fechaDeIngreso, participantes.idStatus, participantes.salarioBruto, participantes.salarioNeto, participantes.spei, participantes.passwordOriginal, participantes.CLABE " +
 									"FROM participantes,cuentas WHERE participantes.estadoDeRegistro = 1 AND participantes.idGrupo = " + idGrupo + " AND participantes.idParticipante = cuentas.idParticipante AND cuentas.estadoDeRegistro = 1 AND cuentas.plan = '" + plan + "' AND cuentas.estatus = 1 ORDER BY participantes.nombreparticipante ASC");
-                        System.out.println("DESPUES DE LA CONSULTA traerParticipantesActDeUnGrupo");
 			while (rst.next()) {
-                            System.out.println("DENTRO DEL WHILE DE traerParticipantesActDeUnGrupo");
 				objParticipante = new ObjParticipante();
 				objParticipante.setIdGrupo(rst.getInt(1));
 				objParticipante.setIdParticipante(rst.getInt(2));
@@ -837,7 +832,6 @@ public class MbdParticipantes extends Mbd {
                                 objParticipante.setPasswordOriginal(rst.getString(13));
                                 objParticipante.setClabe(rst.getString(14));
 				administradores.addElement(objParticipante);
-                                System.out.println("ELEMENTOS  DE traerParticipantesActDeUnGrupo "+objParticipante.getClave());
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();

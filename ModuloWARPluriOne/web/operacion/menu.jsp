@@ -57,6 +57,23 @@
             new sis.neg.NegDatosDeEncabezadoMenuAdministrador().reiniciarDatos(session);
         }
         sis.dat.DatMenuOperaciones datMenuOperaciones = (sis.dat.DatMenuOperaciones) session.getAttribute("DatMenuOperaciones");
+        boolean seMuestraEncabezado = datMenuOperaciones != null && datMenuOperaciones.getNombreEmpresa()!=null && datMenuOperaciones.getNombreEmpresa().length()>0;
+        int anchoCuadroNegro = 480;
+        int altoCuadroNegro = 120;
+        //Este código permite redimensionar el cuadro al tamaño del nombre.
+        if (!seMuestraEncabezado) {
+            altoCuadroNegro = 40;
+            int tamNombre = (objUsuario != null && objUsuario.getNombre() != null) ? objUsuario.getNombre().length() : 0;
+            if (tamNombre < 22) {
+                anchoCuadroNegro = 156;
+            } else if (tamNombre >= 22 && tamNombre < 35) {
+                anchoCuadroNegro = 242;
+            } else if (tamNombre >= 35 && tamNombre < 48) {
+                anchoCuadroNegro = 328;
+            } else {
+                anchoCuadroNegro = 418;
+            }
+        }
 %>
 <html>
     <head>
@@ -347,8 +364,8 @@
                 position:absolute;
                 top: 10px;
                 right: 10%;
-                width:480px;
-                height: 120px;
+                width:<%=anchoCuadroNegro%>px;
+                height:<%=altoCuadroNegro%>px;
                 color: #fff;
                 opacity: 0.8;
                 font-size : 12px;

@@ -52,7 +52,7 @@
         <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesCambios/listaParticipantesDatosPersonales.jsp?plan=1">DATOS PARTICIPANTES</a></p>
         <%}%>
         <%if(botPrestamos.equals("1")){%>
-        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesPrestamos/menuPrestamos.jsp?plan=1&requestTituloFondo=<%=requestTituloFondo%>">PRESTAMOS</a></p>
+        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesPrestamos/solicitudesParticipantes.jsp?plan=3&requestTituloFondo=<%=requestTituloFondo%>">PRESTAMOS</a></p>
         <%}
         if(verFormatos.equals("1")){%>
         <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesFormatos/menuFormatos.jsp?plan=1&requestTituloFondo=<%=requestTituloFondo%>">FORMATOS</a></p>

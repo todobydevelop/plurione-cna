@@ -9,6 +9,7 @@
     ObjUsuario objUsuarioMenuLateral = (ObjUsuario) session.getAttribute("ObjUsuario");
     ObjGrupo objGrupoMenuLateral= new sis.ejb.AccesoEJB().inicializaEjbGrupos().traerGrupoParaUsuarioCliente(objUsuarioEnSesion);
     Hashtable parametrosMenuLateral = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(objGrupoMenuLateral.getIdGrupo());
+    String planSeleccionado = (String) session.getAttribute("plan");
 %>
 <div id ="menu_lateral">
     <div id ="encabezado_menu_lateral">
@@ -43,22 +44,22 @@
             String botDispersion = request.getParameter("botDispersion");
             %>
         <%if(botReportes.equals("1")){%>
-        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesReportes/menuReportesFA.jsp?plan=1&requestTituloFondo=<%=requestTituloFondo%>">REPORTES</a></p>
+        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesReportes/menuReportesFA.jsp?plan=<%=planSeleccionado%>&requestTituloFondo=<%=requestTituloFondo%>">REPORTES</a></p>
         <%}%>
         <%if(usuarioSeg.equals("0")){
             if(botDispersion!=null && botDispersion.equals("1")){%>
         <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesReportes/validacionCifras.jsp?plan=1">PROCESO DE DISPERSION</a></p>
             <%}%>
-        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesCambios/listaParticipantesDatosPersonales.jsp?plan=1">DATOS PARTICIPANTES</a></p>
+        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesCambios/listaParticipantesDatosPersonales.jsp?plan=<%=planSeleccionado%>">DATOS PARTICIPANTES</a></p>
         <%}%>
         <%if(botPrestamos.equals("1")){%>
-        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesPrestamos/solicitudesParticipantes.jsp?plan=3&requestTituloFondo=<%=requestTituloFondo%>">PRESTAMOS</a></p>
+        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesPrestamos/solicitudesParticipantes.jsp?plan=<%=planSeleccionado%>&requestTituloFondo=<%=requestTituloFondo%>">PRESTAMOS</a></p>
         <%}
         if(verFormatos.equals("1")){%>
-        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesFormatos/menuFormatos.jsp?plan=1&requestTituloFondo=<%=requestTituloFondo%>">FORMATOS</a></p>
+        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesFormatos/menuFormatos.jsp?plan=<%=planSeleccionado%>&requestTituloFondo=<%=requestTituloFondo%>">FORMATOS</a></p>
         <%}
         if(verDescuentos.equals("1")){%>
-        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesHerramientas/descuentosSolicitados.jsp?plan=1&requestTituloFondo=<%=requestTituloFondo%>">DESCUENTOS SOLICITADOS</a></p>
+        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesHerramientas/descuentosSolicitados.jsp?plan=<%=planSeleccionado%>&requestTituloFondo=<%=requestTituloFondo%>">DESCUENTOS SOLICITADOS</a></p>
         <%}%>
             <%} else if (tipoMenu != null && tipoMenu.equals("menuCajadeAhorroCliente")) {
             String requestTituloFondo = request.getParameter("requestTituloFondo");
@@ -99,7 +100,7 @@
         <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesReportes/menuReportesPP.jsp?plan=2&requestTituloFondo=<%=requestTituloFondo%>">REPORTES</a></p>
             <%
         if (pubc.equals("1")) {%>
-        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesCambios/listaParticipantesDatosPersonales.jsp?plan=1">DATOS PARTICIPANTES</a></p>
+        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../clientesCambios/listaParticipantesDatosPersonales.jsp?plan=<%=planSeleccionado%>">DATOS PARTICIPANTES</a></p>
             <%}%>
             <%}%>
     </div>

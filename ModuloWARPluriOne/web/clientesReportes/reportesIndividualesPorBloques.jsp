@@ -109,6 +109,7 @@ function generaReporteResumenTodos(pagina,grupoNombre,idUsuario,tipoUsuario,plan
 </script>
 <body onLoad="iniciaVista()">
 <BR><BR>
+<CENTER>
 <TABLE width="60%" BGCOLOR="#1369A2">
     <TR><TD CLASS="Subseccion">&nbsp;&nbsp;<B>REPORTES INDIVIDUALES POR BLOQUES</B></TD></TR>
     <TR><td BGCOLOR="#FFFFFF">

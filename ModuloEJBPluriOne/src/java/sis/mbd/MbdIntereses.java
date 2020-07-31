@@ -1183,27 +1183,25 @@ public class MbdIntereses extends Mbd {
             for(int i=0;i<elementoInteresesTemp.size();i++){
                 DatIntereses datIntereses = (DatIntereses)elementoInteresesTemp.elementAt(i);
 
-		if(numeroEmpleado.equals("idParticipante")){
-					consultaSQL = "SELECT cuentas.idCuenta FROM participantes,cuentas" +
-								  " WHERE participantes.estadoDeRegistro = 1" +
-								  " AND participantes.idParticipante = '" + datIntereses.getIdParticipante() + "'" +
-								  " AND participantes.idGrupo = " + idGrupo +
-								  " AND participantes.idParticipante = cuentas.idParticipante" +
-								  " AND participantes.estadoDeRegistro = 1" +
-								  " AND (cuentas.estatus = 1 OR cuentas.estatus = 2)" +
-								  " AND cuentas.estadoDeRegistro = 1" +
-								  " AND cuentas.plan = '" + plan + "'";
-		}else{
-					consultaSQL = "SELECT cuentas.idCuenta FROM participantes,cuentas" +
-								  " WHERE participantes.estadoDeRegistro = 1" +
-								  " AND participantes.claveParticipante = '" + datIntereses.getIdParticipante() + "'" +
-								  " AND participantes.idGrupo = " + idGrupo +
-								  " AND participantes.idParticipante = cuentas.idParticipante" +
-								  " AND participantes.estadoDeRegistro = 1" +
-								  " AND (cuentas.estatus = 1 OR cuentas.estatus = 2)" +
-								  " AND cuentas.estadoDeRegistro = 1" +
-								  " AND cuentas.plan = '" + plan + "'";
-		}
+		if (numeroEmpleado.equals("idParticipante")) {
+                    consultaSQL = "SELECT c.idCuenta FROM participantes p JOIN cuentas c"
+                            + " ON p.idParticipante = c.idParticipante"
+                            + " WHERE p.estadoDeRegistro = 1"
+                            + " AND p.idParticipante = '" + datIntereses.getIdParticipante() + "'"
+                            + " AND p.idGrupo = " + idGrupo
+                            + " AND (c.estatus = 1 OR c.estatus = 2)"
+                            + " AND c.estadoDeRegistro = 1"
+                            + " AND c.plan = '" + plan + "'";
+                } else {
+                    consultaSQL = "SELECT c.idCuenta FROM participantes p JOIN cuentas c"
+                            + " ON p.idParticipante = c.idParticipante"
+                            + " WHERE p.estadoDeRegistro = 1"
+                            + " AND p.claveParticipante = '" + datIntereses.getIdParticipante() + "'"
+                            + " AND p.idGrupo = " + idGrupo
+                            + " AND (c.estatus = 1 OR c.estatus = 2)"
+                            + " AND c.estadoDeRegistro = 1"
+                            + " AND c.plan = '" + plan + "'";
+                }
 
 		rst = stmt.executeQuery(consultaSQL);
 
@@ -1241,6 +1239,7 @@ public class MbdIntereses extends Mbd {
 		}
             }
 
+            //En caso de que el parámetro Repartir Intereses por Anticipado sea Si
             if(((String)parametros.get("86")).equals("Si")){
                 Hashtable saldosParticipantes = new Hashtable();
 
@@ -1257,6 +1256,7 @@ public class MbdIntereses extends Mbd {
             System.out.println("Error Consulta : "+ consultaSQL );
 	}finally{
             returnConexion(conn,ps,rst,stmt);
+            returnConexion(conn,ps2,rst,stmt);
 	}
     }
     

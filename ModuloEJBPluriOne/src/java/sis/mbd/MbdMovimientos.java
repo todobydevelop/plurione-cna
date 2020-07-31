@@ -6025,31 +6025,31 @@ public class MbdMovimientos extends Mbd {
 		try {
 		getConexion();
 
-			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),tipo FROM cuentas,participantes,movimientos WHERE " +
-									   "participantes.estadoDeRegistro = 1 AND " +
-									   "participantes.idParticipante=cuentas.idParticipante AND " +
-									   "(cuentas.estatus=1 OR cuentas.estatus=0 OR cuentas.estatus=312) AND " +
-									   "cuentas.estadoDeRegistro = 1 AND " +
-									   "movimientos.idCuenta= ? AND " +
-									   "movimientos.idCuenta=cuentas.idCuenta AND " +
-									   "movimientos.fecha >= ? AND movimientos.fecha <= ? AND" +
-									   " movimientos.estadoDeRegistro = 1 GROUP BY tipo ORDER BY tipo");
+                    ps = conn.prepareStatement("SELECT SUM(m.monto),tipo FROM cuentas c "
+                            + "JOIN participantes p ON p.idParticipante=c.idParticipante "
+                            + "JOIN movimientos m ON m.idCuenta=c.idCuenta "
+                            + "WHERE p.estadoDeRegistro = 1 AND "
+                            + "(c.estatus=1 OR c.estatus=0 OR c.estatus=312) AND "
+                            + "c.estadoDeRegistro = 1 AND "
+                            + "m.idCuenta= ? AND "
+                            + "m.fecha >= ? AND m.fecha <= ? AND "
+                            + "m.estadoDeRegistro = 1 GROUP BY tipo ORDER BY tipo");
 
 		Vector cuentasPositivas = new Vector();
 		ObjSaldosMovimientosFA objSaldosMovimientosFA = new ObjSaldosMovimientosFA();
 
 		double saldo = 0.0, saldoAcumulado = 0.0,saldoTemp = 0.0, saldoAportaciones = 0.0, saldoAcumuladoAportaciones = 0.0,saldoSoloAportaciones=0.0, saldoAcumuladoSoloAportaciones=0.0,saldoSinPrestamo=0.0;
 
-			stmt = conn.createStatement();
-			rst2 = stmt.executeQuery("SELECT cuentas.idCuenta FROM participantes,cuentas WHERE " +
-									 "cuentas.estadoDeRegistro = 1 AND " +
-									 "cuentas.plan='" + plan + "' AND " +
-									 "participantes.idGrupo='" + idGrupo + "' AND " +
-									 "participantes.estadoDeRegistro = 1 AND " +
-									 "participantes.idParticipante=cuentas.idParticipante AND " +
-									 "(cuentas.estatus=1 OR cuentas.estatus=0 OR cuentas.estatus=312)" );
+		    stmt = conn.createStatement();
+                    rst2 = stmt.executeQuery("SELECT c.idCuenta FROM participantes p "
+                            + "JOIN cuentas c ON p.idParticipante=c.idParticipante "
+                            + "WHERE c.estadoDeRegistro = 1 AND "
+                            + "c.plan='" + plan + "' AND "
+                            + "p.idGrupo='" + idGrupo + "' AND "
+                            + "p.estadoDeRegistro = 1 AND "
+                            + "(c.estatus=1 OR c.estatus=0 OR c.estatus=312)");
 
-			Hashtable parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(idGrupo);
+                    Hashtable parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(idGrupo);
 
 			while (rst2.next()) {
 				ObjSaldosMovimientosFA osmfa = new ObjSaldosMovimientosFA();
@@ -6083,7 +6083,7 @@ public class MbdMovimientos extends Mbd {
 
                                                 cuentasPositivas.addElement(osmfa);
 
-                                                					saldoAcumulado += saldo;
+                                        saldoAcumulado += saldo;
 					saldoAcumuladoAportaciones += saldoAportaciones;
 					saldoAcumuladoSoloAportaciones += saldoSoloAportaciones;
 					if(objSaldosMovimientosFA.prestamo==0) saldoSinPrestamo += saldo;
@@ -6353,15 +6353,15 @@ public class MbdMovimientos extends Mbd {
 
         try{
             getConexion();
-            ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),tipo FROM cuentas,participantes,movimientos WHERE " +
-									   "participantes.estadoDeRegistro = 1 AND " +
-									   "participantes.idParticipante=cuentas.idParticipante AND " +
-									   "(cuentas.estatus=1 OR cuentas.estatus=0 OR cuentas.estatus=312) AND " +
-									   "cuentas.estadoDeRegistro = 1 AND " +
-									   "movimientos.idCuenta= ? AND " +
-									   "movimientos.idCuenta=cuentas.idCuenta AND " +
-									   "movimientos.fecha >= ? AND movimientos.fecha <= ? AND" +
-									   " movimientos.estadoDeRegistro = 1 GROUP BY tipo ORDER BY tipo");
+            ps = conn.prepareStatement("SELECT SUM(m.monto),tipo FROM cuentas c "
+                    + "JOIN participantes p ON p.idParticipante=c.idParticipante "
+                    + "JOIN movimientos m ON m.idCuenta=c.idCuenta "
+                    + "WHERE p.estadoDeRegistro = 1 AND "
+                    + "(c.estatus=1 OR c.estatus=0 OR c.estatus=312) AND "
+                    + "c.estadoDeRegistro = 1 AND "
+                    + "m.idCuenta= ? AND "
+                    + "m.fecha >= ? AND m.fecha <= ? AND "
+                    + "m.estadoDeRegistro = 1 GROUP BY tipo ORDER BY tipo");
 
             Vector cuentasPositivas = new Vector();
             ObjSaldosMovimientosFA objSaldosMovimientosFA = new ObjSaldosMovimientosFA();
@@ -6370,13 +6370,13 @@ public class MbdMovimientos extends Mbd {
             double saldoTemporal = 0;
 
             stmt = conn.createStatement();
-            rst2 = stmt.executeQuery("SELECT cuentas.idCuenta FROM participantes,cuentas WHERE " +
-									 "cuentas.estadoDeRegistro = 1 AND " +
-									 "cuentas.plan='" + plan + "' AND " +
-									 "participantes.idGrupo='" + idGrupo + "' AND " +
-									 "participantes.estadoDeRegistro = 1 AND " +
-									 "participantes.idParticipante=cuentas.idParticipante AND " +
-									 "(cuentas.estatus=1 OR cuentas.estatus=0 OR cuentas.estatus=312)" );
+            rst2 = stmt.executeQuery("SELECT c.idCuenta FROM participantes p "
+                    + "JOIN cuentas c ON p.idParticipante=c.idParticipante "
+                    + "WHERE c.estadoDeRegistro = 1 AND "
+                    + "c.plan='" + plan + "' AND "
+                    + "p.idGrupo='" + idGrupo + "' AND "
+                    + "p.estadoDeRegistro = 1 AND "
+                    + "(c.estatus=1 OR c.estatus=0 OR c.estatus=312)");
 
             Hashtable parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(idGrupo);
 
@@ -6489,7 +6489,7 @@ public class MbdMovimientos extends Mbd {
 
 	}catch(Exception e){
             e.printStackTrace();
-            String metodo = "Hashtable obtieneSaldosCuentasFA(" + fecha + "," + idGrupo + "," + plan + ")";
+            String metodo = "Hashtable obtieneSaldosCuentasFA_2(" + fecha + "," + idGrupo + "," + plan + ")";
             throw new SQLException("\n Error BD: " + metodo);
 	}finally{
             returnConexion(conn, ps, rst, stmt);
@@ -6724,7 +6724,7 @@ public class MbdMovimientos extends Mbd {
 
 		} catch (Exception e) {
 			e.printStackTrace();
-			String metodo = "Hashtable obtieneSaldosCuentasFA(" + fecha + "," + idGrupo + "," + plan + ")";
+			String metodo = "Hashtable obtieneSaldosCuentasFA2(" + fecha + "," + idGrupo + "," + plan + ")";
 			throw new SQLException("\n Error BD: " + metodo);
 		} finally {
 			returnConexion(conn, ps, rst, stmt);

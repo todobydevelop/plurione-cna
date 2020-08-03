@@ -59,6 +59,7 @@
     <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../operacionUsuarios/administracionUsuarios4.jsp?ran=<%=Math.random()%>">Clientes B</a></p>
     <%}%>
     <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../operacionUsuarios/administracionUsuarios2.jsp?ran=<%=Math.random()%>">Ejecutivos de Cuenta</a></p>
+    <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../operacionUsuarios/administracionUsuarios2Ap.jsp?ran=<%=Math.random()%>">Ejecutivos de Cuenta Ap</a></p>
     <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../operacionUsuarios/administracionUsuarios1.jsp?ran=<%=Math.random()%>">Superusuarios</a></p>
 <%}else if(objUsuarioEnSesion.getTipo()==2 || objUsuarioEnSesion.getTipo() == sis.neg.NegConstantes.TIPO_USUARIO_EJECUTIVO_CUENTA_AP){;%>
     <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../operacionUsuarios/administracionUsuarios3.jsp?ran=<%=Math.random()%>">Clientes A</a></p>

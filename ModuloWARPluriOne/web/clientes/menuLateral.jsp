@@ -1,3 +1,4 @@
+<%@page import="java.util.Vector"%>
 <%@page import="sis.obj.ObjGrupo"%>
 <%@page import="java.util.Hashtable"%>
 <%@page import="sis.obj.ObjUsuario"%>
@@ -8,6 +9,19 @@
     Hashtable permisosAux = new sis.ejb.AccesoEJB().inicializaEjbPermisos().buscaPermisos(objUsuarioEnSesion.getIdUsuario());
     ObjUsuario objUsuarioMenuLateral = (ObjUsuario) session.getAttribute("ObjUsuario");
     ObjGrupo objGrupoMenuLateral= new sis.ejb.AccesoEJB().inicializaEjbGrupos().traerGrupoParaUsuarioCliente(objUsuarioEnSesion);
+    if(objGrupoMenuLateral==null && session.getAttribute("empEnCorporativo") != null){
+        Hashtable empEnCorporativo = (Hashtable)session.getAttribute("empEnCorporativo");
+        Vector vecFondos = (Vector)empEnCorporativo.get("vecFondos");
+        Vector vecCajas = (Vector)empEnCorporativo.get("vecCajas");
+        Vector vecPensiones = (Vector)empEnCorporativo.get("vecPensiones");
+        if(vecFondos.size()>0){
+            objGrupoMenuLateral=(ObjGrupo)vecFondos.get(0);
+        }else if(vecCajas.size()>0){
+            objGrupoMenuLateral=(ObjGrupo)vecCajas.get(0);
+        }else if(vecPensiones.size()>0){
+           objGrupoMenuLateral=(ObjGrupo)vecPensiones.get(0);
+        }
+    }
     Hashtable parametrosMenuLateral = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(objGrupoMenuLateral.getIdGrupo());
     String planSeleccionado = (String) session.getAttribute("plan");
 %>

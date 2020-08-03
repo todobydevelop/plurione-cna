@@ -5,10 +5,11 @@ String validaciones = "";
 int idUsuarioAgregado = 0;
 
 
- if(permisosPlan.get("1") != null){ plan = "1"; }
+ /*if(permisosPlan.get("1") != null){ plan = "1"; }
   if(permisosPlan.get("2") != null){ plan = "2"; }
  if(permisosPlan.get("3") != null){ plan = "3"; }
-
+*/
+        if(plan==null) plan= (String) session.getAttribute("plan");
 	ObjUsuario objUsuarioAux = new ObjUsuario();
 	String idUsuario = request.getParameter("idUsuario");
 	String login = request.getParameter("login");
@@ -27,7 +28,7 @@ int idUsuarioAgregado = 0;
 		objUsuarioAux.setTelefono(telefono);
 		objUsuarioAux.setTipo(tipo);
 
-    	idUsuarioAgregado = new sis.ejb.AccesoEJB().inicializaEjbUsuarios().insertaUsuarioConPermisoAGrupo(objUsuarioAux, objGrupo.getIdGrupo(),2);
+    	idUsuarioAgregado = new sis.ejb.AccesoEJB().inicializaEjbUsuarios().insertaUsuarioConPermisoAGrupo(objUsuarioAux, objGrupo.getIdGrupo(),Integer.parseInt(plan));
 
 		sis.neg.NegBitacora.insertaBitacora(objUsuario.getIdUsuario(),31,1,objGrupo.getIdGrupo(),new Date().getTime(),-999,"nombre:"+nombre+",direccionCorreo:"+direccionCorreo+",telefono:"+telefono+",tipo:"+tipo+",login:"+login+",password:"+password,-999,-999,plan); //Tipo mov. 31 Usuarios. Creacion de un Cliente tipo B
 	}

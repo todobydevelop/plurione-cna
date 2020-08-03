@@ -166,6 +166,7 @@ function validaEnvio(){
 </script>
 <br>
 <br>
+<CENTER>
 <form name="form">
 <table BGCOLOR="#0089CF" width="70%">
 <tr>
@@ -541,4 +542,5 @@ function validaEnvio(){
 	</tr>
 </table>
 </form>
+</CENTER>
 <%@ include file="../clientes/base.jsp" %>

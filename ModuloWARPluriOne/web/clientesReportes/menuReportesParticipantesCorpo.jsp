@@ -20,6 +20,9 @@ String idGrupo = request.getParameter("idGrupo");
 %>
 <%@ include file="../clientes/menu.jsp"%>
 <%
+        if(plan==null){
+            plan=planB;
+        }
         if(request.getParameter("idGrupo")!=null){
             objGrupo = new sis.ejb.AccesoEJB().inicializaEjbGrupos().buscaGrupo(Integer.parseInt(request.getParameter("idGrupo")) );
         }

@@ -33,7 +33,7 @@
                                 <TR><TD CLASS="Titulos"><input name="118" type="checkbox" id="18" value="1" <%if(permisosAux.get("118") != null){%>checked<%}%>>REPORTES INDIVIDUALES</TD></TR>
 				<TR><TD CLASS="Titulos"><input name="119" type="checkbox" id="19" value="1" <%if(permisosAux.get("119") != null){%>checked<%}%>>USUARIOS</TD></TR>
 				<TR><TD CLASS="Titulos"><input name="106" type="checkbox" id="6" value="1" <%if(permisosAux.get("106") != null){%>checked<%}%>>DATOS PERSONALES</TD></TR>
-                                <TR><TD CLASS="Titulos"><input name="109" type="checkbox" id="9" value="1" <%if(permisosAux.get("109") != null){%>checked<%}%>>APORTACIÓN</TD></TR> 
+                                <%--TR><TD CLASS="Titulos"><input name="109" type="checkbox" id="9" value="1" <%if(permisosAux.get("109") != null){%>checked<%}%>>APORTACIÓN</TD></TR--%> 
                                  <TR><TD CLASS="Titulos"><input name="120" type="checkbox" id="20" value="1" <%if(permisosAux.get("120") != null){%>checked<%}%>>APLICAR FILTROS DE CLASIFICACIÓN</TD></TR>
                                   <TR><TD CLASS="Titulos"><input name="121" type="checkbox" id="21" value="1" <%if(permisosAux.get("121") != null){%>checked<%}%>>PROCESO DE DISPERSIÓN</TD></TR>
                                 

@@ -273,20 +273,22 @@ lista = request.getParameterValues("checkbuton");
 %>
 <form name="form1" id="form1" action="menuCartasDispersion.jsp?pagina=<%=pagina%>" method="POST">
 <CENTER>
+    <!--TODO:Si se quita este input, por alguna razón el combo select queda inhabilitado-->			
+    <input type="submit" value="" style="background: transparent;border: none" id="idProvicional"/>
 <table align="center">
-	<tr >
-		<TD CLASS="campo">Buscar por:</TD>
-		<td><input type="hidden" name="plan" value="<%=plan%>" /><input type="hidden" name="tipo" value="<%=tipo%>" /><input type="hidden" name="operacion" value="<%=operacion%>" /><input type="hidden" name="tipoLiq" value="<%=tipoLiq%>" /><input type="hidden" name="formaIngreso" value="<%=request.getParameter("formaIngreso")%>" />
-			<select name="buscar" onChange="validaCombo(this)">
-				<option value="0" selected>- Seleccione -</option>
-				<option value="porTodos" <%if(criterioDeBusqueda.equals("porTodos")){%>selected<%}%>> Todos </option>
-				<option value="porNombre" <%if(criterioDeBusqueda.equals("porNombre")){%>selected<%}%>> Nombre </option>
-				<option value="porClave" <%if(criterioDeBusqueda.equals("porClave")){%>selected<%}%>> Clave </option>
-			</select>
-		</td>
-		<TD><input type="submit" value="Mostrar" id="porTodos" style="<%=estiloTodos%>"></TD>
-                <TD><img src="../imagenes/ajax-loader.gif" border="0" id="ruedita" style="<%=estiloTodos%>"></TD>
-	</tr>
+    <tr >
+        <TD CLASS="campo">Buscar por:</TD>
+        <td><input type="hidden" name="plan" value="<%=plan%>" /><input type="hidden" name="tipo" value="<%=tipo%>" /><input type="hidden" name="operacion" value="<%=operacion%>" /><input type="hidden" name="tipoLiq" value="<%=tipoLiq%>" /><input type="hidden" name="formaIngreso" value="<%=request.getParameter("formaIngreso")%>" />
+            <select name="buscar" onChange="validaCombo(this)">
+                <option value="0" selected>- Seleccione -</option>
+		<option value="porTodos" <%if(criterioDeBusqueda.equals("porTodos")){%>selected<%}%>> Todos </option>
+		<option value="porNombre" <%if(criterioDeBusqueda.equals("porNombre")){%>selected<%}%>> Nombre </option>
+		<option value="porClave" <%if(criterioDeBusqueda.equals("porClave")){%>selected<%}%>> Clave </option>
+            </select>
+	</td>
+	<TD><input type="submit" value="Mostrar" id="porTodos" style="<%=estiloTodos%>"></TD>
+        <TD><img src="../imagenes/ajax-loader.gif" border="0" id="ruedita" style="<%=estiloTodos%>"></TD>
+    </tr>
 </table>
 
 <div id="busqueda" style="<%=estiloBusqueda%>" >
@@ -300,6 +302,7 @@ lista = request.getParameterValues("checkbuton");
 	</table>
 </div>
 <%if(participantes.size() != 0){%>
+<CENTER>
 <TABLE  BGCOLOR="#0089CF" width="70%">
 	<TR><TD CLASS="Subseccion">&nbsp;&nbsp;<B>PARTICIPANTES PARA DISPERSION</B></TD></TR>
 	<%if(criterioDeBusqueda.equals("porTodos")){ %>
@@ -454,6 +457,7 @@ lista = request.getParameterValues("checkbuton");
 		</td>
 	</tr>
 </TABLE>
+</CENTER>
 <%}%>
 </CENTER>
 </form>

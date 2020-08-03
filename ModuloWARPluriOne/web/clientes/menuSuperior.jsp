@@ -11,9 +11,22 @@
             if(null != session.getAttribute("PatronClasificacion") & (objUsuarioEnSesion.getTipo() == sis.neg.NegConstantes.TIPO_USUARIO_SEGMENTACION_REGION)){
                 tituloSegmento = " : " + new sis.ejb.AccesoEJB().inicializaEjbGrupos().obtenerEtiquetaPatronSegmentacion(objGrupo.getIdGrupo(), objUsuarioEnSesion.getIdUsuario());
             }
-
+            
+    if(objGrupo==null && session.getAttribute("empEnCorporativo") != null){
+        Hashtable empEnCorporativo = (Hashtable)session.getAttribute("empEnCorporativo");
+        Vector vecFondos = (Vector)empEnCorporativo.get("vecFondos");
+        Vector vecCajas = (Vector)empEnCorporativo.get("vecCajas");
+        Vector vecPensiones = (Vector)empEnCorporativo.get("vecPensiones");
+        if(vecFondos.size()>0){
+            objGrupo=(ObjGrupo)vecFondos.get(0);
+        }else if(vecCajas.size()>0){
+            objGrupo=(ObjGrupo)vecCajas.get(0);
+        }else if(vecPensiones.size()>0){
+           objGrupo=(ObjGrupo)vecPensiones.get(0);
+        }
+    }
     Hashtable parametrosA = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(objGrupo.getIdGrupo());
-
+        
     String parametroTituloFlash=(String)parametrosA.get("99");
     String plan="0";
     Hashtable permisosPlan = (Hashtable)(session.getAttribute("permisosPlan"));
@@ -31,6 +44,7 @@
         vecFondos = (Vector)empEnCorporativo.get("vecFondos");
         vecCajas = (Vector)empEnCorporativo.get("vecCajas");
         vecPensiones = (Vector)empEnCorporativo.get("vecPensiones");
+        objGrupo=null;
     }
     String nombreUsuario = "";
     String nombreEmpresa = "";

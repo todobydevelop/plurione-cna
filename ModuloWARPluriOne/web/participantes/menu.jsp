@@ -53,9 +53,10 @@
         <!-- Meta -->
         <meta name="description" content="Premium Quality and Responsive UI for Dashboard.">
         <meta name="author" content="ThemePixels">
-        <link rel="icon" type="image/png" href="../img/icono_gs.png">
+        <%--link rel="icon" type="image/png" href="../img/icono_gs.png"--%>
+        <%--link rel="icon" type="image/png" href="../imagenes/vineta.png"--%>
 
-        <title>Grupo Salinas - PluriOne</title>
+        <title>Sistema</title>
 
         <!-- vendor css -->
         <link href="../lib/font-awesome/css/font-awesome.css" rel="stylesheet">
@@ -157,7 +158,7 @@
                         </li><!-- nav-item -->
                         <%if (((String) parametrosA.get("10")).equals("Si") & ((String) parametrosA.get("190")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="../participantesPrestamo/solicitarPrestamo.jsp?plan=1" class="nav-link with-sub">
+                            <a href="../participantesPrestamo/solicitarPrestamo.jsp?plan=1" class="nav-link">
                                 <i class="icon ion-cash"></i>
                                 <span>Solicitar pr&eacute;stamo</span>
                             </a>

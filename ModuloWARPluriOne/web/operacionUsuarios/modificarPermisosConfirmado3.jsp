@@ -20,7 +20,21 @@ int idUsuario = Integer.parseInt(request.getParameter("idUsuario"));
 		"105",
 		"106",
 		"107",
-                "108"
+                "108",
+                //"109",
+                "110",
+                "111",
+                "112",
+                "113",
+                "114",
+                "115",
+                "116",
+                "117",
+                "118",
+                "119",
+                "120",
+                "121",
+                
 	};
 	Vector permisos = new Vector();
 	for(int i=0;i<idPermisos.length;i++){

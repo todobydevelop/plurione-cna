@@ -145,7 +145,7 @@
                 <div id="fondosMenu" class="tab-pane active">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">
-                            <a href="menuFA.jsp" class="nav-link active">
+                            <a href="../clientes/menuFA.jsp" class="nav-link active">
                                 <i class="icon ion-ios-upload-outline"></i>
                                 <span><%=(String) parametrosA.get("99")%></span>
                             </a>
@@ -197,7 +197,7 @@
                 <div id="pensionesMenu" class="tab-pane active">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">
-                            <a href="menuPP.jsp" class="nav-link active">
+                            <a href="../clientes/menuPP.jsp" class="nav-link active">
                                 <i class="icon ion-ios-upload-outline"></i>
                                 <span><%=(String) parametrosA.get("99")%></span>
                             </a>
@@ -215,7 +215,7 @@
                 <div id="cajasMenu" class="tab-pane active">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">
-                            <a href="menuCA.jsp" class="nav-link active">
+                            <a href="../clientes/menuCA.jsp" class="nav-link active">
                                 <i class="icon ion-ios-upload-outline"></i>
                                 <span><%=(String) parametrosA.get("99")%></span>
                             </a>
@@ -317,7 +317,7 @@
                 <div id="planEduMenu" class="tab-pane">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">
-                            <a href="menuCA.jsp" class="nav-link active">
+                            <a href="../clientes/menuCA.jsp" class="nav-link active">
                                 <i class="icon ion-ios-upload-outline"></i>
                                 <span><%=(String) parametrosA.get("99")%></span>
                             </a>

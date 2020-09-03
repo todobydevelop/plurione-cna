@@ -75,7 +75,7 @@
             <div class="am-header-left">
                 <a id="naviconLeft" href="" class="am-navicon d-none d-lg-flex"><i class="icon ion-navicon-round"></i></a>
                 <a id="naviconLeftMobile" href="" class="am-navicon d-lg-none"><i class="icon ion-navicon-round"></i></a>
-                <a href="entrada.jsp" class="am-logo"><img src="../img/logo.png" height="42px" width="auto"/></a>
+                <a href="../participantes/entrada.jsp" class="am-logo"><img src="../img/logo.png" height="42px" width="auto"/></a>
             </div><!-- am-header-left -->
 
             <div class="am-header-right">
@@ -145,7 +145,7 @@
                 <div id="fondosMenu" class="tab-pane active">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">
-                            <a href="../clientes/menuFA.jsp" class="nav-link active">
+                            <a href="../participantes/menuFA.jsp" class="nav-link active">
                                 <i class="icon ion-ios-upload-outline"></i>
                                 <span><%=(String) parametrosA.get("99")%></span>
                             </a>
@@ -197,7 +197,7 @@
                 <div id="pensionesMenu" class="tab-pane active">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">
-                            <a href="../clientes/menuPP.jsp" class="nav-link active">
+                            <a href="../participantes/menuPP.jsp" class="nav-link active">
                                 <i class="icon ion-ios-upload-outline"></i>
                                 <span><%=(String) parametrosA.get("99")%></span>
                             </a>
@@ -215,7 +215,7 @@
                 <div id="cajasMenu" class="tab-pane active">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">
-                            <a href="../clientes/menuCA.jsp" class="nav-link active">
+                            <a href="../participantes/menuCA.jsp" class="nav-link active">
                                 <i class="icon ion-ios-upload-outline"></i>
                                 <span><%=(String) parametrosA.get("99")%></span>
                             </a>

@@ -317,7 +317,7 @@
                 <div id="planEduMenu" class="tab-pane">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">
-                            <a href="../clientes/menuCA.jsp" class="nav-link active">
+                            <a href="../participantes/menuCA.jsp" class="nav-link active">
                                 <i class="icon ion-ios-upload-outline"></i>
                                 <span><%=(String) parametrosA.get("99")%></span>
                             </a>

@@ -378,7 +378,7 @@
                 position:absolute;
                 top: 8px;
                 right: 10px;
-                width: 378px;
+                width: 578px;
                 height: 18px;
                 font-weight: bold; 
                 text-align: right;

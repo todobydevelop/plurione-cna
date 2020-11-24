@@ -50,7 +50,7 @@ try{
 
 %>
         <h1>Versi&oacute;n Actual EAR : <%=version%></h1>
-        <h1>Versi&oacute;n P&aacute;ginas : 20200917</h1>
+        <h1>Versi&oacute;n P&aacute;ginas : 20201124</h1>
         <h1>Actualizaci&oacute;n Par&aacute;metros : <%=verificaParametros%></h1>
     </body>
 </html>

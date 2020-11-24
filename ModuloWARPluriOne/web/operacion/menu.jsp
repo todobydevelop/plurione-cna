@@ -71,7 +71,7 @@
             } else if (tamNombre >= 35 && tamNombre < 48) {
                 anchoCuadroNegro = 328;
             } else {
-                anchoCuadroNegro = 418;
+                anchoCuadroNegro = 640;
             }
         }
 %>

@@ -58,7 +58,7 @@
         }
         sis.dat.DatMenuOperaciones datMenuOperaciones = (sis.dat.DatMenuOperaciones) session.getAttribute("DatMenuOperaciones");
         boolean seMuestraEncabezado = datMenuOperaciones != null && datMenuOperaciones.getNombreEmpresa()!=null && datMenuOperaciones.getNombreEmpresa().length()>0;
-        int anchoCuadroNegro = 480;
+        int anchoCuadroNegro = 640;
         int altoCuadroNegro = 120;
         //Este código permite redimensionar el cuadro al tamaño del nombre.
         if (!seMuestraEncabezado) {

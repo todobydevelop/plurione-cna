@@ -376,7 +376,7 @@
 
             #datos_encabezado_nombre_usuario{
                 position:absolute;
-                top: 12px;
+                top: 8px;
                 right: 10px;
                 width: 378px;
                 height: 18px;
@@ -386,7 +386,7 @@
 
             #datos_encabezado_nombre_empresa{
                 position:absolute;
-                top: 30px;
+                top: 22px;
                 right: 10px;
                 width: 600px;
                 height: 18px; 

@@ -403,7 +403,7 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
                 top: 10px;
                 right: 10%;
                 width:<%=tamCuadroNegro%>px;
-                height: 40px;
+                height: 75px;
                 color: #fff;
                 opacity: 0.8;
                 font-size : 12px;
@@ -424,7 +424,7 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
 
             #datos_encabezado_nombre_empresa{
                 position:absolute;
-                top: 22px;
+                top: 45px;
                 right: 10px;
                 width: 600px;
                 height: 18px; 

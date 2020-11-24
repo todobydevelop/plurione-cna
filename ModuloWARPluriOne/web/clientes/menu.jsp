@@ -63,7 +63,7 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
         }else if(tamMaxNombreYGrupo>=20&&tamMaxNombreYGrupo<50){
             tamCuadroNegro = (tamMaxNombreYGrupo*10)+50;
         }else{
-            tamCuadroNegro=550;
+            tamCuadroNegro=640;
         }
         
         Hashtable parametrosA = null;

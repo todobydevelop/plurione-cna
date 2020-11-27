@@ -420,9 +420,7 @@ public class MbdLiquidaciones extends Mbd {
             rst = stmt.executeQuery("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
             if(rst.next()){
                 folio = rst.getInt(1) + 1 ;
-                stmt.executeUpdate("INSERT INTO FAHO_DISP_FOLIO VALUES(" + folio + ",1)");
-            }else{
-                stmt.executeUpdate("INSERT INTO FAHO_DISP_FOLIO VALUES(" + folio + ",1)");
+                
             }
             
     long t3 = System.currentTimeMillis();

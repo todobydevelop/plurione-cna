@@ -248,6 +248,7 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
                 margin-top: 40px;
                 background-color:#0140A5;  
                 vertical-align : bottom;
+                z-index: -1;
             }  
             .boton_salir{
                 border:1px solid #fff;

@@ -2128,15 +2128,14 @@ public class MbdMovimientos extends Mbd {
             stmt = conn.createStatement();
 
             ps = conn.prepareStatement(
-                    "SELECT SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE "
-                    + "participantes.estadoDeRegistro = 1 AND "
-                    + "participantes.idParticipante = ? AND "
-                    + "participantes.idGrupo = ? AND "
-                    + "cuentas.idParticipante= participantes.idParticipante AND "
-                    + "(cuentas.estatus='1' OR cuentas.estatus='0' OR cuentas.estatus='312') AND "
-                    + "cuentas.estadoDeRegistro = 1 AND "
-                    + "movimientos.idCuenta=cuentas.idCuenta "
-                    + "AND movimientos.estadoDeRegistro = 1 GROUP BY movimientos.tipo");
+                    "SELECT SUM(m.monto),m.tipo FROM movimientos m JOIN cuentas c ON m.idCuenta=c.idCuenta "
+                    + "JOIN participantes p ON c.idParticipante= p.idParticipante "
+                    + "WHERE p.estadoDeRegistro = 1 AND "
+                    + "p.idParticipante = ? AND "
+                    + "p.idGrupo = ? AND "
+                    + "(c.estatus='1' OR c.estatus='0' OR c.estatus='312') AND "
+                    + "c.estadoDeRegistro = 1 AND "
+                    + "m.estadoDeRegistro = 1 GROUP BY m.tipo");
                 
             for (int i = 0; i < participantes.size(); i++) {
                 ObjSaldosMovimientosFA objSaldosMovimientosFA = new ObjSaldosMovimientosFA();

@@ -622,8 +622,6 @@
                     String verDepositosExtraordinarios = "";
                     if (((String) parametrosA.get("59")).equals("3")) {
                         verFormatos="1";
-                    }
-                    if (((String) parametrosA.get("59")).equals("4")) {
                         verDepositosExtraordinarios="1";
                     }
                 %>

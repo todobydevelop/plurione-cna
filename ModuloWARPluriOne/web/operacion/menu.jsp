@@ -399,7 +399,7 @@
             #datos_encabezado_fecha_inicio_titulo{
                 position:absolute;
                 top: 58px;
-                right: 335px;
+                right: 355px;
                 width: 140px;
                 height: 18px; 
                 font-weight: bold; 
@@ -409,7 +409,7 @@
             #datos_encabezado_fecha_inicio_input{
                 position:absolute;
                 top: 58px;
-                right: 265px;
+                right: 285px;
                 width: 66px;
                 height: 18px; 
                 text-align: left;
@@ -418,7 +418,7 @@
             #datos_encabezado_fecha_fin_titulo{
                 position:absolute;
                 top: 76px;
-                right: 335px;
+                right: 355px;
                 width: 140px;
                 height: 18px; 
                 font-weight: bold; 
@@ -428,7 +428,7 @@
             #datos_encabezado_fecha_fin_input{
                 position:absolute;
                 top: 76px;
-                right: 265px;
+                right: 285px;
                 width: 66px;
                 height: 18px; 
                 text-align: left;
@@ -437,7 +437,7 @@
             #datos_encabezado_dias_fin_fondo_titulo{
                 position:absolute;
                 top: 94px;
-                right: 335px;
+                right: 355px;
                 width: 140px;
                 height: 18px; 
                 font-weight: bold; 
@@ -447,7 +447,7 @@
             #datos_encabezado_dias_fin_fondo_input{
                 position:absolute;
                 top: 94px;
-                right: 265px;
+                right: 285px;
                 width: 66px;
                 height: 18px; 
                 text-align: left;
@@ -476,7 +476,7 @@
                 position:absolute;
                 top: 76px;
                 right: 95px;
-                width: 170px;
+                width: 220px;
                 height: 18px; 
                 font-weight: bold; 
                 text-align: right;
@@ -495,7 +495,7 @@
                 position:absolute;
                 top: 94px;
                 right: 95px;
-                width: 170px;
+                width: 220px;
                 height: 18px; 
                 font-weight: bold; 
                 text-align: right;

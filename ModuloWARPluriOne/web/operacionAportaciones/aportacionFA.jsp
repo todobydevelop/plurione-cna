@@ -79,7 +79,11 @@
             <BR>
             </TD>
             </TR>
+                    <TR>
+                        <TD CLASS="campo"BGCOLOR="#C9E0ED" colspan="2">&nbsp;</TD>
+                    </TR>
         </TABLE>
     </form>
 </CENTER>
+<BR/><BR/><BR/><BR/><BR/><BR/>
 <%@ include file="../operacion/base.jsp" %>

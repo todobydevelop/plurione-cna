@@ -417,7 +417,8 @@ public class MbdLiquidaciones extends Mbd {
             //- rst = ps.executeQuery(); ps.prepareStatement("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
             
             //Regresando la forma anterior de obtener el Folio:
-            rst = stmt.executeQuery("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
+            ps = conn.prepareStatement("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
+            rst=ps.executeQuery();
             if(rst.next()){
                 folio = rst.getInt(1) + 1 ;
                 
@@ -610,6 +611,11 @@ public class MbdLiquidaciones extends Mbd {
                 try{
                     //Incrementando la secuencia en el número que haga falta
                     int ultimoFolioSecuencia = 1;
+                    ps = conn.prepareStatement("select FONDOS.SQ01_FAHO_DISP_FOLIO.CURRVAL FROM DUAL");
+                        rst = ps.executeQuery();
+                        if (rst.next()) {
+                            ultimoFolioSecuencia = rst.getInt(1);
+                        }
                     while(ultimoFolioSecuencia<folio){
                         ps = conn.prepareStatement("select FONDOS.SQ01_FAHO_DISP_FOLIO.NEXTVAL FROM DUAL");
                         rst = ps.executeQuery();

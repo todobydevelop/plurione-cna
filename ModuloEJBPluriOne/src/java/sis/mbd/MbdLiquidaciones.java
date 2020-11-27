@@ -415,10 +415,14 @@ public class MbdLiquidaciones extends Mbd {
             error = "Insertando el folio";
             //Se obtiene el Folio para la dispersión actual
             //- rst = ps.executeQuery(); ps.prepareStatement("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
-            ps = conn.prepareStatement("select FONDOS.SQ01_FAHO_DISP_FOLIO.NEXTVAL FROM DUAL");
-            rst = ps.executeQuery();
-            if (rst.next()) {
-                folio = rst.getInt(1);
+            
+            //Regresando la forma anterior de obtener el Folio:
+            rst = stmt.executeQuery("SELECT MAX(ID_FOLIO) FROM FAHO_DISP_FOLIO WHERE estado_De_Registro = 1");
+            if(rst.next()){
+                folio = rst.getInt(1) + 1 ;
+                stmt.executeUpdate("INSERT INTO FAHO_DISP_FOLIO VALUES(" + folio + ",1)");
+            }else{
+                stmt.executeUpdate("INSERT INTO FAHO_DISP_FOLIO VALUES(" + folio + ",1)");
             }
             
     long t3 = System.currentTimeMillis();
@@ -598,11 +602,28 @@ public class MbdLiquidaciones extends Mbd {
                     error = "Limpiando par&aacute;metros del batch.";
 
                     ps.clearParameters();
+                    
+                    //En caso de que no haya habido ningún error se manda vacío
                     error = "";
                 } else {//Fin de la validación de la lista va vacía
                     error = "La lista de participantes va vacía";
                 }
-            } else {//Fin del if si teiene folio
+                
+                try{
+                    //Incrementando la secuencia en el número que haga falta
+                    int ultimoFolioSecuencia = 1;
+                    while(ultimoFolioSecuencia<folio){
+                        ps = conn.prepareStatement("select FONDOS.SQ01_FAHO_DISP_FOLIO.NEXTVAL FROM DUAL");
+                        rst = ps.executeQuery();
+                        if (rst.next()) {
+                            ultimoFolioSecuencia = rst.getInt(1);
+                        }
+                    }
+                }catch(SQLException sqle){
+                    sqle.printStackTrace();
+                }
+                
+            } else {//Fin del if si tiene folio
                 error = "No se generó el folio";
             }
 //            resultados.put("folio", String.valueOf(folio));

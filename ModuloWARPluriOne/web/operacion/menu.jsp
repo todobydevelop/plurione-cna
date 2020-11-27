@@ -644,11 +644,19 @@
                 <%} else if (swfACargar.contains("menuOperacionesFA.swf")) {
                      parametrosA = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(objGrupo.getIdGrupo());
                     String repartirIntereses = (String) parametrosA.get("59");
+                    String verFormatos = "";
+                    String verDepositosExtraordinarios = "";
+                    if (((String) parametrosA.get("59")).equals("3")) {
+                        verFormatos="1";
+                        verDepositosExtraordinarios="1";
+                    }
                 %>
                 <jsp:include page="../operacion/menuLateral.jsp" >
                     <jsp:param name="tipoMenu" value="menuOperacionesFA" />
                     <jsp:param name="idGrupo" value="<%=objGrupo.getIdGrupo()%>" />
                     <jsp:param name="repartirIntereses" value="<%=repartirIntereses%>" />
+                     <jsp:param name="verFormatos" value="<%=verFormatos%>" />
+                    <jsp:param name="verDepositosExtraordinarios" value="<%=verDepositosExtraordinarios%>" />
                 </jsp:include>
                 <%} else if (swfACargar.contains("menuOperacionesPP.swf")) {%>
                 <jsp:include page="../operacion/menuLateral.jsp" >

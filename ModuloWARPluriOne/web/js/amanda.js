@@ -15,7 +15,6 @@ $(document).ready(function(){
 
   // Left Sidebar Tab
   $('.am-sideleft-tab .nav-link').on('click', function(e){
-    e.preventDefault();
 
     // finding and unsetting current active tab
     $('.am-sideleft-tab .nav-link').each(function(){

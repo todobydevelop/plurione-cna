@@ -30,6 +30,9 @@ if (navigator.appName && navigator.appName.indexOf("Microsoft") != -1 && navigat
 </SCRIPT>
 <%
 
+    
+    session.setAttribute("planSeleccionado", 2);
+    
 Hashtable permisosPlanTemp =  (Hashtable)session.getAttribute("permisosPlan");
 if(permisosPlanTemp.size()>1){
     

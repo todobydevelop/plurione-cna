@@ -10,6 +10,8 @@ if(permisosPlanTemp.size()>1){
     int idParticipanteTemp = Integer.parseInt((String)permisosPlanTemp.get("3"));
     ObjParticipante objParticipanteT = new sis.ejb.AccesoEJB().inicializaEjbParticipantes().buscaParticipante(idParticipanteTemp);
     session.setAttribute("ObjParticipante", objParticipanteT);
+    
+    session.setAttribute("planSeleccionado", 3);
 }
 String planS = request.getParameter("planS");
 

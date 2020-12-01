@@ -23,7 +23,7 @@
         }
 
         sis.ejb.EjbParticipantesRemote eprTemp = new sis.ejb.AccesoEJB().inicializaEjbParticipantes();
-
+        
 %>
 <!DOCTYPE html>
 <html lang="en">
@@ -101,19 +101,31 @@
                     <%if (permisosPlan.get("1") != null) {
                             //textTit1 = eparamTemp.obtenParametroComercial((eprTemp.buscaParticipante(Integer.parseInt(idParticipante1Temp))).getIdGrupo(),99);%>
                 <li class="nav-item">
-                    <a href="../participantes/menuFA.jsp#fondosMenu" class="nav-link <%if(planSeleccionado.equals("1")){%>active<%}%>"><i class="icon ion-ios-upload-outline tx-24"></i></a>
+                    <%if (request.getServletPath().contains("/participantes/menuFA.jsp")) {%>
+                        <a href="#fondosMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("1")){%>active<%}%>"><i class="icon ion-ios-upload-outline tx-24"></i></a>
+                         <%}else{%>
+                        <a href="../participantes/menuFA.jsp#fondosMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("1")){%>active<%}%>"><i class="icon ion-ios-upload-outline tx-24"></i></a>
+                        <%}%>
                 </li>
                         <%}%>
                     <%if (permisosPlan.get("2") != null) {
                             //textTit3 = eparamTemp.obtenParametroComercial((eprTemp.buscaParticipante(Integer.parseInt(idParticipante3Temp))).getIdGrupo(),99);%>
                 <li class="nav-item">
-                    <a href="../participantes/menuPP.jsp#pensionesMenu" class="nav-link <%if(planSeleccionado.equals("2")){%>active<%}%>"><i class="icon ion-leaf tx-24"></i></a>
+                    <%if (request.getServletPath().contains("/participantes/menuPP.jsp")) {%>
+                        <a href="#pensionesMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("2")){%>active<%}%>"><i class="icon ion-leaf tx-24"></i></a>
+                         <%}else{%>
+                    <a href="../participantes/menuPP.jsp#pensionesMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("2")){%>active<%}%>"><i class="icon ion-leaf tx-24"></i></a>
+                        <%}%>
                 </li>
                         <%}%>
                     <%if (permisosPlan.get("3") != null) {
                             //textTit2 = eparamTemp.obtenParametroComercial((eprTemp.buscaParticipante(Integer.parseInt(idParticipante2Temp))).getIdGrupo(),99);%>
                 <li class="nav-item">
-                    <a href="../participantes/menuCA.jsp#cajasMenu" class="nav-link <%if(planSeleccionado.equals("3")){%>active<%}%>"><i class="icon ion-cube tx-24"></i></a>
+                    <%if (request.getServletPath().contains("/participantes/menuCA.jsp")) {%>
+                        <a href="#cajasMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("3")){%>active<%}%>"><i class="icon ion-cube tx-24"></i></a>
+                         <%}else{%>
+                    <a href="../participantes/menuCA.jsp#cajasMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("3")){%>active<%}%>"><i class="icon ion-cube tx-24"></i></a>
+                    <%}%>
                 </li>
                         <%}%>
                     <%if (permisosPlan.get("4") != null) {
@@ -142,7 +154,7 @@
             </ul>
 
             <div class="tab-content">
-                <%if (permisosPlan.get("1") != null && planSeleccionado.equals("1")) {%>
+                <%if (permisosPlan.get("1") != null && planSeleccionado!=null && planSeleccionado.equals("1")) {%>
                 <div id="fondosMenu" class="tab-pane active">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">
@@ -194,7 +206,7 @@
                     </ul>
                 </div><!-- #fondosMenu -->
                 <%}
-                    if (permisosPlan.get("2") != null && planSeleccionado.equals("2")) {%>
+                    if (permisosPlan.get("2") != null && planSeleccionado!=null && planSeleccionado.equals("2")) {%>
                 <div id="pensionesMenu" class="tab-pane active">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">
@@ -212,7 +224,7 @@
                     </ul>
                 </div><!-- #pensionesMenu -->
                 <%}
-                    if (permisosPlan.get("3") != null && planSeleccionado.equals("3")) {%>
+                    if (permisosPlan.get("3") != null && planSeleccionado!=null && planSeleccionado.equals("3")) {%>
                 <div id="cajasMenu" class="tab-pane active">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">
@@ -314,7 +326,7 @@
                     </ul>
                 </div><!-- #cajasMenu -->
                 <%}
-                    if (permisosPlan.get("4") != null && planSeleccionado.equals("4")) {%>
+                    if (permisosPlan.get("4") != null && planSeleccionado!=null && planSeleccionado.equals("4")) {%>
                 <div id="planEduMenu" class="tab-pane">
                     <ul class="nav am-sideleft-menu">
                         <li class="nav-item">

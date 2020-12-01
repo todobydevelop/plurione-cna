@@ -60,7 +60,7 @@ if(((String)parametrosB.get("168")).equals("Si")){
     reportePrestamos = 4;
 }
     
-    session.setAttribute("planSeleccionado", 1);
+    session.setAttribute("planSeleccionado", "1");
 
 String requestTituloFondo=(String)parametrosB.get("99");
 request.setAttribute("swf", "menuFondodeAhorroParticipante.swf?idParticipante="+((ObjParticipante)session.getAttribute("ObjParticipante")).getIdParticipante()+"&idUsuario=1"+"&tasa="+(String)parametrosB.get("8")+"&botPres="+botPres+"&botRetiro="+botRetiro+"&botRepPres="+reportePrestamos+"&botDescuento="+botDescuento+"&botDescuentoCuota="+botDescuentoCuota+"&solicitante="+((ObjParticipante)session.getAttribute("ObjParticipante")).getNombre()+"&fechaFin="+HerramientasFecha.convierteLongACadenaCorta(Long.parseLong((String) parametrosB.get("2")))+

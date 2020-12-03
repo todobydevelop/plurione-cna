@@ -23,6 +23,7 @@ else if(((String) session.getAttribute("plan")).equals("3")) txtEnc="CAJA DE AHO
 			<table border="0" cellpadding="0" cellspacing="0" width="60%">
                             <tr><td><a href="calcularInteresesFA.jsp">Dispersión de Intereses Diaria</a></td></tr>
                             <tr><td><a href="calcularInteresesFACSV.jsp">Dispersión de Intereses por Archivo</a></td></tr>
+                            <tr><td><a href="calcularInteresesFACSV_2020.jsp">Nueva Dispersión de Intereses por Archivo (beta)</a></td></tr>
                             <tr><td><hr></td></tr>
                             <tr><td><a href="interesesRetroactivos.jsp">Ingresar intereses retroactivos</a></td></tr>
                             <tr><td><a href="interesesRetroactivosCSV.jsp">Ingresar intereses retroactivos por CSV</a></td></tr>

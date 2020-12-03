@@ -292,7 +292,7 @@ public class MbdMovimientos extends Mbd {
 
             while(rst.next()){
                 tipo = rst.getInt("tipo");
-				if(tipo == NegConstantes.movimientosFA.APORTACION_EMPRESA){
+		if(tipo == NegConstantes.movimientosFA.APORTACION_EMPRESA){
                     objSaldosMovimientosFA.apoEmpresa = rst.getDouble(1);
                 }else if(tipo == NegConstantes.movimientosFA.APORTACION_EMPLEADO){
                     objSaldosMovimientosFA.apoEmpleado = rst.getDouble(1);
@@ -358,9 +358,7 @@ public class MbdMovimientos extends Mbd {
                     objSaldosMovimientosFA.comisionRetiro = rst.getDouble(1);
                 }else if(tipo == NegConstantes.movimientosFA.PREMIO_AL_AHORRO){
                     objSaldosMovimientosFA.premioAlAhorro = rst.getDouble(1);
-                }
-                                
-                else if(tipo == NegConstantes.movimientosFA.RETIRO_INT_EMPRESA){
+                }else if(tipo == NegConstantes.movimientosFA.RETIRO_INT_EMPRESA){
                     objSaldosMovimientosFA.retiroIntEmpresa = rst.getDouble(1);
                 }else if(tipo == NegConstantes.movimientosFA.RETIRO_INT_EMPLEADO){
                     objSaldosMovimientosFA.retiroIntEmpleado = rst.getDouble(1);
@@ -410,6 +408,202 @@ public class MbdMovimientos extends Mbd {
 		}
 		return objSaldosMovimientosFA;
 	}
+        
+        
+        /*Obtiene los saldos parciales de un grupo de Fondos de Ahorro en un periodo para los participantes activos*/
+        public ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivosReconstruido(int idGrupo, long fechaInicio, long fechaFin) throws SQLException, NamingException, RemoteException {
+
+            PreparedStatement ps2 = null;
+            ObjSaldosMovimientosFA objSaldosMovimientosFA = new ObjSaldosMovimientosFA();
+            int tipo = 0;
+
+            try {
+                getConexion();
+
+                ps = conn.prepareStatement("SELECT SUM(m.monto),m.tipo FROM movimientos m JOIN cuentas c ON m.idCuenta = c.idCuenta "
+                        + " JOIN participantes p ON p.idParticipante=c.idParticipante "
+                        + " WHERE p.estadoDeRegistro = 1 "
+                        + " AND p.idGrupo = ? "
+                        + " AND (c.estatus='1' OR c.estatus='0' OR c.estatus='312') "
+                        + " AND c.estadoDeRegistro = 1 "
+                        + " AND m.fecha >= ? AND m.fecha <= ? "
+                        + " AND m.estadoDeRegistro = 1 GROUP BY m.tipo");
+                ps.setInt(1, idGrupo);
+                ps.setLong(2, fechaInicio);
+                ps.setLong(3, fechaFin);
+
+                rst = ps.executeQuery();
+
+                while (rst.next()) {
+                    tipo = rst.getInt("tipo");
+                    switch (tipo) {
+                        case NegConstantes.movimientosFA.APORTACION_EMPRESA:
+                            objSaldosMovimientosFA.apoEmpresa = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.APORTACION_EMPLEADO:
+                            objSaldosMovimientosFA.apoEmpleado = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.APORTACION_VOLUNTARIA:
+                            objSaldosMovimientosFA.apoVoluntaria = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.INTERES_APORTACION_EMPRESA:
+                            objSaldosMovimientosFA.intApoEmpresa = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.INTERES_APORTACION_EMPLEADO:
+                            objSaldosMovimientosFA.intApoEmpleado = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.INTERES_APORTACION_VOLUNTARIA:
+                            objSaldosMovimientosFA.intApoVoluntaria = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.PRESTAMO:
+                            objSaldosMovimientosFA.prestamo = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.INTERES_PRESTAMO:
+                            objSaldosMovimientosFA.intPrestamo = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.COMISION_PRESTAMO:
+                            objSaldosMovimientosFA.comision = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.MOVIMIENTOS_TRANSITO:
+                            objSaldosMovimientosFA.movTransito = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.INTERES_MOVIMIENTOS_TRANSITO:
+                            objSaldosMovimientosFA.intMovTransito = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_EMPRESA:
+                            objSaldosMovimientosFA.retiroEmpresa = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_PARTICIPANTE:
+                            objSaldosMovimientosFA.retiroParticipante = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_VOLUNTARIA:
+                            objSaldosMovimientosFA.retiroParticipanteVol = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_EXTRAORDINARIA:
+                            objSaldosMovimientosFA.retiroExtraordinarias = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.PREPAGO_CAPITAL:
+                            objSaldosMovimientosFA.prepagoCapital = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.PREPAGO_INTERESES:
+                            objSaldosMovimientosFA.prepagoIntereses = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.PAGO_EXCEDIDO:
+                            objSaldosMovimientosFA.pagoExcedido = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.INTERES_PAGO_EXCEDIDO:
+                            objSaldosMovimientosFA.intPagoExcedido = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.INTERESES_RECIBIDOS_PRESTAMOS:
+                            objSaldosMovimientosFA.intRecibidosPorPrestamo = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_PAGO_EXCEDIDO:
+                            objSaldosMovimientosFA.retiroPagoExcedido = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.APORTACION_EXTRAORDINARIA:
+                            objSaldosMovimientosFA.aportacionExtraordinaria = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.INTERES_APORTACION_EXTRAORDINARIA:
+                            objSaldosMovimientosFA.intAportacionExtraordinaria = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.INTERES_RECIBIDO_DIFERENCIA_LIQUIDACION:
+                            objSaldosMovimientosFA.intRecPorDifLiquidacion = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.COMISION_DEPOSITO_EXTRAORDINARIO:
+                            objSaldosMovimientosFA.comisionDepositosExtr = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.COMISION_SEGURO:
+                            objSaldosMovimientosFA.comisionSeguro = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.COMISION_ADMINISTRACION:
+                            objSaldosMovimientosFA.comisionAdministracion = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.COMISION_2:
+                            objSaldosMovimientosFA.comision2 = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.COMISION_3:
+                            objSaldosMovimientosFA.comision3 = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.COMISION_4:
+                            objSaldosMovimientosFA.comision4 = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.COMISION_5:
+                            objSaldosMovimientosFA.comision5 = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.COMISION_RETIRO:
+                            objSaldosMovimientosFA.comisionRetiro = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.PREMIO_AL_AHORRO:
+                            objSaldosMovimientosFA.premioAlAhorro = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_INT_EMPRESA:
+                            objSaldosMovimientosFA.retiroIntEmpresa = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_INT_EMPLEADO:
+                            objSaldosMovimientosFA.retiroIntEmpleado = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_INT_EMPLEADOVOL:
+                            objSaldosMovimientosFA.retiroIntEmpleadoVol = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_INT_PAGOEXCEDIDO:
+                            objSaldosMovimientosFA.retiroIntPagoExcedido = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_INT_RECXPRES:
+                            objSaldosMovimientosFA.retiroIntRecXPres = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_INT_RECXLIQ:
+                            objSaldosMovimientosFA.retiroIntRecXLiq = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_PREMIOALAHORRO:
+                            objSaldosMovimientosFA.retiroPremioAlAhorro = rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.RETIRO_INT_EXTRAORDINARIA:
+                            objSaldosMovimientosFA.retiroIntExtraordinaria = rst.getDouble(1);
+                            break;
+                    }
+                }
+
+                ps = conn.prepareStatement("SELECT SUM(m.monto),m.tipo FROM movimientos m JOIN cuentas c ON m.idCuenta = c.idCuenta "
+                        + " JOIN participantes p ON p.idParticipante=c.idParticipante "
+                        + " WHERE p.estadoDeRegistro = 1 "
+                        + " AND p.idGrupo = ? "
+                        + " AND (c.estatus='3' OR c.estatus>300) "
+                        + " AND c.estadoDeRegistro = 1 "
+                        + " AND (m.tipo=? OR m.tipo=?) "
+                        + " AND m.fecha >= ? AND m.fecha <= ? "
+                        + " AND m.estadoDeRegistro = 1 GROUP BY m.tipo");
+                ps.setInt(1, idGrupo);
+                ps.setInt(2, NegConstantes.movimientosFA.MOVIMIENTOS_TRANSITO);
+                ps.setInt(3, NegConstantes.movimientosFA.INTERES_MOVIMIENTOS_TRANSITO);
+                ps.setLong(4, fechaInicio);
+                ps.setLong(5, fechaFin);
+
+                rst = ps.executeQuery();
+
+                while (rst.next()) {
+                    tipo = rst.getInt("tipo");
+                    switch (tipo) {
+                        case NegConstantes.movimientosFA.MOVIMIENTOS_TRANSITO:
+                            objSaldosMovimientosFA.movTransito += rst.getDouble(1);
+                            break;
+                        case NegConstantes.movimientosFA.INTERES_MOVIMIENTOS_TRANSITO:
+                            objSaldosMovimientosFA.intMovTransito += rst.getDouble(1);
+                            break;
+                    }
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                String metodo
+                        = "ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivosReconstruido("
+                        + idGrupo + "," + fechaInicio + "," + fechaFin + ")";
+                throw new SQLException("\n Error BD: " + metodo);
+            } finally {
+                returnConexion(conn, ps, rst, stmt);
+                returnConexion(conn, ps2, rst, stmt);
+            }
+            return objSaldosMovimientosFA;
+        }
 
 	public ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivosYL(int idGrupo, long fechaInicio, long fechaFin) throws SQLException, NamingException, RemoteException {
 

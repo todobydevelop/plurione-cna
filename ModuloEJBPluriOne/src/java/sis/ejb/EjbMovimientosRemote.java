@@ -36,6 +36,10 @@ public interface EjbMovimientosRemote extends EJBObject {
 		idGrupo, long fechaInicio, long fechaFin) throws SQLException,
 		NamingException, RemoteException;
 
+	public ObjSaldosMovimientosFA obtenSaldosGrupoPorPeriodoFAActivosReconstruido(int
+		idGrupo, long fechaInicio, long fechaFin) throws SQLException,
+		NamingException, RemoteException;
+
 	public ObjSaldosMovimientosPP obtenSaldosGrupoPorPeriodoPPActivos(int
 		idGrupo, long fechaInicio, long fechaFin, String estatus) throws SQLException,
 		NamingException, RemoteException;

@@ -38,7 +38,13 @@
             if(permisosPlan.isEmpty()){
                 permisosPlan = new sis.ejb.AccesoEJB().inicializaEjbCuentas().traerPlanesDeParticipante(objParticipante.getIdParticipante() );
             }
-
+            if (permisosPlan.get("3") != null) {
+                session.setAttribute("planSeleccionado", "3");
+            }else if (permisosPlan.get("1") != null) {
+                session.setAttribute("planSeleccionado", "1");
+            }else if (permisosPlan.get("2") != null) {
+                session.setAttribute("planSeleccionado", "2");
+            }
             session.setAttribute("ObjParticipante", objParticipante);
             session.setAttribute("permisosPlan", permisosPlan);
 		
@@ -46,6 +52,7 @@
 
 
             String plan = request.getParameter("plan");
+            System.out.println("plan::"+plan);
             if(sitioEnMantenimiento.equals("Si")){
             %>
 <jsp:forward page="sitioMantenimiento.jsp"></jsp:forward>

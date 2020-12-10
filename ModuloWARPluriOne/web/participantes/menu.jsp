@@ -257,7 +257,7 @@
                         <%}
                             if (((String) parametrosA.get("248")).equals("Si") | ((String) parametrosA.get("212")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="../participantesHerramientas/cuotasApo.jsp?plan=3" class="nav-link with-sub">
+                            <a href="../participantesHerramientas/cuotasApo.jsp?plan=3" class="nav-link">
                                 <i class="icon ion-android-sync"></i>
                                 <span>Modificaci&oacute;n de cuotas</span>
                             </a>

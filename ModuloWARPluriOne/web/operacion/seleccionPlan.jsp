@@ -65,6 +65,20 @@
                 background-image: linear-gradient(to bottom, #0140A5, #0090D7);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#0140A5, endColorstr=#0090D7);
                 color: #FFFFFF;
             }
+            .boton_general:visited{ 
+                width:86px;
+                -moz-border-radius: 1px;border-radius: 1px;
+                font-size:14px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif; 
+                padding-top: 12px; 
+                padding-bottom: 12px; 
+                text-decoration:none; 
+                text-align: center;
+                display:inline-block;
+                text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
+                color: #FFFFFF;
+                background-color: #0090D7;
+            }
             #contenedor{
                 position:relative;
                 height:100%;
@@ -154,13 +168,15 @@
             }
 
             .textoLinks:Visited {
-                color: #000;
                 font-size : 16px;
+                font-weight: bold;
+                color: #0090D7;
             }
 
             .textoLinks:Active {
-                color: #000;
                 font-size : 16px;
+                font-weight: bold;
+                color: #0090D7;
             }
 
             .textoLinks:Hover {

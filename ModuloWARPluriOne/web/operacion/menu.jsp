@@ -564,7 +564,21 @@
                 right: 0;
                 width: 105px;
                 background-color: #fff;
-				margin: 2px;
+                margin: 2px;
+            }
+			
+            .menu_user_logout_item:visited{
+                position: relative; 
+                color: #fff;
+                font-size : 13px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                display: block; 
+                padding: 4px 4px; 
+                float: right;
+                right: 0;
+                width: 105px;
+                background-color: #0090D7;
+                margin: 2px;
             }
             .imagen_empresa {
                 width: 80px;

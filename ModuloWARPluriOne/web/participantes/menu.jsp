@@ -290,15 +290,15 @@
                         <%}
                             if (((String) parametrosA.get("242")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
+                            <a href="../participantesReportes/beneficiariosSeguros.jsp?plan=3" class="nav-link">
                                 <i class="icon ion-ios-filing-outline"></i>
-                                <span><a href="../participantesReportes/beneficiariosSeguros.jsp?plan=3">Beneficiarios seguros</a></span>
+                                <span>Beneficiarios seguros</span>
                             </a>
                         </li><!-- nav-item -->
                         <%}
                             if (((String) parametrosA.get("243")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="../participantesReportes/beneficiariosSeguros.jsp?plan=3" class="nav-link with-sub">
+                            <a href="../participantesReportes/beneficiariosSeguros.jsp?plan=3" class="nav-link">
                                 <i class="icon ion-ios-people-outline"></i>
                                 <span>Aseguradora</span>
                             </a>
@@ -317,7 +317,7 @@
                                 }
                         %>
                         <li class="nav-item">
-                            <a href="<%=enlaceCalculadora%>" class="nav-link with-sub">
+                            <a href="<%=enlaceCalculadora%>" class="nav-link">
                                 <i class="icon ion-ios-calculator"></i>
                                 <span>Calculadora</span>
                             </a>

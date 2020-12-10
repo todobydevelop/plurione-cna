@@ -179,7 +179,7 @@
                         <%}
                             if (((String) parametrosA.get("217")).equals("Si")) {%>
                         <li class="nav-item">
-                            <a href="../participantesRetiros/retirosSaldo.jsp?plan=1" class="nav-link with-sub">
+                            <a href="../participantesRetiros/retirosSaldo.jsp?plan=1" class="nav-link">
                                 <i class="icon ion-arrow-down-c"></i>
                                 <span>Solicitar retiro</span>
                             </a>
@@ -197,9 +197,9 @@
                                 }
                         %>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
+                            <a href="<%=enlaceCalculadora%>" class="nav-link">
                                 <i class="icon ion-ios-navigate-outline"></i>
-                                <span><a href="<%=enlaceCalculadora%>">Calculadora</a></span>
+                                <span>Calculadora</span>
                             </a>
                         </li><!-- nav-item -->
                         <%}%>
@@ -216,9 +216,9 @@
                             </a>
                         </li><!-- nav-item -->
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
+                            <a href="../participantes/menuReportesParticipante.jsp?plan=2" class="nav-link">
                                 <i class="icon ion-document-text"></i>
-                                <span><a href="../participantes/menuReportesParticipante.jsp?plan=2">Reportes</a></span>
+                                <span>Reportes</span>
                             </a>
                         </li><!-- nav-item -->
                     </ul>
@@ -336,9 +336,9 @@
                             </a>
                         </li><!-- nav-item -->
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
+                            <a href="../participantes/menuReportesParticipante.jsp?plan=4" class="nav-link">
                                 <i class="icon ion-document-text"></i>
-                                <span><a href="../participantes/menuReportesParticipante.jsp?plan=4">Reportes</a></span>
+                                <span>Reportes</span>
                             </a>
                         </li><!-- nav-item -->
                         <%
@@ -354,9 +354,9 @@
                                 }
                         %>
                         <li class="nav-item">
-                            <a href="" class="nav-link with-sub">
+                            <a href="<%=enlaceCalculadora%>" class="nav-link">
                                 <i class="icon ion-ios-navigate-outline"></i>
-                                <span><a href="<%=enlaceCalculadora%>">Calculadora</a></span>
+                                <span>Calculadora</span>
                             </a>
                         </li><!-- nav-item -->
                         <%}%>

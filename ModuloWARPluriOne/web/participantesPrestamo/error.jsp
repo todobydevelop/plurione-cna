@@ -8,10 +8,23 @@
 	<p>Ha ocurrido un error. Se esperaba un número, pero no llegó. Consulte con su webmaster para encontrar una solución.</p>
 <%}else{%>
 	<p>Ha ocurrido un error. Consulte con su webmaster para encontrar una solución.</p>
-<%}
+<%}%>
+	<p>Message: <%=exception.getMessage()%></p>
+	<p>Cause: <%=exception.getCause()%></p>
+	<p>Cause: <%=exception.getCause()%></p>
+<%
     exception.printStackTrace();
 } // del if%>
 <p><a href="javascript:history.back();">Regresar</a></p>
+<!--
+Error: <%=exception.getMessage()%>
+
+Cause: <%=exception.getCause()%>
+
+URI: <%=request.getRequestURI()%>
+
+<% exception.printStackTrace(response.getWriter()); %>
+-->
 </td></TR></TABLE>
 <%@ include file="../participantes/base.jsp" %>
 

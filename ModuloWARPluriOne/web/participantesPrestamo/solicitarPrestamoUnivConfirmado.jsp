@@ -1,4 +1,4 @@
-<%@ page contentType="text/html" language="java" import="sis.obj.*,sis.mbd.*,java.util.*,java.text.*,sis.neg.*" session="true" errorPage="error.html" %>
+<%@ page contentType="text/html" language="java" import="sis.obj.*,sis.mbd.*,java.util.*,java.text.*,sis.neg.*" session="true" errorPage="error.jsp" %>
 <SCRIPT LANGUAGE='JavaScript' type="">
 <!--
 var InternetExplorer = navigator.appName.indexOf("Microsoft") != -1;

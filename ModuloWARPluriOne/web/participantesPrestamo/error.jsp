@@ -11,7 +11,7 @@
 <%}%>
 	<p>Message: <%=exception.getMessage()%></p>
 	<p>Cause: <%=exception.getCause()%></p>
-	<p>Cause: <%=exception.getCause()%></p>
+	<p>Descripci&oacute;n: <% exception.printStackTrace(response.getWriter()); %></p>
 <%
     exception.printStackTrace();
 } // del if%>

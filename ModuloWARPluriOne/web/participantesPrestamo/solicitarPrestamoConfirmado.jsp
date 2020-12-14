@@ -126,51 +126,40 @@ if (navigator.appName && navigator.appName.indexOf("Microsoft") != -1 && navigat
     String requestTituloFondo=(String)parametrosB.get("99");
 	if(plan.equals("1"))request.setAttribute("swf", "menuFondodeAhorroParticipante.swf?requestTituloFondo="+requestTituloFondo+"&idGrupo="+((ObjParticipante)session.getAttribute("ObjParticipante")).getIdGrupo()+"&idParticipante="+((ObjParticipante)session.getAttribute("ObjParticipante")).getIdParticipante()+"&botPres="+botPres+"&botRetiro="+botRetiro+"&botRepPres="+reportePrestamos+"&botDescuento="+botDescuento+"&botDescuentoCuota="+botDescuentoCuota+"&idUsuario=1");
 	else if(plan.equals("3")||plan.equals("4"))request.setAttribute("swf", "menuCajadeAhorroParticipante.swf?idParticipante="+((ObjParticipante)session.getAttribute("ObjParticipante")).getIdParticipante()+"&bflex1="+bflex1+"&bflex2="+bflex2+"&bflex3="+bflex3+"&bflex4="+bflex4+"&idUsuario=1&botMulti="+botMulti+"&botPres="+botPres+"&botRetiro="+botRetiro+"&botRepPres="+reportePrestamos+"&botDescuento="+botDescuento+"&botDescuentoCuota="+botDescuentoCuota+"&requestTituloFondo="+requestTituloFondo);
+    
+    String mensaje = "";
+    String cantidad = "";
+    String correo= "";
+    String telefono= "";
+    String numeroPagos= "";
+    String formaDeposito = "";
+    String opcionesDePago = "";
+    double cantidadAVerificar = 0.0;
+    boolean esError = false;
 %>
 <%@ include file="../participantes/menu.jsp" %>
 <%
-	if(objParticipante!=null){
 /*
 	if(permisosPlan.get("1") != null)		plan = "1";
 	else if(permisosPlan.get("2") != null)	plan = "2";
         if(permisosPlan.get("3") != null){ plan = "3"; }*/
 
-	String cantidad = request.getParameter("cantidad");
-	String correo= request.getParameter("correo");
-	String telefono= request.getParameter("telefono");
-	String numeroPagos= request.getParameter("numeroPagos");
-	String formaDeposito = request.getParameter("formaDeposito");
-    String opcionesDePago = request.getParameter("opcionesDePago");
-    String mensaje = "";
-    double cantidadAVerificar = 0.0;
+	cantidad = request.getParameter("cantidad");
+	correo= request.getParameter("correo");
+	telefono= request.getParameter("telefono");
+	numeroPagos= request.getParameter("numeroPagos");
+	formaDeposito = request.getParameter("formaDeposito");
+    opcionesDePago = request.getParameter("opcionesDePago");
+    cantidadAVerificar = 0.0;
 
     try{
         cantidadAVerificar = Double.parseDouble(cantidad);
     }catch(Exception e){
          mensaje = "La cantidad debe ser numérica.";
-         %>
-    <jsp:forward page="../participantesPrestamo/solicitarPrestamo.jsp">
-	<jsp:param name="cantidad" value="<%=cantidad%>"/>
-	<jsp:param name="correo" value="<%=correo%>"/>
-	<jsp:param name="telefono" value="<%=telefono%>"/>
-	<jsp:param name="numeroPagos" value="<%=numeroPagos%>"/>
-	<jsp:param name="formaDeposito" value="<%=formaDeposito%>"/>
-	<jsp:param name="mensaje" value="<%=mensaje%>"/>
-    </jsp:forward>
-         <%
+         esError = true;
     }
     if(cantidadAVerificar <= 0 ){
         mensaje = "La cantidad debe ser mayor a 0, verificar.";
-%>
-    <jsp:forward page="../participantesPrestamo/solicitarPrestamo.jsp">
-	<jsp:param name="cantidad" value="<%=cantidadAVerificar%>"/>
-	<jsp:param name="correo" value="<%=correo%>"/>
-	<jsp:param name="telefono" value="<%=telefono%>"/>
-	<jsp:param name="numeroPagos" value="<%=numeroPagos%>"/>
-	<jsp:param name="formaDeposito" value="<%=formaDeposito%>"/>
-	<jsp:param name="mensaje" value="<%=mensaje%>"/>
-    </jsp:forward>
-  <%
   }
 	NumberFormat nf = NumberFormat.getNumberInstance(Locale.ENGLISH);
 	DecimalFormat df = (DecimalFormat) nf;
@@ -254,20 +243,22 @@ if (navigator.appName && navigator.appName.indexOf("Microsoft") != -1 && navigat
 			</TR>
 	<%}else{
 		mensaje = "No se puede solicitar el préstamo, el monto máximo permitido es de : " + df.format(maximoAPrestarValidado);
-		%>
-<jsp:forward page="../participantesPrestamo/solicitarPrestamo.jsp">
-	<jsp:param name="cantidad" value="<%=cantidadAVerificar%>"/>
+}%>
+</TABLE>
+</FORM>
+<%@ include file="../participantes/base.jsp" %>
+<%
+    if(mensaje!=null && mensaje.length()>0){
+        if(!esError){
+            cantidad = ""+cantidadAVerificar;
+        }
+%>
+    <jsp:forward page="../participantesPrestamo/solicitarPrestamo.jsp">
+	<jsp:param name="cantidad" value="<%=cantidad%>"/>
 	<jsp:param name="correo" value="<%=correo%>"/>
 	<jsp:param name="telefono" value="<%=telefono%>"/>
 	<jsp:param name="numeroPagos" value="<%=numeroPagos%>"/>
 	<jsp:param name="formaDeposito" value="<%=formaDeposito%>"/>
 	<jsp:param name="mensaje" value="<%=mensaje%>"/>
-</jsp:forward>
-	<%
-}%>
-</TABLE>
-</FORM>
-<%}else{%>
-<jsp:forward page="../participantes/index.jsp" />
-<%}%>
-<%@ include file="../participantes/base.jsp" %>
+    </jsp:forward>
+  <%}%>

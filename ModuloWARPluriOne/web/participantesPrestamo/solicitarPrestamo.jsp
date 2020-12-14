@@ -245,7 +245,7 @@ function formatNumber(value, decimals, separators) {
 	return true;
     }
 </SCRIPT>
-<%if(objParticipante!=null){
+<%
 /*
     if(request.getParameter("plan") == null){
     
@@ -2222,7 +2222,5 @@ if(revision.equals("")){
 </FORM>
 </body>
 <%}%>
-<%}else{%>
-<jsp:forward page="../participantes/index.jsp" />
-<%}%>
+
 <%@ include file="../participantes/base.jsp" %>

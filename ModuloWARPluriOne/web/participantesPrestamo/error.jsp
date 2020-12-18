@@ -1,6 +1,6 @@
 <%@ page contentType="text/html" language="java" import="sis.obj.*,sis.mbd.*,java.util.*,java.text.*,sis.neg.*" session="true"%>
-<%@ include file="../participantes/menu.jsp" %>
 <%@ page isErrorPage = "true"%>
+<%@ include file="../participantes/menu.jsp" %>
 <TABLE width="100%" border="0" cellspacing="0" cellpadding="10">
 <TR><td class="TextGral" align="center">
 <% if (exception != null) {

@@ -221,6 +221,7 @@ function formatNumber(value, decimals, separators) {
 }
 
 </script>
+<%if(!(null != request.getParameter("tipoPrestamo") && ((String)request.getParameter("tipoPrestamo")).equals("2"))){%>
 <SCRIPT LANGUAGE="JavaScript">
     function checkSubmit(){
 	document.getElementById("btsubmit").value = "Enviando...";
@@ -229,7 +230,7 @@ function formatNumber(value, decimals, separators) {
     }
 </SCRIPT>
 <%
-
+}
     if(permisosPlan.get("1") != null)	   plan = "1";
     else if(permisosPlan.get("2") != null) plan = "2";
     if(permisosPlan.get("3") != null)      plan = "3"; 
@@ -575,8 +576,9 @@ if(null != request.getParameter("numeroPagos")){
     </CENTER>
 
     <%}%>
-<%@ include file="../participantes/base.jsp" %>    
+   
 <%}else{%>
 <jsp:forward page="../participantes/index.jsp" />
 <%}%>
+<%@ include file="../participantes/base.jsp" %> 
 

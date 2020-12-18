@@ -64,7 +64,6 @@
         <link href="../lib/Ionicons/css/ionicons.css" rel="stylesheet">
         <link href="../lib/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet">
         <link href="../lib/jquery-toggles/toggles-full.css" rel="stylesheet">
-        <link href="../lib/rickshaw/rickshaw.min.css" rel="stylesheet">
 
         <!-- Amanda CSS -->
         <link rel="stylesheet" href="../css/amanda.css">

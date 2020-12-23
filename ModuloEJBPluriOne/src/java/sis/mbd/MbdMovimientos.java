@@ -280,15 +280,15 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
-				" participantes.estadoDeRegistro = 1 " +
-				" AND participantes.idParticipante=cuentas.idParticipante " +
-				" AND participantes.idGrupo = " + idGrupo +
-				" AND (cuentas.estatus='1' OR cuentas.estatus='0' OR cuentas.estatus='312') " +
-				" AND cuentas.estadoDeRegistro = 1 " +
-				" AND movimientos.idCuenta = cuentas.idCuenta " +
-				" AND movimientos.fecha >= " + fechaInicio + " AND movimientos.fecha <= " + fechaFin +
-				" AND movimientos.estadoDeRegistro = 1 GROUP BY movimientos.tipo");
+            rst = stmt.executeQuery("SELECT SUM(m.monto),m.tipo FROM participantes p "+
+                    " JOIN cuentas c ON p.idParticipante=c.idParticipante "+
+                    " JOIN movimientos m ON m.idCuenta = c.idCuenta WHERE " +
+                    " p.estadoDeRegistro = 1 " +
+                    " AND p.idGrupo = " + idGrupo +
+                    " AND (c.estatus='1' OR c.estatus='0' OR c.estatus='312') " +
+                    " AND c.estadoDeRegistro = 1 " +
+                    " AND m.fecha >= " + fechaInicio + " AND m.fecha <= " + fechaFin +
+                    " AND m.estadoDeRegistro = 1 GROUP BY m.tipo");
 
             while(rst.next()){
                 tipo = rst.getInt("tipo");
@@ -377,15 +377,17 @@ public class MbdMovimientos extends Mbd {
                 }
             }
 
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
-				" participantes.estadoDeRegistro = 1 " +
-				" AND participantes.idParticipante=cuentas.idParticipante " +
-				" AND participantes.idGrupo = " + idGrupo +
-				" AND (cuentas.estatus='3' OR cuentas.estatus>300) " +
-				" AND cuentas.estadoDeRegistro = 1 " +
-				" AND movimientos.idCuenta = cuentas.idCuenta " +
-				" AND movimientos.fecha >= " + fechaInicio + " AND movimientos.fecha <= " + fechaFin +
-				" AND movimientos.estadoDeRegistro = 1 GROUP BY movimientos.tipo");
+            rst = stmt.executeQuery("SELECT SUM(m.monto),m.tipo FROM participantes p "+
+                    " JOIN cuentas c ON p.idParticipante=c.idParticipante "+
+                    " JOIN movimientos m ON m.idCuenta = c.idCuenta WHERE " +
+				" p.estadoDeRegistro = 1 " +
+				" AND p.idGrupo = " + idGrupo +
+				" AND (c.estatus='3' OR c.estatus>300) " +
+				" AND c.estadoDeRegistro = 1 " +
+				" AND m.fecha >= " + fechaInicio + " AND m.fecha <= " + fechaFin +
+				" AND (m.tipo= "+NegConstantes.movimientosFA.MOVIMIENTOS_TRANSITO+" " +
+				" OR m.tipo= "+NegConstantes.movimientosFA.INTERES_MOVIMIENTOS_TRANSITO+") " +
+				" AND m.estadoDeRegistro = 1 GROUP BY m.tipo");
 
             while(rst.next()){
                 tipo = rst.getInt("tipo");

@@ -23,353 +23,630 @@
         }
 
         sis.ejb.EjbParticipantesRemote eprTemp = new sis.ejb.AccesoEJB().inicializaEjbParticipantes();
-        
+
 %>
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>     
+<html>
+
     <head>
-        <!-- Required meta tags -->
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="icon" href="../favicon.ico" type="image/vnd.microsoft.icon" /> 
+        <link rel="shortcut icon" href="../favicon.ico" type="image/vnd.microsoft.icon" /> 
+        <title>MONEX Grupo Financiero - Servicios y Productos Financieros</title>
+        <script src="https://code.jquery.com/jquery-1.9.1.js"></script>
+        <link rel="stylesheet" href="../general.css">
+        <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+        <style type="text/css">
+            body{
+                margin-top:0;
+            }
+            .fondo{
+                position:absolute;
+                top:0;
+                left:0;
+                width:100%;
+                height:100%;
+                background: #136aa0;
+                background: -webkit-linear-gradient(#136aa0, #136aa0); /* For Safari 5.1 to 6.0 */
+                background: -o-linear-gradient(#136aa0, #136aa0); /* For Opera 11.1 to 12.0 */
+                background: -moz-linear-gradient(#136aa0, #136aa0); /* For Firefox 3.6 to 15 */
+                background: linear-gradient(#136aa0, #136aa0); /* Standard syntax */
+            }
+            .boton_general{ 
+                width:86px;
+                display: table-cell;
+                vertical-align: middle;
+                -moz-border-radius: 1px;border-radius: 1px;
+                font-size:14px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif; 
+                text-decoration:none; 
+                text-align: center;
+                text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
+                color: #FFFFFF;
+                background-color: #0090D7;
+                border:1px solid #fff;
+            }
+            .boton_general:hover{   
+                width:86px;
+                display: table-cell;
+                vertical-align: middle;
+                font-size:14px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                text-decoration:none; 
+                text-align: center;
+                text-shadow: -1px -1px 0 rgba(0,0,0,0.3); 
+                color: #FFFFFF;
+                background-color: #0090D7; background-image: -webkit-gradient(linear, left top, left bottom, from(#0140A5), to(#0090D7));
+                background-image: -webkit-linear-gradient(top, #0140A5, #0090D7);
+                background-image: -moz-linear-gradient(top, #0140A5, #0090D7);
+                background-image: -ms-linear-gradient(top, #0140A5, #0090D7);
+                background-image: -o-linear-gradient(top, #0140A5, #0090D7);
+                background-image: linear-gradient(to bottom, #0140A5, #0090D7);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#0140A5, endColorstr=#0090D7);
+                color: #FFFFFF;
+            }
+            #contenedor{
+                position:relative;
+                height:100%;
+                min-height: 800px;
+            }  
+            #cabecera{
+                position:relative;
+                height:182px;
+                background-color: #ccc;
+                background-image: url("../imagenes/fondo_menu.jpg");
+                background-repeat: no-repeat;
+                background-size: 100%;
+            }
+            #menu{  
+                position:absolute;
+                height:5%;  
+                top:160px;
+                right:10%;
+                width: 75%;
+                height: 90px;
+                z-index:100;
+            }
+            #izquierda{
+                position: absolute;
+                top:180px;
+                height:70%;
+                float:left;  
+                width:0%;  
+            }  
+            #contenido{
+                top: 0;
+                left: 190px;
+                position: relative;
+                height:auto;  
+                width:80%;
+            } 
+            #contenido_centrable{
+                width:200px;height:50px;margin:5px auto;text-align: center;
+            } 
+            #pie{  
+                clear: both;
+                position: relative;
+                height:32px;  
+                width:100%;
+                margin-top: 40px;
+                background-color:#0140A5;  
+                vertical-align : bottom;
+                z-index: -1;
+            }  
+            .boton_salir{
+                border:1px solid #fff;
+                position:absolute;
+                right:0;
+            }
+            .boton_salir_2{
+                position:absolute;
+                right:100px;
+                z-index:100;
+            }
+            .boton_menu{
+                position:relative;
+                width:88px;
+                float: right;
+                display: table;
+                height:50px;
+            }
+            .boton_menu a:visited{
+                color:#fff;
+            }
+            .logo{
+                position:absolute;
+                padding-top: 20px;
+                left:5%;
+                top:0;
+                width:250px;
+                height:80px;
+                background-color: #0090D7;
+                text-align: center;
+            }
+            .ligas{
+                position:absolute;
+                top:30%;
+                left:15%;
+            }
+            .textoLinks {
+                font-size : 16px;
+                font-family: 'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                font-weight: bold;
+                text-decoration:underline;
+                color: 90A38A;
+                padding: 5px;
+            }
 
-        <!-- Twitter -->
-        <meta name="twitter:site" content="@themepixels">
-        <meta name="twitter:creator" content="@themepixels">
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Amanda">
-        <meta name="twitter:description" content="Premium Quality and Responsive UI for Dashboard.">
-        <meta name="twitter:image" content="http://themepixels.me/amanda/img/amanda-social.png">
+            .textoLinks:Visited {
+                color: 0047CA;
+            }
 
-        <!-- Facebook -->
-        <meta property="og:url" content="http://themepixels.me/amanda">
-        <meta property="og:title" content="Bracket">
-        <meta property="og:description" content="Premium Quality and Responsive UI for Dashboard.">
+            .textoLinks:Active {
+                color: 0047CA;
+            }
 
-        <meta property="og:image" content="http://themepixels.me/amanda/img/amanda-social.png">
-        <meta property="og:image:secure_url" content="http://themepixels.me/amanda/img/amanda-social.png">
-        <meta property="og:image:type" content="image/png">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="600">
+            .textoLinks:Hover {
+                color: 202C44;
+            }
 
-        <!-- Meta -->
-        <meta name="description" content="Premium Quality and Responsive UI for Dashboard.">
-        <meta name="author" content="ThemePixels">
-        <%--link rel="icon" type="image/png" href="../img/icono_gs.png"--%>
-        <%--link rel="icon" type="image/png" href="../imagenes/vineta.png"--%>
+            #menu_lateral{
+                position:relative;
+                top: 13px;
+                width: 150px;
+                height: 400px;
+                background-color:#FFF;  
+            }  
 
-        <title>Sistema</title>
+            #encabezado_menu_lateral{
+                position:relative;
+                left: 10px;
+                width: 184px;
+                height: 27px;
+                background-color:#0090D7;  
+                text-align: right;
+            }   
 
-        <!-- vendor css -->
-        <link href="../lib/font-awesome/css/font-awesome.css" rel="stylesheet">
-        <link href="../lib/Ionicons/css/ionicons.css" rel="stylesheet">
-        <link href="../lib/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet">
-        <link href="../lib/jquery-toggles/toggles-full.css" rel="stylesheet">
+            #encabezado_menu_lateral p{
+                position:relative;
+                top:8px;
+                right: 5px;
+                color: #FFF;
+                font-size : 12px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                font-weight: bold;
+            }  
 
-        <!-- Amanda CSS -->
-        <link rel="stylesheet" href="../css/amanda.css">
+            #barra_vertical_menu_lateral{
+                position:absolute;
+                left: 10px;
+                top: 34px;
+                width: 21px;
+                height: 420px;
+                background-color:#EAEAEA;  
+            }  
+
+            #contenido_menu_lateral{
+                position:absolute;
+                left: 31px;
+                top: 34px;
+                width: 163px;
+                height: 420px;
+                background-color:#EAEAEA;  
+            }  
+
+            #ligas_menu_lateral{
+                position:absolute;
+                left: 10px;
+                top: 34px;
+                width: 184px;
+                height: 420px;
+            }
+
+            #ligas_menu_lateral p{
+                position:relative;
+                left: 6px;
+                color: #000;
+                font-size : 12px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                font-weight: bold;
+            }
+
+            #ligas_menu_lateral p a{
+                color: #000;
+                font-size : 11px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+            }  
+
+            #ligas_menu_lateral p a:hover{
+                color: #0090D7;
+            }
+
+            #titulo_menu_superior{
+                position:absolute;
+                top: 161px;
+                left: 10px;
+                width: 184px;
+                height: 42px;
+                background-color:#0090D7;  
+                text-align: right;
+            }   
+
+            #titulo_menu_superior p{
+                position:absolute;
+                right: 10px;
+                top: 6px;
+                color: #FFF;
+                font-size : 16px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                padding:0;
+                margin-block-start: 3px !important;
+            }
+
+            #datos_encabezado{
+                position:absolute;
+                top: 10px;
+                right: 10%;
+                width:200px;
+                height: 75px;
+                color: #fff;
+                opacity: 0.8;
+                font-size : 12px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                padding: 10px;
+                background: #000;
+            }
+
+            #datos_encabezado_nombre_usuario{
+                position:absolute;
+                top: 8px;
+                right: 10px;
+                width: 578px;
+                height: 18px;
+                font-weight: bold; 
+                text-align: right;
+            }
+
+            #datos_encabezado_nombre_empresa{
+                position:absolute;
+                top: 45px;
+                right: 10px;
+                width: 600px;
+                height: 18px; 
+                text-align: right;
+                font-size : 14px;
+                font-weight: bold;
+            }
+
+            #datos_encabezado_fecha_inicio_titulo{
+                position:absolute;
+                top: 58px;
+                right: 335px;
+                width: 140px;
+                height: 18px; 
+                font-weight: bold; 
+                text-align: right;
+            }
+
+            #datos_encabezado_fecha_inicio_input{
+                position:absolute;
+                top: 58px;
+                right: 265px;
+                width: 66px;
+                height: 18px; 
+                text-align: left;
+            }
+
+            #datos_encabezado_fecha_fin_titulo{
+                position:absolute;
+                top: 76px;
+                right: 335px;
+                width: 140px;
+                height: 18px; 
+                font-weight: bold; 
+                text-align: right;
+            }
+
+            #datos_encabezado_fecha_fin_input{
+                position:absolute;
+                top: 76px;
+                right: 265px;
+                width: 66px;
+                height: 18px; 
+                text-align: left;
+            }
+
+            #datos_encabezado_dias_fin_fondo_titulo{
+                position:absolute;
+                top: 94px;
+                right: 335px;
+                width: 140px;
+                height: 18px; 
+                font-weight: bold; 
+                text-align: right;
+            }
+
+            #datos_encabezado_dias_fin_fondo_input{
+                position:absolute;
+                top: 94px;
+                right: 265px;
+                width: 66px;
+                height: 18px; 
+                text-align: left;
+            }
+
+            #datos_encabezado_numero_participantes_titulo{
+                position:absolute;
+                top: 58px;
+                right: 95px;
+                width: 170px;
+                height: 18px; 
+                font-weight: bold; 
+                text-align: right;
+            }
+
+            #datos_encabezado_numero_participantes_input{
+                position:absolute;
+                top: 58px;
+                right: 10px;
+                width: 78px;
+                height: 18px; 
+                text-align: left;
+            }
+
+            #datos_encabezado_fecha_ultimo_movimiento_titulo{
+                position:absolute;
+                top: 76px;
+                right: 95px;
+                width: 170px;
+                height: 18px; 
+                font-weight: bold; 
+                text-align: right;
+            }
+
+            #datos_encabezado_fecha_ultimo_movimiento_input{
+                position:absolute;
+                top: 76px;
+                right: 10px;
+                width: 78px;
+                height: 18px; 
+                text-align: left;
+            }
+
+            #datos_encabezado_solicitudes_titulo{
+                position:absolute;
+                top: 94px;
+                right: 95px;
+                width: 170px;
+                height: 18px; 
+                font-weight: bold; 
+                text-align: right;
+            }
+
+            #datos_encabezado_solicitudes_input{
+                position:absolute;
+                top: 94px;
+                right: 10px;
+                width: 78px;
+                height: 18px; 
+                text-align: left;
+            }
+
+            #datos_encabezado_saldo_total_titulo{
+                position:absolute;
+                top: 112px;
+                right: 95px;
+                width: 120px;
+                height: 30px;
+                font-size : 16px;
+                font-weight: bold; 
+                text-align: right;
+            }
+
+            #datos_encabezado_saldo_total_input{
+                position:absolute;
+                top: 114px;
+                right: 0px;
+                width: 88px;
+                height: 18px; 
+                text-align: left;
+            }
+
+            #menu_user_logout{
+                position:absolute;
+                top: 50px;
+                right: 1%;
+                width: 120px;
+                height: 150px; 
+                text-align: left;
+                color: #0140A5;
+                font-size : 13px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+            }
+
+            #menu_user_logout_item{
+                position: relative; 
+                color: #0140A5;
+                font-size : 13px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                display: block; 
+                padding: 10px 15px; 
+                margin-bottom: -1px; 
+                float: left;
+            }
+
+            #menu_user_logout a{
+                position: relative; 
+                color: #0090D7;
+                text-shadow: 1px 1px #fff;
+                font-size : 13px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                display: block; 
+                padding: 5px 5px; 
+                margin-left: 1px; 
+                float: left;
+            }
+
+            #menu_user_logout a:hover{
+                color: #fff;
+                text-shadow: 0px 0px #fff;
+                font-size : 13px;
+                font-family:'Trebuchet MS', Verdana, Arial, Helvetica, Geneva, sans-serif;
+                display: block; 
+                padding: 5px 5px; 
+                margin-left: 1px; 
+                background-color: #0090D7;
+            }
+        </style>
     </head>
-
     <body>
-
-        <div class="am-header">
-            <div class="am-header-left">
-                <a id="naviconLeft" href="" class="am-navicon d-none d-lg-flex"><i class="icon ion-navicon-round"></i></a>
-                <a id="naviconLeftMobile" href="" class="am-navicon d-lg-none"><i class="icon ion-navicon-round"></i></a>
-                <a href="../participantes/entrada.jsp" class="am-logo"><img src="../img/logo.png" height="42px" width="auto"/></a>
-            </div><!-- am-header-left -->
-
-            <div class="am-header-right">
-
-                <div class="dropdown dropdown-profile">
-                    <a href="" class="nav-link nav-link-profile" data-toggle="dropdown">
-                        <img src="../img/logo.png" class="wd-32 rounded-circle" alt="">
-                        <span class="logged-name"><span class="hidden-xs-down"><%=objParticipante.getNombre()%></span> <i class="fa fa-angle-down mg-l-3"></i></span>
-                    </a>
-                    <div class="dropdown-menu wd-200">
-                        <ul class="list-unstyled user-profile-nav">
-                            <li><a href="../participantesDatosPersonales/modificarLoginYPaswwordParticipante.jsp"><i class="icon ion-ios-person-outline"></i>Modificar perfil</a></li>
-                            <li><a href="../participantes/salir.jsp"><i class="icon ion-power"></i> Salir</a></li>
-                        </ul>
-                    </div><!-- dropdown-menu -->
-                </div><!-- dropdown -->
-            </div><!-- am-header-right -->
-        </div><!-- am-header -->
-
-        <div class="am-sideleft">
-            <ul class="nav am-sideleft-tab">
-                    <%if (permisosPlan.get("1") != null) {
-                            //textTit1 = eparamTemp.obtenParametroComercial((eprTemp.buscaParticipante(Integer.parseInt(idParticipante1Temp))).getIdGrupo(),99);%>
-                <li class="nav-item">
-                    <%if (request.getServletPath().contains("/participantes/menuFA.jsp")) {%>
-                        <a href="#fondosMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("1")){%>active<%}%>"><i class="icon ion-ios-upload-outline tx-24"></i></a>
-                         <%}else{%>
-                        <a href="../participantes/menuFA.jsp#fondosMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("1")){%>active<%}%>"><i class="icon ion-ios-upload-outline tx-24"></i></a>
-                        <%}%>
-                </li>
-                        <%}%>
-                    <%if (permisosPlan.get("2") != null) {
-                            //textTit3 = eparamTemp.obtenParametroComercial((eprTemp.buscaParticipante(Integer.parseInt(idParticipante3Temp))).getIdGrupo(),99);%>
-                <li class="nav-item">
-                    <%if (request.getServletPath().contains("/participantes/menuPP.jsp")) {%>
-                        <a href="#pensionesMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("2")){%>active<%}%>"><i class="icon ion-leaf tx-24"></i></a>
-                         <%}else{%>
-                    <a href="../participantes/menuPP.jsp#pensionesMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("2")){%>active<%}%>"><i class="icon ion-leaf tx-24"></i></a>
-                        <%}%>
-                </li>
-                        <%}%>
-                    <%if (permisosPlan.get("3") != null) {
-                            //textTit2 = eparamTemp.obtenParametroComercial((eprTemp.buscaParticipante(Integer.parseInt(idParticipante2Temp))).getIdGrupo(),99);%>
-                <li class="nav-item">
-                    <%if (request.getServletPath().contains("/participantes/menuCA.jsp")) {%>
-                        <a href="#cajasMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("3")){%>active<%}%>"><i class="icon ion-cube tx-24"></i></a>
-                         <%}else{%>
-                    <a href="../participantes/menuCA.jsp#cajasMenu" class="nav-link <%if(planSeleccionado!=null && planSeleccionado.equals("3")){%>active<%}%>"><i class="icon ion-cube tx-24"></i></a>
-                    <%}%>
-                </li>
-                        <%}%>
-                    <%if (permisosPlan.get("4") != null) {
-                            //textTit4 = eparamTemp.obtenParametroComercial((eprTemp.buscaParticipante(Integer.parseInt(idParticipante4Temp))).getIdGrupo(),99);%>
-                <li class="nav-item">
-                    <a href="#planEduMenu" class="nav-link"><i class="icon ion-ios-book-outline tx-24"></i></a>
-                </li>
-                        <%}%>
-                <%if(permisosPlan.get("1") == null){%>
-                <li class="nav-item">
-                    <a class="nav-link"></a>
-                </li>
-                <%}if(permisosPlan.get("2") == null){%>
-                <li class="nav-item">
-                    <a class="nav-link"></a>
-                </li>
-                <%}if(permisosPlan.get("3") == null){%>
-                <li class="nav-item">
-                    <a class="nav-link"></a>
-                </li>
-                <%}if(permisosPlan.get("4") == null){%>
-                <li class="nav-item">
-                    <a class="nav-link"></a>
-                </li>
-                <%}%>
-            </ul>
-
-            <div class="tab-content">
-                <%if (permisosPlan.get("1") != null && planSeleccionado!=null && planSeleccionado.equals("1")) {%>
-                <div id="fondosMenu" class="tab-pane active">
-                    <ul class="nav am-sideleft-menu">
-                        <li class="nav-item">
-                            <a href="../participantes/menuFA.jsp" class="nav-link active">
-                                <i class="icon ion-ios-upload-outline"></i>
-                                <span><%=(String) parametrosA.get("99")%></span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <li class="nav-item">
-                            <a href="../participantes/menuReportesParticipante.jsp?plan=1" class="nav-link">
-                                <i class="icon ion-document-text"></i>
-                                <span>Reportes</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%if (((String) parametrosA.get("10")).equals("Si") & ((String) parametrosA.get("190")).equals("Si")) {%>
-                        <li class="nav-item">
-                            <a href="../participantesPrestamo/solicitarPrestamo.jsp?plan=1" class="nav-link">
-                                <i class="icon ion-cash"></i>
-                                <span>Solicitar pr&eacute;stamo</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}
-                            if (((String) parametrosA.get("217")).equals("Si")) {%>
-                        <li class="nav-item">
-                            <a href="../participantesRetiros/retirosSaldo.jsp?plan=1" class="nav-link">
-                                <i class="icon ion-arrow-down-c"></i>
-                                <span>Solicitar retiro</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}
-                            String calculadora = (String) parametrosA.get("78");
-                            if (calculadora != null && (calculadora.equals("1") || calculadora.equals("2") || calculadora.equals("3"))) {
-                                String enlaceCalculadora = "";
-                                if (calculadora.equals("1")) {
-                                    enlaceCalculadora = "../operacionReportes/calculadoraDePrestamos.jsp";
-                                } else if (calculadora.equals("2")) {
-                                    enlaceCalculadora = "../operacionReportes/calculadoraDeUniversidades.jsp";
-                                } else if (calculadora.equals("3")) {
-                                    enlaceCalculadora = "../operacionReportes/calculadoraDePrestamosGeneral.jsp";
-                                }
-                        %>
-                        <li class="nav-item">
-                            <a href="<%=enlaceCalculadora%>" class="nav-link">
-                                <i class="icon ion-ios-navigate-outline"></i>
-                                <span>Calculadora</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}%>
-                    </ul>
-                </div><!-- #fondosMenu -->
-                <%}
-                    if (permisosPlan.get("2") != null && planSeleccionado!=null && planSeleccionado.equals("2")) {%>
-                <div id="pensionesMenu" class="tab-pane active">
-                    <ul class="nav am-sideleft-menu">
-                        <li class="nav-item">
-                            <a href="../participantes/menuPP.jsp" class="nav-link active">
-                                <i class="icon ion-ios-upload-outline"></i>
-                                <span><%=(String) parametrosA.get("99")%></span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <li class="nav-item">
-                            <a href="../participantes/menuReportesParticipante.jsp?plan=2" class="nav-link">
-                                <i class="icon ion-document-text"></i>
-                                <span>Reportes</span>
-                            </a>
-                        </li><!-- nav-item -->
-                    </ul>
-                </div><!-- #pensionesMenu -->
-                <%}
-                    if (permisosPlan.get("3") != null && planSeleccionado!=null && planSeleccionado.equals("3")) {%>
-                <div id="cajasMenu" class="tab-pane active">
-                    <ul class="nav am-sideleft-menu">
-                        <li class="nav-item">
-                            <a href="../participantes/menuCA.jsp" class="nav-link active">
-                                <i class="icon ion-ios-upload-outline"></i>
-                                <span><%=(String) parametrosA.get("99")%></span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <li class="nav-item">
-                            <a href="../participantes/menuReportesParticipante.jsp?plan=3" class="nav-link">
-                                <i class="icon ion-document-text"></i>
-                                <span>Reportes</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%if (((String) parametrosA.get("10")).equals("Si") & ((String) parametrosA.get("190")).equals("Si")) {%>
-                        <li class="nav-item">
-                            <a href="../participantesPrestamo/solicitarPrestamo.jsp?plan=3" class="nav-link">
-                                <i class="icon ion-cash"></i>
-                                <span>Solicitar pr&eacute;stamo</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}
-                            if (((String) parametrosA.get("217")).equals("Si")) {%>
-                        <li class="nav-item">
-                            <a href="../participantesRetiros/retirosSaldo.jsp?plan=3" class="nav-link">
-                                <i class="icon ion-arrow-down-c"></i>
-                                <span>Solicitar retiro</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}
-                            if (((String) parametrosA.get("248")).equals("Si") | ((String) parametrosA.get("212")).equals("Si")) {%>
-                        <li class="nav-item">
-                            <a href="../participantesHerramientas/cuotasApo.jsp?plan=3" class="nav-link">
-                                <i class="icon ion-android-sync"></i>
-                                <span>Modificaci&oacute;n de cuotas</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}
-                            if (((String) parametrosA.get("212")).equals("Si")) {%>
-                        <li class="nav-item">
-                            <a href="../participantesHerramientas/reporteDeposito.jsp?plan=3" class="nav-link">
-                                <i class="icon ion-arrow-up-c"></i>
-                                <span>Reporte Dep&oacute;sito</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}
-                            if (((String) parametrosA.get("59")).equals("3")) {
-                                if (((String) parametrosA.get("240")).equals("Si")) {%>
-                        <li class="nav-item">
-                            <a href="../participantesReportes/beneficiariosUniversidades.jsp?plan=3" class="nav-link">
-                                <i class="icon ion-ios-personadd"></i>
-                                <span>Personas designadas</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}
-                            if (((String) parametrosA.get("241")).equals("Si")) {%>
-                        <li class="nav-item">
-                            <a href="../participantesReportes/beneficiariosAportaciones.jsp?plan=3" class="nav-link">
-                                <i class="icon ion-ios-people"></i>
-                                <span>Beneficiarios aportaciones</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}
-                            if (((String) parametrosA.get("242")).equals("Si")) {%>
-                        <li class="nav-item">
-                            <a href="../participantesReportes/beneficiariosSeguros.jsp?plan=3" class="nav-link">
-                                <i class="icon ion-ios-filing-outline"></i>
-                                <span>Beneficiarios seguros</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}
-                            if (((String) parametrosA.get("243")).equals("Si")) {%>
-                        <li class="nav-item">
-                            <a href="../participantesReportes/beneficiariosSeguros.jsp?plan=3" class="nav-link">
-                                <i class="icon ion-ios-people-outline"></i>
-                                <span>Aseguradora</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}
-                            }
-                            String calculadora = (String) parametrosA.get("78");
-                            if (calculadora != null && (calculadora.equals("1") || calculadora.equals("2") || calculadora.equals("3"))) {
-                                String enlaceCalculadora = "";
-                                if (calculadora.equals("1")) {
-                                    enlaceCalculadora = "../operacionReportes/calculadoraDePrestamos.jsp";
-                                } else if (calculadora.equals("2")) {
-                                    enlaceCalculadora = "../operacionReportes/calculadoraDeUniversidades.jsp";
-                                } else if (calculadora.equals("3")) {
-                                    enlaceCalculadora = "../operacionReportes/calculadoraDePrestamosGeneral.jsp";
-                                }
-                        %>
-                        <li class="nav-item">
-                            <a href="<%=enlaceCalculadora%>" class="nav-link">
-                                <i class="icon ion-ios-calculator"></i>
-                                <span>Calculadora</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}%>
-                    </ul>
-                </div><!-- #cajasMenu -->
-                <%}
-                    if (permisosPlan.get("4") != null && planSeleccionado!=null && planSeleccionado.equals("4")) {%>
-                <div id="planEduMenu" class="tab-pane">
-                    <ul class="nav am-sideleft-menu">
-                        <li class="nav-item">
-                            <a href="../participantes/menuCA.jsp" class="nav-link active">
-                                <i class="icon ion-ios-upload-outline"></i>
-                                <span><%=(String) parametrosA.get("99")%></span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <li class="nav-item">
-                            <a href="../participantes/menuReportesParticipante.jsp?plan=4" class="nav-link">
-                                <i class="icon ion-document-text"></i>
-                                <span>Reportes</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%
-                            String calculadora = (String) parametrosA.get("78");
-                            if (calculadora != null && (calculadora.equals("1") || calculadora.equals("2") || calculadora.equals("3"))) {
-                                String enlaceCalculadora = "";
-                                if (calculadora.equals("1")) {
-                                    enlaceCalculadora = "../operacionReportes/calculadoraDePrestamos.jsp";
-                                } else if (calculadora.equals("2")) {
-                                    enlaceCalculadora = "../operacionReportes/calculadoraDeUniversidades.jsp";
-                                } else if (calculadora.equals("3")) {
-                                    enlaceCalculadora = "../operacionReportes/calculadoraDePrestamosGeneral.jsp";
-                                }
-                        %>
-                        <li class="nav-item">
-                            <a href="<%=enlaceCalculadora%>" class="nav-link">
-                                <i class="icon ion-ios-navigate-outline"></i>
-                                <span>Calculadora</span>
-                            </a>
-                        </li><!-- nav-item -->
-                        <%}%>
-                    </ul>
+        <div id ="contenedor">
+            <div id ="cabecera">
+                <div class="logo"><a href="../participantes/entrada.jsp"><img width="180" height="auto" src="../logo_blanco.png" alt="Monex Grupo Financiero"></a></div>
+            </div>  
+            <div id ="titulo_menu_superior">
+                <p></p>
+            </div> 		
+            <div id ="datos_encabezado">
+                <div id ="datos_encabezado_nombre_usuario">
+                    <%=objParticipante.getNombre()%>
+                </div>  
+                <div id ="datos_encabezado_nombre_empresa">
+                    nombreEmpresa
+                </div>  
+            </div>  
+            <div id ="menu">
+                <div class="boton_menu">
+                    <a class="boton_general" href="../participantes/salir.jsp">Salir</a>
                 </div>
-            </div><!-- #planEduMenu -->
-            <%}%>
-        </div><!-- tab-content -->
-    </div><!-- am-sideleft -->
+                <div class="boton_menu">
+                    <a class="boton_general" href="../participantesDatosPersonales/modificarLoginYPaswwordParticipante.jsp">Perfil</a>
+                </div>
+                <div class="boton_menu">
+                    <a class="boton_general" href="../clientesUsuarios/administracionUsuarios4.jsp?ran=123">Usuarios</a>
+                </div>
+                <%if (permisosPlan.get("1") != null) {%>
+                <div class="boton_menu">
+                    <a class="boton_general" href="../participantes/menuFA.jsp">Fondo de Ahorro</a>
+                </div>
+                <%}%>
+                <%if (permisosPlan.get("2") != null) {%>
+                <div class="boton_menu">
+                    <a class="boton_general" href="../participantes/menuPP.jsp">Plan de Pensiones</a>
+                </div>
+                <%}%>
+                <%if (permisosPlan.get("3") != null) {%>
+                <div class="boton_menu">
+                    <a class="boton_general" href="../participantes/menuCA.jsp">Caja de Ahorro</a>
+                </div>
+                <%}%>
+                <%if (permisosPlan.get("4") != null) {%>
+                <div class="boton_menu">
+                    <a class="boton_general" href="../participantes/menuCA.jsp">Fonac</a>
+                </div>
+                <%}%>
+            </div>
+            <div id ="izquierda">
+                <div id ="menu_lateral">
+                    <div id ="encabezado_menu_lateral">
+                        <p><%=(String) parametrosA.get("99")%></p>
+                    </div>
+                    <div id ="barra_vertical_menu_lateral">
 
-    <div class="am-mainpanel">
-        <div class="am-pagetitle">
-            <h5 class="am-title"><%=(String) parametrosA.get("99")%></h5>
-        </div><!-- am-pagetitle -->
+                    </div>
+                    <div id ="contenido_menu_lateral">
 
-        <div class="am-pagebody">
+                    </div>
+                    <div id ="ligas_menu_lateral">
+                        <%if (permisosPlan.get("1") != null && planSeleccionado != null && planSeleccionado.equals("1")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantes/menuReportesParticipante.jsp?plan=1">Reportes</a></p>
+                            <%if (((String) parametrosA.get("10")).equals("Si") & ((String) parametrosA.get("190")).equals("Si")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantesPrestamo/solicitarPrestamo.jsp?plan=1">Solicitar pr&eacute;stamo</a></p>
+                            <%}
+            if (((String) parametrosA.get("217")).equals("Si")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantesRetiros/retirosSaldo.jsp?plan=1">Solicitar retiro</a></p>
+                            <%}
+                                String calculadora = (String) parametrosA.get("78");
+                                if (calculadora != null && (calculadora.equals("1") || calculadora.equals("2") || calculadora.equals("3"))) {
+                                    String enlaceCalculadora = "";
+                                    if (calculadora.equals("1")) {
+                                        enlaceCalculadora = "../operacionReportes/calculadoraDePrestamos.jsp";
+                                    } else if (calculadora.equals("2")) {
+                                        enlaceCalculadora = "../operacionReportes/calculadoraDeUniversidades.jsp";
+                                    } else if (calculadora.equals("3")) {
+                                        enlaceCalculadora = "../operacionReportes/calculadoraDePrestamosGeneral.jsp";
+                                    }
+                            %>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="<%=enlaceCalculadora%>">Calculadora</a></p>
+                            <%}%>
+                            <%}
+            if (permisosPlan.get("2") != null && planSeleccionado != null && planSeleccionado.equals("2")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantes/menuReportesParticipante.jsp?plan=2">Reportes</a></p>
+                            <%}
+            if (permisosPlan.get("3") != null && planSeleccionado != null && planSeleccionado.equals("3")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantes/menuReportesParticipante.jsp?plan=3">Reportes</a></p>
 
+                        <%if (((String) parametrosA.get("10")).equals("Si") & ((String) parametrosA.get("190")).equals("Si")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantesPrestamo/solicitarPrestamo.jsp?plan=3">Solicitar pr&eacute;stamo</a></p>
+                            <%}
+            if (((String) parametrosA.get("217")).equals("Si")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantesRetiros/retirosSaldo.jsp?plan=3">Solicitar retiro</a></p>
+                            <%}
+            if (((String) parametrosA.get("248")).equals("Si") | ((String) parametrosA.get("212")).equals("Si")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantesHerramientas/cuotasApo.jsp?plan=3">Modificaci&oacute;n de cuotas</a></p>
+                            <%}
+            if (((String) parametrosA.get("212")).equals("Si")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantesHerramientas/reporteDeposito.jsp?plan=3">Reporte Dep&oacute;sito</a></p>
+                            <%}
+                                if (((String) parametrosA.get("59")).equals("3")) {
+                                    if (((String) parametrosA.get("240")).equals("Si")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantesReportes/beneficiariosUniversidades.jsp?plan=3">Personas designadas</a></p>
+                            <%}
+            if (((String) parametrosA.get("241")).equals("Si")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantesReportes/beneficiariosAportaciones.jsp?plan=3">Beneficiarios aportaciones</a></p>
+                            <%}
+            if (((String) parametrosA.get("242")).equals("Si")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantesReportes/beneficiariosSeguros.jsp?plan=3">Beneficiarios seguros</a></p>
+                            <%}
+            if (((String) parametrosA.get("243")).equals("Si")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantesReportes/beneficiariosSeguros.jsp?plan=3">Aseguradora</a></p>
+                            <%}
+                                }
+                                String calculadora = (String) parametrosA.get("78");
+                                if (calculadora != null && (calculadora.equals("1") || calculadora.equals("2") || calculadora.equals("3"))) {
+                                    String enlaceCalculadora = "";
+                                    if (calculadora.equals("1")) {
+                                        enlaceCalculadora = "../operacionReportes/calculadoraDePrestamos.jsp";
+                                    } else if (calculadora.equals("2")) {
+                                        enlaceCalculadora = "../operacionReportes/calculadoraDeUniversidades.jsp";
+                                    } else if (calculadora.equals("3")) {
+                                        enlaceCalculadora = "../operacionReportes/calculadoraDePrestamosGeneral.jsp";
+                                    }
+                            %>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="<%=enlaceCalculadora%>">Calculadora</a></p>
+                            <%}%>
+
+                        <%}
+            if (permisosPlan.get("4") != null && planSeleccionado != null && planSeleccionado.equals("4")) {%>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../participantes/menuReportesParticipante.jsp?plan=4">Reportes</a></p>
+                            <%
+                                String calculadora = (String) parametrosA.get("78");
+                                if (calculadora != null && (calculadora.equals("1") || calculadora.equals("2") || calculadora.equals("3"))) {
+                                    String enlaceCalculadora = "";
+                                    if (calculadora.equals("1")) {
+                                        enlaceCalculadora = "../operacionReportes/calculadoraDePrestamos.jsp";
+                                    } else if (calculadora.equals("2")) {
+                                        enlaceCalculadora = "../operacionReportes/calculadoraDeUniversidades.jsp";
+                                    } else if (calculadora.equals("3")) {
+                                        enlaceCalculadora = "../operacionReportes/calculadoraDePrestamosGeneral.jsp";
+                                    }
+                            %>
+                        <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="<%=enlaceCalculadora%>">Calculadora</a></p>
+                            <%}%>
+                            <%}%>
+                    </div>
+                </div>
+            </div>  
+            <div id ="contenido">
+                <TABLE CELLSPACING="0" CELLPADDING="0" BORDER="0" WIDTH="100%" HEIGHT="100%">
+                    <TR>
+                        <TD HEIGHT="120" valign="top">

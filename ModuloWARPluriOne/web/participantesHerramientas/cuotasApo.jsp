@@ -168,6 +168,8 @@ if (navigator.appName && navigator.appName.indexOf("Microsoft") != -1 && navigat
 
 <body>
     <form action="cuotasApoConfirmado.jsp" method="post">
+        <br/>
+        <br/>
     <table width="60%" bgcolor="#0089CF" align="center">
         <tr><td class="Subseccion">&nbsp;&nbsp;<b>MODIFICACIÓN DE CUOTAS</b></td></tr>
         <tr>

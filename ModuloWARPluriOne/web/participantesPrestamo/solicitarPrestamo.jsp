@@ -672,6 +672,8 @@ function formatNumber(value, decimals, separators) {
             
         </script>
         <br/>
+        <br/>
+        <br/>
         <body>
         <table width="60%" bgcolor="#0089CF" align="center">
             <tr><td class="Subseccion">&nbsp;&nbsp;<b>SOLICITUD DE PRÉSTAMO</b></td></tr>

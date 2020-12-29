@@ -3,8 +3,8 @@
 		</TR>
                         </TABLE>
             </div>  
-            <div id ="pie"></div>  
         </div>  
+            <div id ="pie"></div>  
     </body>
 </html>
 <%

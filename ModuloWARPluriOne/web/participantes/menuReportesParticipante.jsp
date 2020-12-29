@@ -113,6 +113,9 @@ var reportesEstadoCta = 0;
     
 </script>
 <body>
+    <BR/>
+    <BR/>
+    <BR/>
     <table width="60%" bgcolor="#0089CF" align="center">
         <tr><td class="Subseccion">&nbsp;&nbsp;<b>REPORTES</b></td></tr>
         <tr>

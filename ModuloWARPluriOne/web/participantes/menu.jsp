@@ -23,6 +23,8 @@
         }
 
         sis.ejb.EjbParticipantesRemote eprTemp = new sis.ejb.AccesoEJB().inicializaEjbParticipantes();
+        
+        ObjGrupo objGrupo = new sis.ejb.AccesoEJB().inicializaEjbGrupos().buscaGrupo(objParticipante.getIdGrupo());
 
 %>
 <!DOCTYPE html>     
@@ -511,7 +513,7 @@
                     <%=objParticipante.getNombre()%>
                 </div>  
                 <div id ="datos_encabezado_nombre_empresa">
-                    nombreEmpresa
+                    <%=objGrupo.getNombre()%>
                 </div>  
             </div>  
             <div id ="menu">

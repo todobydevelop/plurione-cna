@@ -288,7 +288,7 @@
                 position:absolute;
                 top: 10px;
                 right: 10%;
-                width:200px;
+                width:450px;
                 height: 75px;
                 color: #fff;
                 opacity: 0.8;
@@ -312,7 +312,7 @@
                 position:absolute;
                 top: 45px;
                 right: 10px;
-                width: 600px;
+                width: 400px;
                 height: 18px; 
                 text-align: right;
                 font-size : 14px;

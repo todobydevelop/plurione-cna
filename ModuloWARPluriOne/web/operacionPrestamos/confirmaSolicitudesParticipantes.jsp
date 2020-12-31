@@ -111,6 +111,8 @@ NegPrestamos negPrestamos = new sis.neg.NegPrestamos();
 %>
 <br />
 <br />
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="10">
+    <TR><td class="TextGral" align="center">
 <form name="verificaSolicitudesParticipantes" id="verificaSolicitudesParticipantes" method="post" action="verificaPrestamosPorSolicitud.jsp" class="verificaListaParticipantesPrestamo" >
         <TABLE width="80%" BGCOLOR="#0089CF" >
             <TR><TD class="Subseccion" >&nbsp;&nbsp;<B>PRESTAMOS <%= cadTipo.toUpperCase() %></B></TD></TR>
@@ -379,6 +381,8 @@ NegPrestamos negPrestamos = new sis.neg.NegPrestamos();
             </TR>
         </TABLE>
     </form>
+</td>
+</TABLE>
 <%
 }%>
 <%@ include file="../operacion/base.jsp" %>

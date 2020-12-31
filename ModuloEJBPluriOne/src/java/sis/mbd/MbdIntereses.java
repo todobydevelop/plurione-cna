@@ -3560,5 +3560,25 @@ public class MbdIntereses extends Mbd {
 	}
         return resultado;
     }
+    
+    public String interesesPorCSV_PlSQL(int idGrupo, String nombreArchivo, long fecha, String plan) throws SQLException, NamingException, RemoteException {
+        String result ="";
+	try{
+            getConexion();
 
+            ocs = conn.prepareCall("{ ? = call P_INTERESES.calcularInteresesFA(?,?,?,?) }");
+            ocs.registerOutParameter(1, Types.VARCHAR);
+            ocs.setInt(2, idGrupo);
+            ocs.setString(3, nombreArchivo);
+            ocs.setLong(4, fecha);
+            ocs.setString(5, plan);
+            ocs.execute();
+            result = ocs.getString(1);
+	}catch(Exception e){
+            e.printStackTrace();
+	}finally{
+            returnConexion(conn,ps,rst,stmt,ocs);
+	}
+        return result;
+    }
 }

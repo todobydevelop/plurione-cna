@@ -94,5 +94,5 @@ public interface EjbInteresesRemote extends EJBObject {
 
     public void interesesPorCSVPP(int idGrupo, Vector elementoInteresesTemp, long fecha) throws SQLException, NamingException, RemoteException;
 
-    
+    public String interesesPorCSV_PlSQL(int idGrupo, String nombreArchivo, long fecha, String plan) throws SQLException, NamingException, RemoteException ;
 }

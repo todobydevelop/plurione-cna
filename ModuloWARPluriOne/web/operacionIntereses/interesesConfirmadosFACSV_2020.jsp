@@ -9,10 +9,13 @@
 		Date fechaIntereses = HerramientasFecha.convierteCadenaADate(request.getParameter("fechaIntereses"));
 		Vector elementoInteresesTemp = (Vector)session.getAttribute("ArchivoIntereses");
 		String nombreArchivo = request.getParameter("nombreArchivo");
+                String nombreArchivoAux = request.getParameter("nombreArchivoAux");
+                String errores = "";
 		double montoInicial= (new sis.ejb.AccesoEJB().inicializaEjbMovimientos().obtenSaldosGrupoPorPeriodoFAActivosReconstruido(objGrupo.getIdGrupo(),0,new Date().getTime())).getSaldoConLiquidacion();
 		long hi= new Date().getTime();
-		new sis.ejb.AccesoEJB().inicializaEjbIntereses().interesesPorCSV(objGrupo.getIdGrupo(),elementoInteresesTemp,fechaIntereses.getTime(),(String) session.getAttribute("plan"));
-		session.removeAttribute("ArchivoIntereses");
+                System.out.println(","+objGrupo.getIdGrupo()+","+nombreArchivoAux+","+fechaIntereses.getTime()+","+(String) session.getAttribute("plan"));
+		errores=new sis.ejb.AccesoEJB().inicializaEjbIntereses().interesesPorCSV_PlSQL(objGrupo.getIdGrupo(),nombreArchivoAux,fechaIntereses.getTime(),(String) session.getAttribute("plan"));
+		//session.removeAttribute("ArchivoIntereses");
 		long hf= new Date().getTime();
 		double montoFinal=(new sis.ejb.AccesoEJB().inicializaEjbMovimientos().obtenSaldosGrupoPorPeriodoFAActivosReconstruido(objGrupo.getIdGrupo(),0,hf)).getSaldoConLiquidacion();
 		int idUsuario = objUsuario.getIdUsuario();
@@ -23,6 +26,9 @@
                     sis.neg.NegBitacora.insertaBitacora(objUsuario.getIdUsuario(),7,1,objGrupo.getIdGrupo(),hf,montoFinal-montoInicial,"[Fondo de Ahorro] montoInicial:"+montoInicial+",montoFinal:"+montoFinal,fechaIntereses.getTime(),hi,new String(nuevoArchivo.getName().getBytes("ISO-8859-1")),archivoEnBytes,plan); //Tipo mov. 7 Operacion. Dispersión de Intereses de Aportación por Archivo
                     nuevoArchivo.delete();
 		}
+                if(errores==null){
+                    errores="";
+                }
                 new sis.neg.NegDatosDeEncabezadoMenuAdministrador().actualizaDatos(objGrupo,1, plan, objUsuario, session);
 %>
 <BR><BR>
@@ -34,7 +40,12 @@
 			<BR>
 			<CENTER>
 			<TABLE CELLSPACING="2" CELLPADDING="1" BORDER="0" WIDTH="90%">
+                            <%if(errores.equals("") || errores.equals("\n")){%>
 				<TR><TD CLASS="instruccion" BGCOLOR="#C9E0ED">Intereses ingresados correctamente</TD></TR>
+                            <%}else {%>
+                                <TR><TD CLASS="instruccion" BGCOLOR="#C9E0ED">Error en el proceso de base de datos</TD></TR>
+                                <!--<%=errores%>-->
+                            <%}%>
 			</TABLE>
 			</CENTER>
 			<BR>

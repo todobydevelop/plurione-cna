@@ -296,6 +296,13 @@
       <width>237</width>
       <height>343</height>
     </ejb>
+    <ejb>
+      <name>EjbArchivos</name>
+      <x>713</x>
+      <y>7583</y>
+      <width>237</width>
+      <height>343</height>
+    </ejb>
   </view>
 </layout>
 

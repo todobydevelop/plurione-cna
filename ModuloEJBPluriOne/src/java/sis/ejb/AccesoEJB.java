@@ -608,6 +608,19 @@ public class  AccesoEJB {
 		}
 		return ejbTipoParametrosCuentasRemote;
 	}
+        public EjbArchivosRemote inicializaEjbArchivos() {
+			EjbArchivosRemote ejbArchivosRemote = null;
+			EjbArchivosHome ejbArchivosHome = null;
+		try {
+			Context context = getInitialContext();
+			Object refArchivos = context.lookup("EjbArchivos");
+			ejbArchivosHome = (EjbArchivosHome) PortableRemoteObject.narrow(refArchivos, EjbArchivosHome.class);
+			ejbArchivosRemote = ejbArchivosHome.create();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return ejbArchivosRemote;
+	}
 
 	//----------------------------------------------------------------------------
 	// Utility Methods

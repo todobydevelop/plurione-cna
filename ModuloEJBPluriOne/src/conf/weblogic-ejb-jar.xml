@@ -269,5 +269,9 @@
     <ejb-name>EjbTipoParametrosCuentas</ejb-name>
     <jndi-name>EjbTipoParametrosCuentas</jndi-name>
   </weblogic-enterprise-bean>
+  <weblogic-enterprise-bean>
+    <ejb-name>EjbArchivos</ejb-name>
+    <jndi-name>EjbArchivos</jndi-name>
+  </weblogic-enterprise-bean>
 </weblogic-ejb-jar>
 

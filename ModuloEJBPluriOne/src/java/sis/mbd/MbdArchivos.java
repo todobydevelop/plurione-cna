@@ -11,6 +11,7 @@ import java.io.*;
 public class MbdArchivos extends Mbd {
 
     public MbdArchivos() {
+		super();
     }
 
     public boolean insertaArchivo(int idGrupo, String plan, File archivo, int tipo) throws SQLException,NamingException {
@@ -73,6 +74,22 @@ public class MbdArchivos extends Mbd {
 	return bytes;
     }
 
+    public String insertaArchivoTemporal(String nombreArchivo,String archivo) throws NamingException, SQLException {
+        getConexion();
+        try {
+            ps = conn.prepareStatement("INSERT INTO ArchivosTemporales VALUES (?,?)");
+            ps.setString(1, nombreArchivo);
+            ps.setString (2, archivo);
+            ps.executeUpdate();
+            ps.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw e;
+        } finally {
+            returnConexion(conn, ps, rst, stmt);
+        }
+        return nombreArchivo;
+    }
     
 
 }

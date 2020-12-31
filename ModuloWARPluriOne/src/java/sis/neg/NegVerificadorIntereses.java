@@ -13,6 +13,7 @@ public class NegVerificadorIntereses {
 	Vector errroresColumnas;
 	String mensaje = "";
 	String mensaje2 = "";
+        String archivo = "";
 
 	String nombreColumnas[] = {"IDPARTICIPANTE", "INTERESES EMPRESA", "INTERESES EMPLEADO","INTERESES EMPLEADO VOLUNTARIA","INTERESES DE PRESTAMO - REPARTIRLOS","INTERESES REPARTIDOS POR PRESTAMO","INTERESES DE PRESTAMO - SIN REPARTIR","ID PRESTAMO"};
 	String columnasIntRetroactivos[] = {"Id Participante", "Fecha Anterior", "Fecha Nueva","Monto","Id Prestamo"};
@@ -78,6 +79,7 @@ public class NegVerificadorIntereses {
 			while ( (s4 = bufferedreader.readLine()) != null) { // s4  Toma el renglon completo
 				int j = 0;
 				if(errroresDatos.size()>20){break;}
+                                archivo+=s4+"\n";
 				for (StringTokenizer stringtokenizer = new StringTokenizer(s4, ",");
 					stringtokenizer.hasMoreTokens(); ) {
 					String s2 = stringtokenizer.nextToken();
@@ -334,4 +336,10 @@ public class NegVerificadorIntereses {
 		}
 		return s.indexOf("'") <= -1;
 	}
+
+    public String getArchivo() {
+        return archivo;
+    }
+        
+        
 }

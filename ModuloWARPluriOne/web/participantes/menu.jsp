@@ -24,10 +24,10 @@
 
         sis.ejb.EjbParticipantesRemote eprTemp = new sis.ejb.AccesoEJB().inicializaEjbParticipantes();
         
-        ObjGrupo objGrupo = new sis.ejb.AccesoEJB().inicializaEjbGrupos().buscaGrupo(objParticipante.getIdGrupo());
+        ObjGrupo objGrupo_1 = new sis.ejb.AccesoEJB().inicializaEjbGrupos().buscaGrupo(objParticipante.getIdGrupo());
 
 %>
-<!DOCTYPE html>     
+<!DOCTYPE html>    
 <html>
 
     <head>
@@ -36,8 +36,11 @@
         <title>MONEX Grupo Financiero - Servicios y Productos Financieros</title>
         <script src="https://code.jquery.com/jquery-1.9.1.js"></script>
         <link rel="stylesheet" href="../general.css">
+        <link rel="stylesheet" href="../menu_estilos.css">
         <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
         <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+        <%if(false){%>
+        
         <style type="text/css">
             body{
                 margin-top:0;
@@ -499,6 +502,7 @@
                 background-color: #0090D7;
             }
         </style>
+        <%}%>
     </head>
     <body>
         <div id ="contenedor">
@@ -513,7 +517,7 @@
                     <%=objParticipante.getNombre()%>
                 </div>  
                 <div id ="datos_encabezado_nombre_empresa">
-                    <%=objGrupo.getNombre()%>
+                    <%=objGrupo_1.getNombre()%>
                 </div>  
             </div>  
             <div id ="menu">
@@ -649,6 +653,7 @@
                 </div>
             </div>  
             <div id ="contenido">
+                <BR><BR>
                 <TABLE CELLSPACING="0" CELLPADDING="0" BORDER="0" WIDTH="100%" HEIGHT="100%">
                     <TR>
-                        <TD HEIGHT="120" valign="top">
+                        <TD HEIGHT="120" valign="top">            

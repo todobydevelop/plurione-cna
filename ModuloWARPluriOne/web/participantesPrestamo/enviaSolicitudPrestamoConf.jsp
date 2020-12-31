@@ -235,11 +235,26 @@ if(((String)parametrosB.get("243")).equals("Si")){
                                         <BR><BR><BR>
                                         <%
                                         }
+                                        String redireciona="";
+                                        if(plan.equals("3")){
+                                            redireciona="../participantes/menuCA.jsp";
+                                        }else if(plan.equals("1")){
+                                            redireciona="../participantes/menuFA.jsp";
+                                        }else if(plan.equals("2")){
+                                            redireciona="../participantes/menuPP.jsp";
+                                        }
                                         %>
-					Presione el botón de "Regresar" de su navegador o el botón de "Cerrar página" si no desea continuar</td>
+					Presione el botón de "Regresar" si desea continuar</td>
 			</TR>
 			<TR>
 				<td class="TextGral" align="center"><BR><%=mensaje2%><BR></td>
+			</TR>
+                        <TR>
+                            <td class="TextGral" align="center">
+                                <A CLASS="texto" HREF="<%=redireciona%>">
+                                    <input type="submit" id="btsubmit" value="Regresar" />
+                                </A>
+                            </td>
 			</TR>
     <% } %>
 </TABLE>

@@ -16,6 +16,7 @@
 
 	boolean hayErrores = true;
 	String nombreArchivo = "";
+        String nombreArchivoAux = "";
 	String erroresNumeroCampos = "";
 	String mensaje = "";
 
@@ -28,8 +29,10 @@
 
 		if(erroresNumeroCampos.equals("") || erroresNumeroCampos.equals("\n")){
 			hayErrores = false;
-			Vector elementoIntereses = HerramientasArchivo.obtenElementosArchivoIntereses(nombreArchivo);
-			session.setAttribute("ArchivoIntereses",elementoIntereses);
+                        nombreArchivoAux=new java.util.Date().getTime()+"_"+new String(archivoIntereses.getName().getBytes("ISO-8859-1"));
+                        new sis.ejb.AccesoEJB().inicializaEjbArchivos().insertaArchivoTemporal(nombreArchivoAux, negVerificadorIntereses.getArchivo());
+			//Vector elementoIntereses = HerramientasArchivo.obtenElementosArchivoIntereses(nombreArchivo);
+			//session.setAttribute("ArchivoIntereses",elementoIntereses);
                         
 		}
 	}
@@ -37,6 +40,7 @@
 <BR><BR>
 <CENTER>
 <FORM method="POST" action="interesesConfirmadosFACSV_2020.jsp" name="intereses">
+<input type="hidden" name="nombreArchivoAux" value="<%=nombreArchivoAux%>"/>
 <input type="hidden" name="nombreArchivo" value="<%=nombreArchivo%>"/>
 <TABLE width="60%" BGCOLOR="#0089CF">
 	<TR><TD CLASS="Subseccion">&nbsp;&nbsp;<B>CALCULAR INTERESES</B></TD></TR>

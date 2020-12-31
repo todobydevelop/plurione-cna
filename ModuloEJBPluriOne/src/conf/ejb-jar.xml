@@ -340,6 +340,14 @@
       <session-type>Stateless</session-type>
       <transaction-type>Container</transaction-type>
     </session>
+    <session>
+      <ejb-name>EjbArchivos</ejb-name>
+      <home>sis.ejb.EjbArchivosHome</home>
+      <remote>sis.ejb.EjbArchivosRemote</remote>
+      <ejb-class>sis.ejb.EjbArchivos</ejb-class>
+      <session-type>Stateless</session-type>
+      <transaction-type>Container</transaction-type>
+    </session>
   </enterprise-beans>
   <assembly-descriptor>
     <container-transaction>
@@ -512,6 +520,10 @@
       </method>
       <method>
         <ejb-name>EjbTipoParametrosCuentas</ejb-name>
+        <method-name>*</method-name>
+      </method>
+      <method>
+        <ejb-name>EjbArchivos</ejb-name>
         <method-name>*</method-name>
       </method>
       <trans-attribute>Required</trans-attribute>

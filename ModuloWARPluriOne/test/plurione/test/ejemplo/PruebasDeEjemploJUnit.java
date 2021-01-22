@@ -6,10 +6,13 @@
 package plurione.test.ejemplo;
 
 import java.util.Date;
+import java.util.Enumeration;
 import java.util.Hashtable;
+import java.util.Vector;
 import junit.framework.TestCase;
 import static junit.framework.TestCase.assertEquals;
 import org.junit.Test;
+import sis.ejb.EjbEstadoDeCuentaClienteRemote;
 import sis.obj.ObjParticipante;
 import sis.obj.ObjSaldosMovimientosFA;
 import sis.obj.ObjUsuario;
@@ -80,6 +83,42 @@ public class PruebasDeEjemploJUnit extends TestCase {
         System.out.println("OK");
     }
     
-    
+    @Test
+    public void testObtenTotalesDeMovimientosDetallePensiones() throws Exception {
+        System.out.println("obtenTotalesDeMovimientosDetallePensiones");
+        Vector idCuentas = new Vector();//Creamos el Vector
+        idCuentas.add("2076574");//llenamos el Vector
+        idCuentas.add("2076572");
+        //MbdEstadoDeCuentaCliente instance = new MbdEstadoDeCuentaCliente();//quitamos esto
+        EjbEstadoDeCuentaClienteRemote instance = new sis.ejb.AccesoEJB().inicializaEjbEstadoDeCuentaCliente();
+  
+        //Hashtable expResult = null;//quitamos esto
+        String cadenaResult ="";//vamos a concatenar los valores del resultado en la variable cadenaResult
+        String cadenaResultEsperado =//definimos el valor concatenado que se espera
+                "Interés de la Aportación del Empleado:38299.1578947367\n" +
+                "Interes Aportacion Extraordinaria:13.1578947369\n" +
+                "Interés de Préstamo:104192.0\n" +
+                "Intereses Recibidos por Préstamo:86359.52649911313\n" +
+                "Aportación del Empleado:8000.0\n" +
+                "Fondo 1:314555.31597279746\n" +
+                "Aportación Voluntaria:400.0\n" +
+                "Interés de la Aportación de la Empresa:23982.3157894738\n" +
+                "Interés de la Aportación Voluntaria:52109.1578947369\n" +
+                "Aportación de la Empresa:800.0\n" +
+                "Aportacion Extraordinaria:400.0";
+        
+        Hashtable result = instance.obtenTotalesDeMovimientosDetallePensiones(idCuentas);//ejecutamos el método a probar
+        Enumeration llaves=result.keys();//obtenemos los identificadores
+        
+        String llave;
+        //Una forma de validar un resultado del tipo colección de datos (Arreglo, Vector, Hashtable, ArrayList,...etc)
+        //es recorrer y concatenar los valores de la colección con un ciclo, 
+        //y al final comparar el valor concatenado con un valor de cadena esperada
+        while(llaves.hasMoreElements()){//recorremos los identificadores 
+            llave=(String)llaves.nextElement();
+            cadenaResult+=llave+ ":" + result.get(llave)+"\n";//concatenando valores
+        }
+        assertEquals(cadenaResultEsperado, cadenaResult);//comparando
+    }
     
 }

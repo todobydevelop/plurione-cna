@@ -73,11 +73,11 @@ ObjUsuario ou=(ObjUsuario)(v.elementAt(0));
 				<FONT FACE='Trebuchet MS', Arial, Helvetica, sans-serif>Fecha: <%=fechaAMostrar%></FONT><BR><BR>
 				<FONT FACE='Trebuchet MS', Arial, Helvetica, sans-serif>Estimado(a):</FONT><BR><BR>
 				<FONT FACE='Trebuchet MS', Arial, Helvetica, sans-serif>  <%=objParticipante.getNombre()%>  </FONT><BR><BR><BR>
-				<FONT FACE='Trebuchet MS', Arial, Helvetica, sans-serif>Por medio de la presente le damos la más cordial bienvenida y al mismo tiempo le damos a conocer las características de los nuevos servicios que Monex Grupo Financiero le ofrecerá a usted a partir de hoy. Las principales ventajas dentro de este nuevo esquema de administración integral de <%=textoPlan%> con las que usted contara son las siguientes:</FONT><BR><BR><BR>
+				<FONT FACE='Trebuchet MS', Arial, Helvetica, sans-serif>Por medio de la presente le damos la más cordial bienvenida y al mismo tiempo le damos a conocer las características de los nuevos servicios que Corporativo de Negocios y Administracion le ofrecerá a usted a partir de hoy. Las principales ventajas dentro de este nuevo esquema de administración integral de <%=textoPlan%> con las que usted contara son las siguientes:</FONT><BR><BR><BR>
 					<UL>
 						<LI><FONT FACE='Trebuchet MS', Arial, Helvetica, sans-serif>Administración de su <%=textoPlan%> de forma individualizada y personalizada.</FONT>
 						<LI><FONT FACE='Trebuchet MS', Arial, Helvetica, sans-serif>Consulta permanente al estatus que guarda su <%=textoPlan%>,  aportaciones, rendimientos, intereses, comisiones etc.</FONT><BR>
-						<LI><FONT FACE='Trebuchet MS', Arial, Helvetica, sans-serif>Para acceder a su cuenta en Internet, usted necesitará entrar a nuestro sitio <B><a href="http://www.monex.com.mx">www.monex.com.mx</a></B> e ingresar su nombre de usuario (LOGIN) y su contraseña (PASSWORD), mismos que encontrará al pie de esta hoja.</FONT><BR>
+						<LI><FONT FACE='Trebuchet MS', Arial, Helvetica, sans-serif>Para acceder a su cuenta en Internet, usted necesitará entrar a nuestro sitio <B><a href="https://corporativo-ag.com.mx">corporativo-ag.com.mx</a></B> e ingresar su nombre de usuario (LOGIN) y su contraseña (PASSWORD), mismos que encontrará al pie de esta hoja.</FONT><BR>
 					</UL>
 				<FONT FACE='Trebuchet MS', Arial, Helvetica, sans-serif>Quedamos a sus órdenes para cualquier duda o comentario al respecto sobre el manejo de su <%=textoPlan%> en el teléfono <%=ou.getTelefono()%> o al 01-800-746-6639 (opción 2) sin costo desde el interior del país.</FONT><BR><BR><BR><BR>
 				<FONT FACE='Trebuchet MS', Arial, Helvetica, sans-serif>ATENTAMENTE</FONT><BR><BR><BR>

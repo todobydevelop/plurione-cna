@@ -627,7 +627,7 @@ public class  AccesoEJB {
 	//----------------------------------------------------------------------------
 
 	//Para las pruebas locales
-/*
+
         public Context getInitialContext() throws Exception {
 		String url = "t3://127.0.0.1:7001";
 
@@ -651,10 +651,10 @@ public class  AccesoEJB {
 			throw e;
 		}
 	}
-*/
+
         
 	///Para las pruebas en Monex
-
+/*
 	public static Context getInitialContext() throws Exception {
 		InfoSeguridad info = new InfoSeguridad();
 
@@ -679,7 +679,7 @@ public class  AccesoEJB {
 			throw e;
 		}
 	}
-
+*/
 	private static void log(String message) {
 
 		if (message == null) {

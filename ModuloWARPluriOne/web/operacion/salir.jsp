@@ -5,9 +5,10 @@ session.removeAttribute("plan");
 session.removeAttribute("DatMenuOperaciones");
 %>
 
-<!--DESHABILITAR MONEX-->
+<%
+    // Cerrar la sesión
+    session.invalidate();
+    %>
+    <jsp:forward page="../index.html"></jsp:forward>
 
-<!--HABILITAR MONEX-->
-
-<jsp:forward page="/BorraSesion"></jsp:forward>
 

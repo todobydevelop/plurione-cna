@@ -13,21 +13,21 @@ import sis.ejb.EjbMovimientosRemote;
 public class MbdPrepagos extends Mbd {
 
 	private final  String QUERY_INSERTA_MOVIMIENTO="INSERT INTO movimientos (fecha, idCuenta, tipo, monto, saldo, estadoDeRegistro,fechaAplicacion) VALUES(?,?,?,?,?,?,?) ";
-	private final  String QUERY_GET_ID_CUENTA="SELECT cuentas.idCuenta FROM participantes,cuentas WHERE claveParticipante =? "+
+	private final  String QUERY_GET_ID_CUENTA="SELECT cuentas.idCuenta \nFROM participantes,cuentas WHERE claveParticipante =? "+
 											 "AND participantes.idGrupo =? AND participantes.estadoDeRegistro = 1 "+
 											 "AND cuentas.idParticipante = participantes.idParticipante AND cuentas.plan =? "+
 											 "AND cuentas.estatus = 1 order by cuentas.idCuenta desc";
-   private final  String QUERY_GET_ID_CUENTA2="SELECT cuentas.idCuenta FROM participantes,cuentas WHERE participantes.idParticipante =? "+
+   private final  String QUERY_GET_ID_CUENTA2="SELECT cuentas.idCuenta \nFROM participantes,cuentas WHERE participantes.idParticipante =? "+
 											 "AND participantes.idGrupo =? AND participantes.estadoDeRegistro = 1 "+
 											 "AND cuentas.idParticipante = participantes.idParticipante AND cuentas.plan =? order by cuentas.idCuenta desc";
 
-	private final String QUERY_SUMA_TOTAL_MOVIMIENTOS_TRES_TIPOS="SELECT sum(monto) FROM movimientos WHERE idCuenta = ? AND (tipo = ? OR tipo = ? OR tipo =?) AND estadoDeRegistro = 1";
-	private final String QUERY_SUMA_TOTAL_MOVIMIENTOS_DOS_TIPOS="SELECT sum(monto) FROM movimientos WHERE idCuenta = ? AND (tipo = ? OR tipo =?) AND estadoDeRegistro = 1";
-	private final String QUERY_SUMA_TOTAL_MOVIMIENTOS_TRES_TIPOS_REF="SELECT sum(monto) FROM movimientos WHERE idCuenta = ? AND (tipo = ? OR tipo = ? OR tipo =?) AND estadoDeRegistro = 1 AND movimientos.saldo = ?";
-	private final String QUERY_SUMA_TOTAL_MOVIMIENTOS_DOS_TIPOS_REF="SELECT sum(monto) FROM movimientos WHERE idCuenta = ? AND (tipo = ? OR tipo =?) AND estadoDeRegistro = 1 AND movimientos.saldo = ?";
+	private final String QUERY_SUMA_TOTAL_MOVIMIENTOS_TRES_TIPOS="SELECT sum(monto) \nFROM movimientos WHERE idCuenta = ? AND (tipo = ? OR tipo = ? OR tipo =?) AND estadoDeRegistro = 1";
+	private final String QUERY_SUMA_TOTAL_MOVIMIENTOS_DOS_TIPOS="SELECT sum(monto) \nFROM movimientos WHERE idCuenta = ? AND (tipo = ? OR tipo =?) AND estadoDeRegistro = 1";
+	private final String QUERY_SUMA_TOTAL_MOVIMIENTOS_TRES_TIPOS_REF="SELECT sum(monto) \nFROM movimientos WHERE idCuenta = ? AND (tipo = ? OR tipo = ? OR tipo =?) AND estadoDeRegistro = 1 AND movimientos.saldo = ?";
+	private final String QUERY_SUMA_TOTAL_MOVIMIENTOS_DOS_TIPOS_REF="SELECT sum(monto) \nFROM movimientos WHERE idCuenta = ? AND (tipo = ? OR tipo =?) AND estadoDeRegistro = 1 AND movimientos.saldo = ?";
         
         private final String QUERY_PARTICIPANTE_POR_CUENTA="SELECT participantes.idParticipante, participantes.nombreParticipante, participantes.fechaDeIngreso" +
-										" FROM participantes,cuentas WHERE" +
+										" \nFROM participantes,cuentas WHERE" +
 										" participantes.estadoDeRegistro = 1 " +
 										" AND cuentas.idCuenta = ? " +
 										" AND participantes.idParticipante = cuentas.idParticipante" +

@@ -28,6 +28,8 @@
 	Hashtable parametros		= new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(objGrupo.getIdGrupo());
 	String valoresReporte		= (String)parametros.get("11");
 	while(valoresReporte.length()<=sis.neg.NegConstantes.COLUMNAS_REPORTE) valoresReporte+="0";
+        //valoresReporte = "11111111111111111111111111111111111111111111111111111111111111111";
+        valoresReporte = "1111111111011100011111011111111111101100111000000000000000111111";
 
 	Hashtable nombresImagenes	= new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerNombresImagenes();
 	ResourceBundle texto 		= ResourceBundle.getBundle("sis.pro.rutas");
@@ -388,11 +390,14 @@ document.getElementById('fechaElegida').value = '<%=fechaMenosUndia%>';
 <%}%>
 
 <%
+    System.out.println("EDO.CTA OK1");
 if(((String)parametros.get("59")).equals("4")){
 %>
 <%@ include file="../operacionReportes/estadoDeCuentaEmpresaFA_2_Fonac.jsp" %>
 <%}else{%>
 <%@ include file="../operacionReportes/estadoDeCuentaEmpresaFA_2_FA.jsp" %>
+<%--cambiando el include --%>
+<%--jsp:include page="../operacionReportes/estadoDeCuentaEmpresaFA_2_FA.jsp" /--%>
 <%}
 sis.neg.NegBitacora.insertaBitacora(objUsuario.getIdUsuario(), 66, 1, objGrupo.getIdGrupo(), hi, (String) session.getAttribute("plan"));
 }else{

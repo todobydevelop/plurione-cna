@@ -145,6 +145,8 @@
         while(tmp.length()<=sis.neg.NegConstantes.COLUMNAS_REPORTE) tmp+="0";
         valoresReporte = tmp.toCharArray();
       }
+      valoresReporte = "11111111111111111111111111111111111111111111111111111111111111111".toCharArray();
+      
 	  String comentario=(String)parametros.get("91");
       String tipoArchivoAportacion = (String)parametros.get("59");
 
@@ -988,16 +990,7 @@
                     if(valoresReporte[16]=='1'){%>
                       <td  align="center"  bgcolor="#1369A2" class="imprimir_titulos" >Total</td>
                       <%valorColspan++;
-                    }if(valoresReporte[17]=='1'){%>
-                      <td  align="center"  bgcolor="#1369A2" class="imprimir_titulos" >Capital</td>
-                      <%valorColspan++;
-                    } if(valoresReporte[18]=='1'){%>
-                      <td  align="center"  bgcolor="#1369A2" class="imprimir_titulos" >Intereses</td>
-                      <%valorColspan++;
-                      valorColspan++;
-                      valorColspan++;
-                      valorColspan++;
-                      valorColspan++;
+
                     }	%>
                     <%-- Terminan columnas que no deben aparecer si el usuario es de caja de ahorro--%>
                   </tr>

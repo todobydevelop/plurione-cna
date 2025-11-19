@@ -1043,7 +1043,7 @@ public class MbdIntereses extends Mbd {
             stmt = conn.createStatement();
 
             if(plan.equals("1")||plan.equals("3")||plan.equals("4")){
-                rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ MAX(movimientos.fecha) FROM cuentas,participantes,movimientos WHERE " +
+                rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ MAX(movimientos.fecha) \nFROM cuentas,participantes,movimientos WHERE " +
 										"participantes.estadoDeRegistro = 1 " +
 										"AND participantes.idParticipante=cuentas.idParticipante " +
 										"AND cuentas.plan=" + plan + " AND " +
@@ -1064,7 +1064,7 @@ public class MbdIntereses extends Mbd {
 		}
             }
             if(plan.equals("2")){
-                rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ MAX(movimientos.fecha) FROM cuentas,participantes,movimientos WHERE " +
+                rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ MAX(movimientos.fecha) \nFROM cuentas,participantes,movimientos WHERE " +
 										"participantes.estadoDeRegistro = 1 " +
 										"AND participantes.idParticipante=cuentas.idParticipante AND " +
 										"cuentas.plan=" + plan + " AND " +
@@ -1104,7 +1104,7 @@ public class MbdIntereses extends Mbd {
             getConexion();
             stmt = conn.createStatement();
 
-            rst = stmt.executeQuery("SELECT MAX(movimientos.fecha) FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT MAX(movimientos.fecha) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 " +
 				"AND participantes.idParticipante=cuentas.idParticipante " +
 				"AND cuentas.plan="+plan+" AND " +
@@ -1140,7 +1140,7 @@ public class MbdIntereses extends Mbd {
             getConexion();
             stmt = conn.createStatement();
 
-            rst = stmt.executeQuery("SELECT MAX(movimientos.fecha) FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT MAX(movimientos.fecha) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 " +
 				"AND participantes.idParticipante=cuentas.idParticipante " +
 				"AND participantes.idGrupo=" + idGrupo + " AND " +

@@ -8,6 +8,7 @@ import java.awt.*;
 import java.util.zip.ZipOutputStream;
 import java.util.zip.ZipEntry;
 import sis.obj.*;
+import java.nio.charset.*;
 
 public class HerramientasArchivo {
 
@@ -74,234 +75,265 @@ public class HerramientasArchivo {
 		return datosArchivo;
 	}
 
-	public static Vector obtenElementosArchivoFA(String path, String tipo) {
-			Vector datosArchivo = new Vector();
-			Vector datosClasificacion = new Vector();
-			DatClasificacionParticipante datClasificacionParticipante = null;
-			try {
-				File file = new File(path); // Abrimos archivo
-				FileReader openFile = new FileReader(file);
-				BufferedReader in = new BufferedReader(openFile);
-				String linea = null;
-				if(tipo.equals("0")){//Sin informacion de Salarios
-					while ( (linea = in.readLine()) != null) {
-						DatAportacionFA datAportacionFA = new DatAportacionFA();
-						datClasificacionParticipante = new DatClasificacionParticipante();
-						StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
-						datAportacionFA.setRFC(lineaPartida.nextToken());
-						datAportacionFA.setNombre(lineaPartida.nextToken());
-						datAportacionFA.setClave(lineaPartida.nextToken());
-						datClasificacionParticipante.setRegion(lineaPartida.nextToken());//Estos nuevos cambios se dan con el nuevo Layout
-						datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
-						datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
-						datAportacionFA.setFechaAlta(lineaPartida.nextToken());
-						datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
-						datosArchivo.addElement(datAportacionFA);
-						datosClasificacion.addElement(datClasificacionParticipante);
-					}
-				}else if(tipo.equals("1")){//Con informacion de Salarios
-					while ( (linea = in.readLine()) != null) {
-						DatAportacionFA datAportacionFA = new DatAportacionFA();
-						datClasificacionParticipante = new DatClasificacionParticipante();
-						StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
-						datAportacionFA.setRFC(lineaPartida.nextToken());
-						datAportacionFA.setNombre(lineaPartida.nextToken());
-						datAportacionFA.setClave(lineaPartida.nextToken());
-						datClasificacionParticipante.setRegion(lineaPartida.nextToken());//Estos nuevos cambios se dan con el nuevo Layout
-						datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
-						datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
-						datAportacionFA.setFechaAlta(lineaPartida.nextToken());
-						datAportacionFA.setSalarioBruto(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setSalarioNeto(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
-						datosArchivo.addElement(datAportacionFA);
-						datosClasificacion.addElement(datClasificacionParticipante);
-					}
-				}else if(tipo.equals("2")){//Monex
-					while ( (linea = in.readLine()) != null) {
-						DatAportacionFA datAportacionFA = new DatAportacionFA();
-						datClasificacionParticipante = new DatClasificacionParticipante();
-						StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
-						datAportacionFA.setRFC(lineaPartida.nextToken());
-						datAportacionFA.setNombre(lineaPartida.nextToken());
-						datAportacionFA.setClave(lineaPartida.nextToken());
-						datClasificacionParticipante.setRegion(lineaPartida.nextToken());//Estos nuevos cambios se dan con el nuevo Layout
-						datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
-						datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
-						datAportacionFA.setFechaAlta(lineaPartida.nextToken());
-						lineaPartida.nextToken();
-						lineaPartida.nextToken();
-						lineaPartida.nextToken();
-						lineaPartida.nextToken();
-						lineaPartida.nextToken();
-						lineaPartida.nextToken();
-						lineaPartida.nextToken();
-						lineaPartida.nextToken();
-						lineaPartida.nextToken();
-						datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setPrepago(Double.parseDouble(lineaPartida.nextToken())); //Selene 09-05-07
-						datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
-						lineaPartida.nextToken();
-						lineaPartida.nextToken();
-						lineaPartida.nextToken();
-						lineaPartida.nextToken();
-						datosArchivo.addElement(datAportacionFA);
-						datosClasificacion.addElement(datClasificacionParticipante);
-					}}
-					else if(tipo.equals("3")){//Monex Multiplan
-										while ( (linea = in.readLine()) != null) {
-											DatAportacionFA datAportacionFA = new DatAportacionFA();
-											datClasificacionParticipante = new DatClasificacionParticipante();
-											StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
-											datAportacionFA.setClave(lineaPartida.nextToken());
-											datAportacionFA.setNombre(lineaPartida.nextToken());
-											datAportacionFA.setRFC(lineaPartida.nextToken());
-											datAportacionFA.setCurp(lineaPartida.nextToken());
-											datClasificacionParticipante.setRegion(lineaPartida.nextToken());//Estos nuevos cambios se dan con el nuevo Layout
-											datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
-											datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
-											datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
-											datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
-											datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
-											datAportacionFA.setNumeroDeCuenta(lineaPartida.nextToken());
-											datAportacionFA.setClaveSpei(lineaPartida.nextToken());
-											datAportacionFA.setSueldo(lineaPartida.nextToken());
-											datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
-											datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
-											datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
-                                                                                        datAportacionFA.setExtraordinaria(Double.parseDouble(lineaPartida.nextToken()));
-// <editor-fold defaultstate="collapsed" desc="Beneficiarios">
-//											Vector vecSeguroBeneficiario = new Vector();
-//											while(lineaPartida.hasMoreTokens()){
-//												ObjSeguroBeneficiario objSeguroBeneficiario = new ObjSeguroBeneficiario();
-//												int tipoA = Integer.parseInt(lineaPartida.nextToken());
-//												objSeguroBeneficiario.setTipoDeRegistro(tipoA);
-//												int tipoB = Integer.parseInt(lineaPartida.nextToken());
-//												objSeguroBeneficiario.setTipo(tipoB);
-//
-//												if(tipoA == 1 & tipoB == 1){
-//													objSeguroBeneficiario.setAseguradora(lineaPartida.nextToken());
-//													objSeguroBeneficiario.setDescripcion(lineaPartida.nextToken());
-//													objSeguroBeneficiario.setEdad(Integer.parseInt(lineaPartida.nextToken()));
-//													objSeguroBeneficiario.setPoliza(lineaPartida.nextToken());
-//													objSeguroBeneficiario.setMonto(Double.parseDouble(lineaPartida.nextToken()));
-//												}else if(tipoA == 1 & tipoB == 2){
-//													objSeguroBeneficiario.setAseguradora(lineaPartida.nextToken());
-//													objSeguroBeneficiario.setDescripcion(lineaPartida.nextToken());
-//													objSeguroBeneficiario.setMonto(Double.parseDouble(lineaPartida.nextToken()));
-//												}else if(tipoA == 1 & tipoB == 3){
-//													objSeguroBeneficiario.setAseguradora(lineaPartida.nextToken());
-//													objSeguroBeneficiario.setDescripcion(lineaPartida.nextToken());
-//													objSeguroBeneficiario.setMonto(Double.parseDouble(lineaPartida.nextToken()));
-//													objSeguroBeneficiario.setEdad(Integer.parseInt(lineaPartida.nextToken()));
-//												}else if(tipoA == 2 & tipoB == 1){
-//													objSeguroBeneficiario.setAseguradora(lineaPartida.nextToken());
-//													objSeguroBeneficiario.setPoliza(lineaPartida.nextToken());
-//													objSeguroBeneficiario.setDescripcion(lineaPartida.nextToken());
-//													objSeguroBeneficiario.setMonto(Double.parseDouble(lineaPartida.nextToken()));
-//													objSeguroBeneficiario.setFormaDePago(lineaPartida.nextToken());
-//													objSeguroBeneficiario.setInicioVigencia(HerramientasFecha.convierteCadenaCortaALongReal(lineaPartida.nextToken()));
-//													objSeguroBeneficiario.setFinVigencia(HerramientasFecha.convierteCadenaCortaALongReal(lineaPartida.nextToken()));
-//												}
-//
-//												vecSeguroBeneficiario.addElement(objSeguroBeneficiario);
-//											}
-// </editor-fold>
-											datAportacionFA.setVecSeguroBeneficiario(null);
-											datosArchivo.addElement(datAportacionFA);
-											datosClasificacion.addElement(datClasificacionParticipante);
-					}
-				}else if(tipo.equals("4")){//Fonac
-					while ( (linea = in.readLine()) != null) {
-						DatAportacionFA datAportacionFA = new DatAportacionFA();
-						datClasificacionParticipante = new DatClasificacionParticipante();
-						StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
-						datAportacionFA.setRFC(lineaPartida.nextToken());
-						datAportacionFA.setNombre(lineaPartida.nextToken());
-						datAportacionFA.setClave(lineaPartida.nextToken());
-						datClasificacionParticipante.setRegion(lineaPartida.nextToken());//Estos nuevos cambios se dan con el nuevo Layout
-						datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
-						datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
-						datAportacionFA.setTipo(lineaPartida.nextToken());
-						datAportacionFA.setInicial(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
-						datosArchivo.addElement(datAportacionFA);
-						datosClasificacion.addElement(datClasificacionParticipante);
-					}
-				}else if(tipo.equals("6")){//Educacional
-					while ( (linea = in.readLine()) != null) {
-						DatAportacionFA datAportacionFA = new DatAportacionFA();
-						datClasificacionParticipante = new DatClasificacionParticipante();
-						StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
-						datAportacionFA.setRFC(lineaPartida.nextToken());
-						datAportacionFA.setNombre(lineaPartida.nextToken());
-						datAportacionFA.setClave(lineaPartida.nextToken());
-						datClasificacionParticipante.setRegion(lineaPartida.nextToken());//Estos nuevos cambios se dan con el nuevo Layout
-						datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
-						datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
-                                                datAportacionFA.setNumeroDeCuenta(lineaPartida.nextToken());
-                                                datAportacionFA.setClaveSpei(lineaPartida.nextToken());
-						datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
-						datosArchivo.addElement(datAportacionFA);
-						datosClasificacion.addElement(datClasificacionParticipante);
-					}
-				}else if(tipo.equals("7")){//Jabil
-					while ( (linea = in.readLine()) != null) {
-						DatAportacionFA datAportacionFA = new DatAportacionFA();
-						datClasificacionParticipante = new DatClasificacionParticipante();
-						StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
-						datAportacionFA.setRFC(lineaPartida.nextToken());
-						datAportacionFA.setNombre(lineaPartida.nextToken());
-						datAportacionFA.setClave(lineaPartida.nextToken());
-						datClasificacionParticipante.setRegion(lineaPartida.nextToken());//Estos nuevos cambios se dan con el nuevo Layout
-						datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
-						datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
-						datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
-                                                datAportacionFA.setFechaNacimiento(lineaPartida.nextToken());
-						datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
-						datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
-						datosArchivo.addElement(datAportacionFA);
-						datosClasificacion.addElement(datClasificacionParticipante);
-					}
-				}
-				in.close(); // Cierra archivo
-				openFile.close();
+    public static Vector obtenElementosArchivoFA(String path, String tipo) {
+        Vector datosArchivo = new Vector();
+        Vector datosClasificacion = new Vector();
+        DatClasificacionParticipante datClasificacionParticipante = null;
+        boolean primeraLineaProcesada = false; // Para manejar el BOM solo una vez
 
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-			Vector aEnviar = new Vector();
-			aEnviar.add(datosArchivo);
-			aEnviar.add(datosClasificacion);
-			return aEnviar;
-	}
+        try {
+            File file = new File(path);
+
+            // CAMBIO: Usar FileInputStream e InputStreamReader con UTF-8
+            FileInputStream fis = new FileInputStream(file);
+            InputStreamReader isr = new InputStreamReader(fis, StandardCharsets.UTF_8); // O "UTF-8" como String
+            BufferedReader in = new BufferedReader(isr);
+
+            String linea = null;
+
+            if (tipo.equals("0")) { // Sin informacion de Salarios
+                while ((linea = in.readLine()) != null) {
+                    DatAportacionFA datAportacionFA = new DatAportacionFA();
+                    datClasificacionParticipante = new DatClasificacionParticipante();
+                    StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
+
+                    String rfc = lineaPartida.nextToken();
+                    if (!primeraLineaProcesada) {
+                        rfc = limpiarBom(rfc);
+                        primeraLineaProcesada = true;
+                    }
+                    datAportacionFA.setRFC(rfc);
+                    datAportacionFA.setNombre(lineaPartida.nextToken());
+                    datAportacionFA.setClave(lineaPartida.nextToken());
+                    // ... (resto del código para tipo "0" sin cambios)
+                    datClasificacionParticipante.setRegion(lineaPartida.nextToken());
+                    datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
+                    datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
+                    datAportacionFA.setFechaAlta(lineaPartida.nextToken());
+                    datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
+                    datosArchivo.addElement(datAportacionFA);
+                    datosClasificacion.addElement(datClasificacionParticipante);
+                }
+            } else if (tipo.equals("1")) { // Con informacion de Salarios
+                while ((linea = in.readLine()) != null) {
+                    DatAportacionFA datAportacionFA = new DatAportacionFA();
+                    datClasificacionParticipante = new DatClasificacionParticipante();
+                    StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
+
+                    String rfc = lineaPartida.nextToken();
+                    if (!primeraLineaProcesada) {
+                        rfc = limpiarBom(rfc);
+                        primeraLineaProcesada = true;
+                    }
+                    datAportacionFA.setRFC(rfc);
+                    datAportacionFA.setNombre(lineaPartida.nextToken());
+                    datAportacionFA.setClave(lineaPartida.nextToken());
+                    // ... (resto del código para tipo "1" sin cambios)
+                    datClasificacionParticipante.setRegion(lineaPartida.nextToken());
+                    datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
+                    datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
+                    datAportacionFA.setFechaAlta(lineaPartida.nextToken());
+                    datAportacionFA.setSalarioBruto(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setSalarioNeto(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
+                    datosArchivo.addElement(datAportacionFA);
+                    datosClasificacion.addElement(datClasificacionParticipante);
+                }
+            } else if (tipo.equals("2")) { // Monex
+                 while ((linea = in.readLine()) != null) {
+                    DatAportacionFA datAportacionFA = new DatAportacionFA();
+                    datClasificacionParticipante = new DatClasificacionParticipante();
+                    StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
+
+                    String rfc = lineaPartida.nextToken();
+                    if (!primeraLineaProcesada) {
+                        rfc = limpiarBom(rfc);
+                        primeraLineaProcesada = true;
+                    }
+                    datAportacionFA.setRFC(rfc);
+                    // ... (resto del código para tipo "2" sin cambios)
+                    datAportacionFA.setNombre(lineaPartida.nextToken());
+                    datAportacionFA.setClave(lineaPartida.nextToken());
+                    datClasificacionParticipante.setRegion(lineaPartida.nextToken());
+                    datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
+                    datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
+                    datAportacionFA.setFechaAlta(lineaPartida.nextToken());
+                    lineaPartida.nextToken(); // Salta campos
+                    lineaPartida.nextToken();
+                    lineaPartida.nextToken();
+                    lineaPartida.nextToken();
+                    lineaPartida.nextToken();
+                    lineaPartida.nextToken();
+                    lineaPartida.nextToken();
+                    lineaPartida.nextToken();
+                    lineaPartida.nextToken();
+                    datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setPrepago(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
+                    lineaPartida.nextToken(); // Salta campos
+                    lineaPartida.nextToken();
+                    lineaPartida.nextToken();
+                    lineaPartida.nextToken();
+                    datosArchivo.addElement(datAportacionFA);
+                    datosClasificacion.addElement(datClasificacionParticipante);
+                }
+            } else if (tipo.equals("3")) { // Monex Multiplan
+                while ((linea = in.readLine()) != null) {
+                    DatAportacionFA datAportacionFA = new DatAportacionFA();
+                    datClasificacionParticipante = new DatClasificacionParticipante();
+                    StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
+
+                    String clave = lineaPartida.nextToken(); // CLAVE es el primer campo aquí
+                    if (!primeraLineaProcesada) {
+                        clave = limpiarBom(clave);
+                        primeraLineaProcesada = true;
+                    }
+                    datAportacionFA.setClave(clave);
+                    // ... (resto del código para tipo "3" sin cambios)
+                    datAportacionFA.setNombre(lineaPartida.nextToken());
+                    datAportacionFA.setRFC(lineaPartida.nextToken());
+                    datAportacionFA.setCurp(lineaPartida.nextToken());
+                    datClasificacionParticipante.setRegion(lineaPartida.nextToken());
+                    datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
+                    datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
+                    datAportacionFA.setNumeroDeCuenta(lineaPartida.nextToken());
+                    datAportacionFA.setClaveSpei(lineaPartida.nextToken());
+                    datAportacionFA.setSueldo(lineaPartida.nextToken());
+                    datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setExtraordinaria(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setVecSeguroBeneficiario(null); // Asumiendo que la lógica de beneficiarios está comentada
+                    datosArchivo.addElement(datAportacionFA);
+                    datosClasificacion.addElement(datClasificacionParticipante);
+                }
+            } else if (tipo.equals("4")) { // Fonac
+                while ((linea = in.readLine()) != null) {
+                    DatAportacionFA datAportacionFA = new DatAportacionFA();
+                    datClasificacionParticipante = new DatClasificacionParticipante();
+                    StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
+
+                    String rfc = lineaPartida.nextToken();
+                    if (!primeraLineaProcesada) {
+                        rfc = limpiarBom(rfc);
+                        primeraLineaProcesada = true;
+                    }
+                    datAportacionFA.setRFC(rfc);
+                    // ... (resto del código para tipo "4" sin cambios)
+                    datAportacionFA.setNombre(lineaPartida.nextToken());
+                    datAportacionFA.setClave(lineaPartida.nextToken());
+                    datClasificacionParticipante.setRegion(lineaPartida.nextToken());
+                    datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
+                    datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
+                    datAportacionFA.setTipo(lineaPartida.nextToken());
+                    datAportacionFA.setInicial(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
+                    datosArchivo.addElement(datAportacionFA);
+                    datosClasificacion.addElement(datClasificacionParticipante);
+                }
+            } else if (tipo.equals("6")) { // Educacional
+                 while ((linea = in.readLine()) != null) {
+                    DatAportacionFA datAportacionFA = new DatAportacionFA();
+                    datClasificacionParticipante = new DatClasificacionParticipante();
+                    StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
+
+                    String rfc = lineaPartida.nextToken();
+                    if (!primeraLineaProcesada) {
+                        rfc = limpiarBom(rfc);
+                        primeraLineaProcesada = true;
+                    }
+                    datAportacionFA.setRFC(rfc);
+                    // ... (resto del código para tipo "6" sin cambios)
+                    datAportacionFA.setNombre(lineaPartida.nextToken());
+                    datAportacionFA.setClave(lineaPartida.nextToken());
+                    datClasificacionParticipante.setRegion(lineaPartida.nextToken());
+                    datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
+                    datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
+                    datAportacionFA.setNumeroDeCuenta(lineaPartida.nextToken());
+                    datAportacionFA.setClaveSpei(lineaPartida.nextToken());
+                    datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
+                    datosArchivo.addElement(datAportacionFA);
+                    datosClasificacion.addElement(datClasificacionParticipante);
+                }
+            } else if (tipo.equals("7")) { // Jabil
+                 while ((linea = in.readLine()) != null) {
+                    DatAportacionFA datAportacionFA = new DatAportacionFA();
+                    datClasificacionParticipante = new DatClasificacionParticipante();
+                    StringTokenizer lineaPartida = new StringTokenizer(linea, ",");
+                    
+                    String rfc = lineaPartida.nextToken();
+                    if (!primeraLineaProcesada) {
+                        rfc = limpiarBom(rfc);
+                        primeraLineaProcesada = true;
+                    }
+                    datAportacionFA.setRFC(rfc);
+                    // ... (resto del código para tipo "7" sin cambios)
+                    datAportacionFA.setNombre(lineaPartida.nextToken());
+                    datAportacionFA.setClave(lineaPartida.nextToken());
+                    datClasificacionParticipante.setRegion(lineaPartida.nextToken());
+                    datClasificacionParticipante.setSucursal(lineaPartida.nextToken());
+                    datClasificacionParticipante.setTipoNomina(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoContrato(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoParticipante(Integer.parseInt(lineaPartida.nextToken()));
+                    datClasificacionParticipante.setTipoPuesto(Integer.parseInt(lineaPartida.nextToken()));
+                    datAportacionFA.setFechaNacimiento(lineaPartida.nextToken());
+                    datAportacionFA.setEmpresa(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setEmpleado(Double.parseDouble(lineaPartida.nextToken()));
+                    datAportacionFA.setAdicional(Double.parseDouble(lineaPartida.nextToken()));
+                    datosArchivo.addElement(datAportacionFA);
+                    datosClasificacion.addElement(datClasificacionParticipante);
+                }
+            }
+
+            // Asegúrate de cerrar los streams en un bloque finally o usar try-with-resources (como se muestra arriba)
+            in.close();
+            isr.close();
+            fis.close();
+
+        } catch (Exception e) {
+            e.printStackTrace(); // Es buena idea loggear esto o manejarlo de forma más robusta
+        }
+
+        Vector aEnviar = new Vector();
+        aEnviar.add(datosArchivo);
+        aEnviar.add(datosClasificacion);
+        return aEnviar;
+    }
+
+    // Método auxiliar para limpiar el BOM
+    private static String limpiarBom(String texto) {
+        if (texto != null && texto.startsWith("\uFEFF")) {
+            return texto.substring(1);
+        }
+        return texto;
+    }
 
 	public static ArrayList obtenElementosArchivoFAArrayList(String path, String tipo) {
 			ArrayList datosArchivo = new ArrayList();

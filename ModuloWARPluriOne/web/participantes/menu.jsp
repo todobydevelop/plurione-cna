@@ -33,7 +33,7 @@
     <head>
         <link rel="icon" href="../favicon.ico" type="image/vnd.microsoft.icon" /> 
         <link rel="shortcut icon" href="../favicon.ico" type="image/vnd.microsoft.icon" /> 
-        <title>MONEX Grupo Financiero - Servicios y Productos Financieros</title>
+        <title>Corporativo de Negocios y Administracion - Servicios y Productos Financieros</title>
         <script src="https://code.jquery.com/jquery-1.9.1.js"></script>
         <link rel="stylesheet" href="../general.css">
         <link rel="stylesheet" href="../menu_estilos.css">
@@ -507,7 +507,7 @@
     <body>
         <div id ="contenedor">
             <div id ="cabecera">
-                <div class="logo"><a href="../participantes/entrada.jsp"><img width="180" height="auto" src="../logo_blanco.png" alt="Monex Grupo Financiero"></a></div>
+                <div class="logo"><a href="../participantes/entrada.jsp"><img width="180" height="auto" src="../logo_blanco.png" alt="Corporativo de Negocios y Administracion"></a></div>
             </div>  
             <div id ="titulo_menu_superior">
                 <p></p>
@@ -527,9 +527,9 @@
                 <div class="boton_menu">
                     <a class="boton_general" href="../participantesDatosPersonales/modificarLoginYPaswwordParticipante.jsp">Perfil</a>
                 </div>
-                <div class="boton_menu">
+<!--                <div class="boton_menu">
                     <a class="boton_general" href="../clientesUsuarios/administracionUsuarios4.jsp?ran=123">Usuarios</a>
-                </div>
+                </div>-->
                 <%if (permisosPlan.get("1") != null) {%>
                 <div class="boton_menu">
                     <a class="boton_general" href="../participantes/menuFA.jsp">Fondo de Ahorro</a>

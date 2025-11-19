@@ -77,7 +77,7 @@
 %>
 <html>
     <head>
-        <title>MONEX Grupo Financiero - Servicios y Productos Financieros</title>
+        <title>Corporativo de Negocios y Administracion - Servicios y Productos Financieros</title>
         <link rel="icon" href="../favicon.ico" type="image/vnd.microsoft.icon" /> 
         <link rel="shortcut icon" href="../favicon.ico" type="image/vnd.microsoft.icon" /> 
         <link rel="stylesheet" href="../general.css">

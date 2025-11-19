@@ -878,7 +878,7 @@ function formatNumber(value, decimals, separators) {
                             </TR>
                             <TR>
                                 <TD BGCOLOR="#FFFFFF" ALIGN="left" COLSPAN="3">
-                                    <SPAN CLASS="lista"><B>Máximo a Prestar:</B></SPAN>
+                                    <SPAN CLASS="lista"><B>Máximo a Prestar werwer:</B></SPAN>
                                 </TD>
                                 <TD BGCOLOR="#FFFFFF" ALIGN="center" COLSPAN="1">
                                     <SPAN CLASS="lista"><B><%=mesesPermitidosASolicitar%></B></SPAN>
@@ -1700,7 +1700,7 @@ function compPagoVariableSolicitud(Tecla) {
                         
                         <TR>
                             <TD BGCOLOR="#FFFFFF" ALIGN="left" COLSPAN="2">
-                                <SPAN CLASS="lista"><B>Máximo a Prestar: </B></SPAN>
+                                <SPAN CLASS="lista"><B>Máximo a Prestar werwerwer: </B></SPAN>
                             </TD>
                             <TD BGCOLOR='#FFFFFF' align='center' COLSPAN="3">
                                 <SPAN CLASS='lista'><%=df.format(maxCantidad)%></SPAN>
@@ -2116,7 +2116,10 @@ if(revision.equals("")){
     <tr>
         <td width="271"><div align="left"><span class="TextGral"><b>M&aacute;ximo a prestar:</b></span> </div></td>
 	<td width="21">&nbsp;</td>
-	<td width="281"><div align="left"><span class="TextGral"><%=df.format(maximoAPrestarValidado)%></span></div></td>
+        <%
+        double redondeado = new java.math.BigDecimal(Double.toString(maximoAPrestarValidado)).setScale(0, java.math.RoundingMode.HALF_UP).doubleValue();
+        %>
+	<td width="281"><div align="left"><span class="TextGral"><%=df.format(redondeado)%></span></div></td>
     </tr>
     <tr>
         <td width="250" height="55" align="left" valign="top"><b><font face="'Trebuchet MS', Arial, Helvetica, sans-serif"><span class="TextGral">¿Qu&eacute; cantidad de dinero desea pedir prestada?</span></font></b></td>

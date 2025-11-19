@@ -66,22 +66,30 @@ if (((String) session.getAttribute("plan")).equals("2")) {request.setAttribute("
         }
 
 		NegVerificadorAportacion negVerificadorAportacion = new NegVerificadorAportacion();
+                long iniTime=System.currentTimeMillis();
+                long iniTimet=System.currentTimeMillis();
+                System.out.print("Paso1 verificar -> ");
 		erroresNumeroCampos = negVerificadorAportacion.verificarNumeroCampos(nombreArchivo,objGrupo.getIdGrupo(),plan,tipoArchivo);
+                System.out.println(" Se tardo:"+(System.currentTimeMillis()-iniTime)/1000+" seg en verificar"); 
 
 		if(erroresNumeroCampos.equals("") || erroresNumeroCampos.equals("\n")){
 			hayErrores = false;
+                        iniTime=System.currentTimeMillis();
+                        System.out.print("Paso2 obtener elementos -> ");
 			Vector elementosArchivo = HerramientasArchivo.obtenElementosArchivoFA(nombreArchivo,tipoArchivo);
 			Vector elementoAportacion = (Vector) elementosArchivo.elementAt(0);
 			Vector elementoClasificacion = (Vector) elementosArchivo.elementAt(1);
-
+System.out.println(" Se tardo:"+(System.currentTimeMillis()-iniTime)/1000+" seg"); 
 			for(int i=0; i<elementoAportacion.size(); i++){
 				DatAportacionFA datAportacionFA = (DatAportacionFA) elementoAportacion.elementAt(i);
 				sumaAportaciones += datAportacionFA.getEmpresa() + datAportacionFA.getEmpleado() + datAportacionFA.getAdicional() + datAportacionFA.getInicial() + datAportacionFA.getExtraordinaria();
 			}
-
+System.out.println("Paso3 verificar faltante -> ");
 			participantesQueNoAportan = new sis.ejb.AccesoEJB().inicializaEjbAportacion().verificarParticipantesFaltantes(objGrupo.getIdGrupo(),plan,elementoAportacion);
-
+System.out.print("Paso4 verificar reingresos -> ");
+iniTime=System.currentTimeMillis();
             verificaReingresos = new sis.ejb.AccesoEJB().inicializaEjbAportacion().verificarReingresos(objGrupo.getIdGrupo(),plan,elementosArchivo); //Modificado para incluir todos los datos4 del nuevo layout
+            System.out.println(" Se tardo:"+(System.currentTimeMillis()-iniTime)/1000+" seg"); 
 
 			reingresos = (Vector)verificaReingresos.get("reingresos");
 			normales = (Vector)verificaReingresos.get("normales");
@@ -89,6 +97,8 @@ if (((String) session.getAttribute("plan")).equals("2")) {request.setAttribute("
 
 			//Operacion prepago
 			try{
+                            System.out.print("Paso5 verificar prepago -> ");
+iniTime=System.currentTimeMillis();
 				conPrepago = (Vector)verificaReingresos.get("conPrepago");
 				Hashtable prepagos = negPrepagos.prepagoPorArchivoAportacion(objGrupo.getIdGrupo(),conPrepago,plan);
 				session.setAttribute("Prepagos",prepagos);
@@ -98,7 +108,8 @@ if (((String) session.getAttribute("plan")).equals("2")) {request.setAttribute("
 			}catch(Exception e){
 				System.out.println("Prepago con error");
 			}
-
+                        System.out.println(" Se tardo:"+(System.currentTimeMillis()-iniTime)/1000+" seg"); 
+System.out.println("Paso6 ingresando atributos a sesion-> ");
 			mensaje = "-" + participantesNuevos.size();
 			session.setAttribute("Reingresos",reingresos);
 			session.setAttribute("Normales",normales);
@@ -108,7 +119,9 @@ if (((String) session.getAttribute("plan")).equals("2")) {request.setAttribute("
 			byte[] archivoEnBytes = HerramientasArchivo.getBytesFromFile(new File(nombreArchivo));
 			ObjArchivo objArchivo = new ObjArchivo(new String(nuevoArchivo.getName().getBytes("ISO-8859-1")), archivoEnBytes);
 			session.setAttribute("ObjArchivo",objArchivo);
+                        System.out.println("Paso7 borrando archivo-> ");
 			nuevoArchivo.delete();
+                        System.out.println(" Se tardo:"+(System.currentTimeMillis()-iniTimet)/1000+" seg en subir el archivo"); 
 		}
 	}
 %>

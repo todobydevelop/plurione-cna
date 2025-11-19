@@ -6,7 +6,7 @@
             <url>src/java/sis/mbd/MbdAportacion.java</url>
             <bookmark id="1">
                 <name/>
-                <line>3337</line>
+                <line>3364</line>
                 <key/>
             </bookmark>
         </file>
@@ -14,7 +14,6 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group name="Vitalis"/>
         <group name="PluriOneMonex"/>
-        <group/>
         <group name="Monex">
             <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloEJBPluriOne/src/java/sis/mbd/MbdAportacion.java</file>
             <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloEJBPluriOne/src/java/sis/neg/NegConstantes.java</file>
@@ -22,6 +21,16 @@
             <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloEJBPluriOne/src/java/sis/mbd/MbdMovimientos.java</file>
             <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloEJBPluriOne/src/java/sis/ejb/EjbAportacionRemote.java</file>
             <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloEJBPluriOne/src/java/sis/ejb/EjbUsuariosRemote.java</file>
+        </group>
+        <group>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloEJBPluriOne/src/java/sis/pro/rutas.properties</file>
+        </group>
+        <group name="MonexLocal">
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloEJBPluriOne/src/java/sis/mbd/MbdParticipantes.java</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloEJBPluriOne/src/java/sis/neg/NegConstantes.java</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloEJBPluriOne/src/java/sis/mbd/MbdGrupos.java</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloEJBPluriOne/src/java/sis/mbd/Mbd.java</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloEJBPluriOne/src/java/sis/mbd/MbdParametros.java</file>
         </group>
     </open-files>
 </project-private>

@@ -3,6 +3,7 @@
 if(request.getParameter("plan") != null){
 	session.setAttribute("plan",request.getParameter("plan"));
 }
+System.out.println("ENTRADAAA");
 %>
 <%@ include file="menu.jsp" %>
 <%

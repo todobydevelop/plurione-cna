@@ -42,7 +42,7 @@
             </tr>
             <tr>
                 <td class="datosTabla"><p><strong>MONEX CASA DE BOLSA, S.A. DE C.V.,</strong><br>
-                    <strong>MONEX GRUPO FINANCIERO</strong><br>
+                    <strong>Corporativo de Negocios y Administracion</strong><br>
                     <strong>Av. Paseo de la Reforma 284, Piso 15</strong><br>
                     <strong>Colonia Ju&aacute;rez</strong><br>
                     <strong>Delegaci&oacute;n Cuauht&eacute;moc</strong><br>

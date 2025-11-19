@@ -28,14 +28,17 @@ public class NegDatosDeEncabezadoMenuAdministrador {
             int numeroPrestmos              = epresR.numeroPrestmosEnInternet(objGrupo.getIdGrupo());
             int numeroParticipantes         = epartiR.numeroParticipantesActivos(objGrupo.getIdGrupo(), plan);
             String fechaUltimaOperacion     = (String)session.getAttribute("fechaUltimaOperacion");
+            System.out.println("fechaUltimaOperacionActual");
+            long init=System.currentTimeMillis();
             long fechaUltimaOperacionActual =  emovR.fechaDeUltimoMovimientoPorEmpresaPorPlan(objGrupo.getIdGrupo(),plan);
-
+            System.out.println("fechaUltimaOperacionActual;;"+(System.currentTimeMillis()-init));
+            System.out.println("OK1");
             if(((String)parametros.get("217")).equals("Si")){
                 numRetiros = erR.getNumSolicitudesGrupoEstatus(objGrupo.getIdGrupo(), 1);
             }
-            
+            System.out.println("OK1");
             if(actualizar ==1 || fechaUltimaOperacion == null || (fechaUltimaOperacion != null && !fechaUltimaOperacion.equals("" + fechaUltimaOperacionActual))){
-
+System.out.println("OK2");
                 double cuentaVirtual                        = 0;
 		double interesesPorRepartirAlFinalDeFondo   = 0;
 		double premioAlAhorro                       = 0;
@@ -44,7 +47,7 @@ public class NegDatosDeEncabezadoMenuAdministrador {
                 double interesesfondoDeContingencia         = 0;
 
                 Hashtable saldosCuentaEmpresa = rcr.obtenerSaldosCuentasEmpresa(objGrupo.getIdGrupo());
-
+System.out.println("OK3");
                 if((ObjCuentaEmpresa)saldosCuentaEmpresa.get("1") != null){
                     cuentaVirtual = ((ObjCuentaEmpresa)saldosCuentaEmpresa.get("1")).getMonto();
                 }
@@ -63,29 +66,29 @@ public class NegDatosDeEncabezadoMenuAdministrador {
                 if((ObjCuentaEmpresa)saldosCuentaEmpresa.get("7") != null){
                     interesesfondoDeContingencia = ((ObjCuentaEmpresa)saldosCuentaEmpresa.get("7")).getMonto();
                 }
-
+System.out.println("OK4");
 		if(plan.equals("1")||plan.equals("3")||plan.equals("4")){
                     totales = emovR.obtenTotalGrupoFA(objGrupo.getIdGrupo()) + cuentaVirtual + interesesPorRepartirAlFinalDeFondo + premioAlAhorro;
                 }else{
                     totales = emovR.obtenTotalGrupoPP(objGrupo.getIdGrupo()) + cuentaVirtual + interesesPorRepartirAlFinalDeFondo + premioAlAhorro + fondoDeContingencia + interesescuentaVirtual + interesesfondoDeContingencia;
                 }
-
+System.out.println("OK5");
 		boolean esMultiplan = false;
 
 		if((parametros.containsKey("59") && plan.equals("3")) | (parametros.containsKey("59") && plan.equals("4"))){
                     if((parametros.get("59").equals("3")) | (parametros.get("59").equals("4"))){
                         esMultiplan = true;
 			numeroDepositosExtraordinarios = new sis.ejb.AccesoEJB().inicializaEjbFahoAportacionExtr().obtenerActivas((String)parametros.get("7")).size();
-                    }
+                    }System.out.println("OK6");
 		}
-
+System.out.println("OK7");
 		//La cantidad de participantes disminuye en 1 si es FONAC debido a que es un participante especial que tiene
 		//movimientos de Empresa
 
 		if(((String)parametros.get("59")).equals("4")){
                     numeroParticipantes--;
 		}
-
+System.out.println("OK8");
 		sis.dat.DatMenuOperaciones datMenuOperaciones = new sis.dat.DatMenuOperaciones();
 		datMenuOperaciones.setNombreUsuario(objUsuario.getNombre());
 		datMenuOperaciones.setNombreEmpresa(objGrupo.getNombre());
@@ -101,9 +104,10 @@ public class NegDatosDeEncabezadoMenuAdministrador {
 		datMenuOperaciones.setEsMultiplan(esMultiplan);
 		datMenuOperaciones.setDepositosExtraordinarios(""+numeroDepositosExtraordinarios);
 		datMenuOperaciones.setFechaActualizacion(""+HerramientasFecha.convierteLongACadenaCorta(fechaUltimaOperacionActual));
-
+System.out.println("OK9");
 		session.setAttribute("DatMenuOperaciones", datMenuOperaciones);
 		session.setAttribute("fechaUltimaOperacion", "" + fechaUltimaOperacionActual);
+                System.out.println("OK10");
             }
 	}catch(Exception e){
             e.printStackTrace();

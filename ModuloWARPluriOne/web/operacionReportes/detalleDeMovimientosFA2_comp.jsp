@@ -59,6 +59,7 @@
 	int tipoMovimiento;
 	long fechaSeleccionada = emr.fechaDeUltimoMovimientoPorEmpresaPorPlan(objGrupo.getIdGrupo(),(String) session.getAttribute("plan"));
 	long fechaSeleccionada2 =fechaSeleccionada;
+        fechaSeleccionada = new Date(new Date(fechaSeleccionada).getYear(), 0, 1).getTime();
 
 	Hashtable parametros		= epr.obtenerParametrosDeGrupo(objGrupo.getIdGrupo());
         
@@ -163,7 +164,7 @@
     <table width="100%">
     <tr>
         <td width="70%" valign="top">
-        <table align="center" border="1" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="96%" id="AutoNumber2">
+        <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="96%" id="AutoNumber2">
           <tr>
           <td width="100%">
         <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="96%" id="AutoNumber1">
@@ -171,22 +172,22 @@
             <td width="25%" CLASS="lista"><%if(null != etiqueta1){%><%=etiqueta1%><%}%></td>
             <td width="20%" CLASS="lista"></td>
             <td width="10%">&nbsp;</td>
-            <td width="25%" CLASS="Subseccion" BGCOLOR="#0089CF">Fecha de inicio - <%=planAMostrarRecuadro%>:</td>
-            <td width="20%" CLASS="lista" align="right"><%=HerramientasFecha.convierteLongACadenaCorta(Long.parseLong((String)parametros.get("3")))%></td>
+            <td width="30%" CLASS="Subseccion" BGCOLOR="#0089CF">Fecha de inicio - <%=planAMostrarRecuadro%>:</td>
+            <td width="15%" CLASS="lista" align="right"><%=HerramientasFecha.convierteLongACadenaCorta(Long.parseLong((String)parametros.get("3")))%></td>
           </tr>
           <tr>
             <td width="25%" CLASS="lista"><%if(null != etiqueta2){%><%=etiqueta2%><%}%></td>
             <td width="20%" CLASS="lista"></td>
             <td width="10%">&nbsp;</td>
-            <td width="25%" CLASS="Subseccion" BGCOLOR="#0089CF">Fecha de fin - <%=planAMostrarRecuadro%>:</td>
-            <td width="20%" CLASS="lista" align="right"><%=HerramientasFecha.convierteLongACadenaCorta(Long.parseLong((String)parametros.get("2")))%></td>
+            <td width="30%" CLASS="Subseccion" BGCOLOR="#0089CF">Fecha de fin - <%=planAMostrarRecuadro%>:</td>
+            <td width="15%" CLASS="lista" align="right"><%=HerramientasFecha.convierteLongACadenaCorta(Long.parseLong((String)parametros.get("2")))%></td>
           </tr>
           <tr>
             <td width="25%" CLASS="lista"></td>
             <td width="20%" CLASS="lista"></td>
             <td width="10%">&nbsp;</td>
-            <td width="25%" CLASS="Subseccion" BGCOLOR="#0089CF">Estatus:</td>
-            <td width="20%" CLASS="lista" align="right"><%=estatus%></td>
+            <td width="30%" CLASS="Subseccion" BGCOLOR="#0089CF">Estatus:</td>
+            <td width="15%" CLASS="lista" align="right"><%=estatus%></td>
           </tr>
         </table>
           </td>
@@ -201,7 +202,7 @@
                     <%if(request.getParameter("descarga")==null){%>
                     <tr>
                         <td class="lista" align="center" colspan="2">Inicio:
-                            <input size="10" value="<%=HerramientasFecha.fechaDiaMesAnio(new Date(fechaSeleccionada))%>" name="fechaSeleccionada" readonly="readonly" />
+                            <input size="10" value="<%=HerramientasFecha.fechaDiaMesAnio(new Date(new Date(fechaSeleccionada).getYear(), 0, 1))%>" name="fechaSeleccionada" readonly="readonly" />
                             <script> <!--
                                 if(!document.layers){
                                     document.write("<img src='../imagenes/botoncito.gif' onclick='popUpCalendar(this, reporteDeMovimientosFA.fechaSeleccionada,  \"dd/mm/yyyy\")' value='Selecciona Fecha' style='font-size:11px' />")
@@ -220,7 +221,7 @@
                     <%}else{%>
                     <TR>
                         <td CLASS="lista" align="center">
-                            Inicio: <%=HerramientasFecha.fechaDiaMesAnio(new Date(fechaSeleccionada))%>
+                            Inicio: <%=HerramientasFecha.fechaDiaMesAnio(new Date(new Date(fechaSeleccionada).getYear(), 0, 1))%>
 			</td>
 			<TD CLASS="lista" align="center">
                             Fin: <%=HerramientasFecha.fechaDiaMesAnio(new Date(fechaSeleccionada2))%>

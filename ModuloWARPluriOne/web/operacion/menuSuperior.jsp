@@ -50,7 +50,7 @@
 %>
 <%if (plan.equals("1") || plan.equals("2") || plan.equals("3")) {%>
 <div id ="cabecera">
-    <div class="logo"><a href="../operacion/entrada.jsp?ran=<%=Math.random()%>"><img width="180" height="auto" src="../logo_blanco.png" alt="Monex Grupo Financiero"></a></div>
+    <div class="logo"><a href="../operacion/entrada.jsp?ran=<%=Math.random()%>"><img width="180" height="auto" src="../logo_blanco.png" alt="Corporativo de Negocios y Administracion"></a></div>
 </div>  
 <div id ="titulo_menu_superior">
     <p><%=tituloPlan%></p>

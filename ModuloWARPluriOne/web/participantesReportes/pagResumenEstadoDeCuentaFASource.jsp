@@ -32,7 +32,7 @@
 		tipoUsuario = objUsuario.getTipo();
 	}else{
 		tipoUsuario = 1;
-	}
+	}        // Hecho por Ariel
 
 	String plan = "";
 
@@ -71,14 +71,20 @@
 				fechaSeleccionada=parametroFechaFinDia;
 				}
 				fechaSeleccionada=HerramientasFecha.obtenFinDia((HerramientasFecha.convierteCadenaALong(fechaEnCalendario)));
+                                fechaSeleccionada = new Date().getTime();
 			}
 		}
 	long fechaSeleccionadaCalendario=new Date(fechaSeleccionada).getTime();
+        
+        fechaSeleccionada = new Date().getTime();
 
 
 	String valoresReporte  = (String)parametros.get("11");
 	while(valoresReporte.length()<=sis.neg.NegConstantes.COLUMNAS_REPORTE) valoresReporte+="0";
 
+        valoresReporte = "11111111111111111111111111111111111111111111111111111111111111111";
+               // valoresReporte = "1111111111011111011111111111111111111100111111111111110000111111";
+        valoresReporte = "1111111111011111011111111111111111111100111111111111110000111";
 
     Hashtable resultados = new sis.neg.NegReportes().obtenerDatosResumenEstadoDeCuentaIndividual(objParticipante.getIdGrupo(), plan, objParticipante.getIdParticipante(), tipoUsuario, fechaSeleccionada, esParticipante,""+objParticipante.getIdStatus());
 

@@ -285,5 +285,150 @@ public class MbdReporteMovimientosParticipante extends Mbd {
     return resultados;
     }
 
+	public Vector obtenMovimientosParticipante(int idParticipante, long fechaInicio,long fechaFin, String plan,String esParticipante) throws SQLException,
+	NamingException {
+	getConexion();
 
+	 stmt = conn.createStatement();
+
+	double	monto = 0, saldo = 0;
+	int idCuenta = 0, tipo = 0;
+	Vector fechasRegistradas = new Vector();
+	SortedSet fechasInicioDia = new TreeSet();
+	SortedSet fechasFinDia = new TreeSet();
+	Vector resultados = new Vector();
+	Vector tipoMovimiento = new Vector();
+
+
+	try {
+
+		Hashtable  clasificacionTipoMovimiento=new Hashtable();
+        if(!(plan.equals("2"))){
+			clasificacionTipoMovimiento.put("1001","+");
+			clasificacionTipoMovimiento.put("1002","+");
+			clasificacionTipoMovimiento.put("1003","+");
+			clasificacionTipoMovimiento.put("1005","+");
+			clasificacionTipoMovimiento.put("1006","+");
+			clasificacionTipoMovimiento.put("1007","-");
+			clasificacionTipoMovimiento.put("1008","-");
+			clasificacionTipoMovimiento.put("1009","-");
+			clasificacionTipoMovimiento.put("1011","+");
+			clasificacionTipoMovimiento.put("1012","+");
+			clasificacionTipoMovimiento.put("1014","-");
+			clasificacionTipoMovimiento.put("1016","-");
+			clasificacionTipoMovimiento.put("1017","-");
+			clasificacionTipoMovimiento.put("1018","+");
+			clasificacionTipoMovimiento.put("1019","+");
+			clasificacionTipoMovimiento.put("1020","+");
+			clasificacionTipoMovimiento.put("1021","+");
+			clasificacionTipoMovimiento.put("1022","+");
+			clasificacionTipoMovimiento.put("1023","-");
+			clasificacionTipoMovimiento.put("1024","-");
+			clasificacionTipoMovimiento.put("1030","-");
+			clasificacionTipoMovimiento.put("1031","-");
+			clasificacionTipoMovimiento.put("1032","-");
+			clasificacionTipoMovimiento.put("1033","-");
+			clasificacionTipoMovimiento.put("1034","-");
+			clasificacionTipoMovimiento.put("1029","-");
+			clasificacionTipoMovimiento.put("1025","+");
+			clasificacionTipoMovimiento.put("1026","+");
+			clasificacionTipoMovimiento.put("1027","+");
+			clasificacionTipoMovimiento.put("1028","+");
+        }else{
+            clasificacionTipoMovimiento.put("1","+");
+            clasificacionTipoMovimiento.put("2","+");
+            clasificacionTipoMovimiento.put("3","+");
+            clasificacionTipoMovimiento.put("4","+");
+            clasificacionTipoMovimiento.put("5","+");
+            clasificacionTipoMovimiento.put("6","+");
+            clasificacionTipoMovimiento.put("7","+");
+            clasificacionTipoMovimiento.put("8","+");
+            clasificacionTipoMovimiento.put("9","+");
+            clasificacionTipoMovimiento.put("10","+");
+            clasificacionTipoMovimiento.put("13","+");
+            clasificacionTipoMovimiento.put("15","+");
+
+            clasificacionTipoMovimiento.put("17","+");
+            clasificacionTipoMovimiento.put("18","+");
+
+            clasificacionTipoMovimiento.put("19","-");
+            clasificacionTipoMovimiento.put("20","-");
+            clasificacionTipoMovimiento.put("21","-");
+            clasificacionTipoMovimiento.put("22","-");
+            clasificacionTipoMovimiento.put("23","-");
+            clasificacionTipoMovimiento.put("24","-");
+            clasificacionTipoMovimiento.put("25","-");
+        }
+		String signo = "";
+
+		rst = stmt.executeQuery("SELECT idCuenta FROM cuentas where idParticipante = " + idParticipante + " AND plan = '" + plan + "' AND estadoDeRegistro = 1");
+		if (rst.next()) {
+			idCuenta = rst.getInt(1);
+		}
+
+		rst = stmt.executeQuery("SELECT distinct(fecha) FROM movimientos WHERE idCuenta = " + idCuenta + " AND fecha between " + HerramientasFecha.obtenInicioDia(fechaInicio)+" AND "+HerramientasFecha.obtenFinDia(fechaFin) + " AND estadoDeRegistro = 1 ORDER BY fecha ");
+	    while (rst.next()) {
+			fechasRegistradas.addElement(rst.getString(1));
+		}
+
+		rst = stmt.executeQuery("SELECT distinct(tipo) FROM movimientos WHERE idCuenta = '" + idCuenta + "' AND estadoDeRegistro = 1 ORDER BY tipo");
+		while (rst.next()) {
+			tipoMovimiento.add(rst.getString(1));
+		}
+
+		//Rangos para las fechas seleccionas
+		for (int i = 0; i < fechasRegistradas.size(); i++) {
+			fechasInicioDia.add("" + HerramientasFecha.obtenInicioDia(Long.parseLong( (String) fechasRegistradas.elementAt(i))));
+			fechasFinDia.add("" + HerramientasFecha.obtenFinDia(Long.parseLong( (String) fechasRegistradas.elementAt(i))));
+		}
+
+		Iterator itFecha  = fechasInicioDia.iterator();
+		Iterator itFecha2 = fechasFinDia.iterator();
+
+		//if(plan.equals("1")||plan.equals("3")){
+			while (itFecha.hasNext() & itFecha2.hasNext()) {
+				String fechas1 = (String) itFecha.next();
+				String fechas2 = (String) itFecha2.next();
+
+			for (int k = 0; k < tipoMovimiento.size(); k++) {
+				 monto = 0;
+				rst = stmt.executeQuery("SELECT sum(monto) FROM movimientos WHERE idCuenta = " + idCuenta + " AND tipo = '" + (String)tipoMovimiento.elementAt(k) + "' AND fecha >= '" + Long.parseLong(fechas1) + "' AND fecha <= '" + Long.parseLong(fechas2) + "' AND estadoDeRegistro = 1");
+				if (rst.next()) {
+					monto = rst.getDouble(1);
+				}
+				if (monto != 0) {
+                    tipo = (Integer.valueOf((String)tipoMovimiento.elementAt(k))).intValue();
+                    if(!(esParticipante.equals("false") & tipo==NegConstantes.movimientosFA.APORTACION_EXTRAORDINARIA))
+                    {
+                    ObjMovimiento objMovimiento = new ObjMovimiento();
+					objMovimiento.setFecha(Long.parseLong(fechas1));
+					objMovimiento.setIdCuenta(idCuenta);
+					objMovimiento.setTipo(tipo);
+
+
+                    signo=(String)clasificacionTipoMovimiento.get(String.valueOf((String)tipoMovimiento.elementAt(k)));
+					if(signo == null)signo = "+";
+					if(signo.equals("+")){
+						saldo+=monto;}else{
+							signo.equals("-");
+							saldo-=monto;
+					}
+
+                    objMovimiento.setMonto(monto);
+                    objMovimiento.setSigno(signo);
+    				objMovimiento.setSaldo(saldo);
+					resultados.addElement(objMovimiento);
+					}}
+				}
+			}
+	} catch (SQLException e) {
+		System.out.println("Error en sql: " );
+		throw e;
+	} finally {
+		returnConexion(conn,ps,rst,stmt);
+	}
+	return resultados;
+}
+
+        
 }

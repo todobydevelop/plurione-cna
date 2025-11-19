@@ -87,7 +87,7 @@ if(verIndividuales.equals("5")){%>
     <%}%>
     <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="#" onclick="javascript:window.open('../operacionReportes/detalleDeMovimientosFA2.jsp?op=orig', '_blank', 'toolbars=yes, location=no, directories=no, statusbar=no, menubar=yes, scrollbars=yes, resizable=yes, copyhistory=yes, width=800, height=630 , left=10,top=10');return false" target="_blank">Detalle de Movimientos</a></p>
     <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../operacionReportes/menuReportesParticipantesFA.jsp?ran=<%=Math.random()%>">Reportes Individuales</a></p>
-    <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../operacionReportes/menuDescargaDeReportes.jsp?ran=<%=Math.random()%>">Descarga de Reportes</a></p>
+<!--    <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../operacionReportes/menuDescargaDeReportes.jsp?ran=<%=Math.random()%>">Descarga de Reportes</a></p>-->
     <%if(pubc.equals("1")){%>
     <p><img src="../imagenes/vineta.png" height="10" alt=">"/><a href="../operacionReportes/calculadoraDePrestamos.jsp?ran=<%=Math.random()%>">Calculadora</a></p>
     <%}else if(pubc.equals("2")){%>

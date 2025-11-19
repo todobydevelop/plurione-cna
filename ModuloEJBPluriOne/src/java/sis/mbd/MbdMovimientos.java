@@ -34,7 +34,7 @@ public class MbdMovimientos extends Mbd {
 
 			getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto), movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto), movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo= " + idGrupo +
@@ -133,7 +133,7 @@ public class MbdMovimientos extends Mbd {
                                 
             }
 
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto), movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto), movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo= " + idGrupo +
@@ -172,7 +172,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
             stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-			" SELECT SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+			" SELECT SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 			" participantes.estadoDeRegistro = 1 " +
 			" AND participantes.idParticipante=cuentas.idParticipante " +
 			" AND participantes.idGrupo= " + idGrupo +
@@ -280,7 +280,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT SUM(m.monto),m.tipo FROM participantes p "+
+            rst = stmt.executeQuery("SELECT SUM(m.monto),m.tipo \nFROM participantes p "+
                     " JOIN cuentas c ON p.idParticipante=c.idParticipante "+
                     " JOIN movimientos m ON m.idCuenta = c.idCuenta WHERE " +
                     " p.estadoDeRegistro = 1 " +
@@ -377,7 +377,7 @@ public class MbdMovimientos extends Mbd {
                 }
             }
 
-            rst = stmt.executeQuery("SELECT SUM(m.monto),m.tipo FROM participantes p "+
+            rst = stmt.executeQuery("SELECT SUM(m.monto),m.tipo \nFROM participantes p "+
                     " JOIN cuentas c ON p.idParticipante=c.idParticipante "+
                     " JOIN movimientos m ON m.idCuenta = c.idCuenta WHERE " +
 				" p.estadoDeRegistro = 1 " +
@@ -422,7 +422,7 @@ public class MbdMovimientos extends Mbd {
             try {
                 getConexion();
 
-                ps = conn.prepareStatement("SELECT SUM(m.monto),m.tipo FROM movimientos m JOIN cuentas c ON m.idCuenta = c.idCuenta "
+                ps = conn.prepareStatement("SELECT SUM(m.monto),m.tipo \nFROM movimientos m JOIN cuentas c ON m.idCuenta = c.idCuenta "
                         + " JOIN participantes p ON p.idParticipante=c.idParticipante "
                         + " WHERE p.estadoDeRegistro = 1 "
                         + " AND p.idGrupo = ? "
@@ -565,7 +565,7 @@ public class MbdMovimientos extends Mbd {
                     }
                 }
 
-                ps = conn.prepareStatement("SELECT SUM(m.monto),m.tipo FROM movimientos m JOIN cuentas c ON m.idCuenta = c.idCuenta "
+                ps = conn.prepareStatement("SELECT SUM(m.monto),m.tipo \nFROM movimientos m JOIN cuentas c ON m.idCuenta = c.idCuenta "
                         + " JOIN participantes p ON p.idParticipante=c.idParticipante "
                         + " WHERE p.estadoDeRegistro = 1 "
                         + " AND p.idGrupo = ? "
@@ -616,7 +616,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo = " + idGrupo +
@@ -738,7 +738,7 @@ public class MbdMovimientos extends Mbd {
 	try{
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo = " + idGrupo +
@@ -838,7 +838,7 @@ public class MbdMovimientos extends Mbd {
                 }
             }
 
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo = " + idGrupo +
@@ -880,7 +880,7 @@ public class MbdMovimientos extends Mbd {
 	try{
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo = " + idGrupo +
@@ -1004,12 +1004,12 @@ public class MbdMovimientos extends Mbd {
 
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo = " + idGrupo +
 				" AND cuentas.estadoDeRegistro = 1 " +
-                                " AND cuentas.idCuenta NOT IN(SELECT cuentas.idcuenta FROM participantes,cuentas,movimientos WHERE " +
+                                " AND cuentas.idCuenta NOT IN(SELECT cuentas.idcuenta \nFROM participantes,cuentas,movimientos WHERE " +
 " participantes.fechadeingreso <= " + fechaFin + " AND " +
 " participantes.idgrupo = " + idGrupo + " AND " +
 " participantes.estadoderegistro = 1 AND " +
@@ -1111,11 +1111,11 @@ public class MbdMovimientos extends Mbd {
                 }
             }
 
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo = " + idGrupo +
-                                " AND cuentas.idCuenta IN(SELECT cuentas.idcuenta FROM participantes,cuentas,movimientos WHERE " +
+                                " AND cuentas.idCuenta IN(SELECT cuentas.idcuenta \nFROM participantes,cuentas,movimientos WHERE " +
 " participantes.fechadeingreso <= " + fechaFin + " AND " +
 " participantes.idgrupo = " + idGrupo + " AND " +
 " participantes.estadoderegistro = 1 AND " +
@@ -1162,13 +1162,13 @@ public class MbdMovimientos extends Mbd {
 
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
                                 " AND participantes.passwordoriginal LIKE '" + patronClasificacion + "%' "+
 				" AND participantes.idGrupo = " + idGrupo +
 				" AND cuentas.estadoDeRegistro = 1 " +
-                                " AND cuentas.idCuenta NOT IN(SELECT cuentas.idcuenta FROM participantes,cuentas,movimientos WHERE " +
+                                " AND cuentas.idCuenta NOT IN(SELECT cuentas.idcuenta \nFROM participantes,cuentas,movimientos WHERE " +
 " participantes.fechadeingreso <= " + fechaFin + " AND " +
 " participantes.idgrupo = " + idGrupo + " AND " +
 " participantes.passwordoriginal LIKE '" + patronClasificacion + "%' AND "+
@@ -1271,12 +1271,12 @@ public class MbdMovimientos extends Mbd {
                 }
             }
 
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
                                 " AND participantes.passwordoriginal LIKE '" + patronClasificacion + "%' "+
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo = " + idGrupo +
-                                " AND cuentas.idCuenta IN(SELECT cuentas.idcuenta FROM participantes,cuentas,movimientos WHERE " +
+                                " AND cuentas.idCuenta IN(SELECT cuentas.idcuenta \nFROM participantes,cuentas,movimientos WHERE " +
 " participantes.fechadeingreso <= " + fechaFin + " AND " +
 " participantes.idgrupo = " + idGrupo + " AND " +
 " participantes.passwordoriginal LIKE '" + patronClasificacion + "%' AND "+
@@ -1323,7 +1323,7 @@ public class MbdMovimientos extends Mbd {
 
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+            rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo = " + idGrupo +
@@ -1359,7 +1359,7 @@ public class MbdMovimientos extends Mbd {
 		getConexion();
 		stmt = conn.createStatement();
 
-		rst=stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+		rst=stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo = " + idGrupo +
@@ -1416,7 +1416,7 @@ public class MbdMovimientos extends Mbd {
                 }
           }
 
-        rst=stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+        rst=stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				" participantes.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
 				" AND participantes.idGrupo = " + idGrupo +
@@ -1458,7 +1458,7 @@ public class MbdMovimientos extends Mbd {
 		getConexion();
 		stmt = conn.createStatement();
 
-		rst=stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+		rst=stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				 " participantes.estadoDeRegistro = 1 " +
 				 " AND participantes.idParticipante = cuentas.idParticipante " +
 				 " AND participantes.idGrupo = " + idGrupo +
@@ -1538,7 +1538,7 @@ public class MbdMovimientos extends Mbd {
 
 
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto), movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto), movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 " +
 				"AND participantes.idParticipante=cuentas.idParticipante " +
 				"AND participantes.idGrupo = " + idGrupo +
@@ -1664,7 +1664,7 @@ public class MbdMovimientos extends Mbd {
             String tipo = "";
 
             rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto), movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto), movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 " +
 				"AND participantes.idParticipante=cuentas.idParticipante " +
 				"AND participantes.idGrupo = " + idGrupo +
@@ -1792,7 +1792,7 @@ public class MbdMovimientos extends Mbd {
 		getConexion();
 		stmt = conn.createStatement();
 
-			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				" (cuentas.estatus = 1 OR cuentas.estatus = 312)" +
 				" AND cuentas.estadoDeRegistro = 1 " +
 				" AND participantes.idParticipante=cuentas.idParticipante " +
@@ -1837,7 +1837,7 @@ public class MbdMovimientos extends Mbd {
 		getConexion();
         stmt = conn.createStatement();
 
-        rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto), movimientos.tipo FROM cuentas,participantes,movimientos WHERE " +
+        rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto), movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE " +
 			" participantes.estadoDeRegistro = 1 " +
 			" AND participantes.idParticipante=cuentas.idParticipante " +
 			" AND participantes.idGrupo = " + idGrupo +
@@ -1957,7 +1957,7 @@ public class MbdMovimientos extends Mbd {
 
             getConexion();
             String tipo = "";
-            ps = conn.prepareStatement("SELECT SUM(monto) FROM movimientos WHERE " +
+            ps = conn.prepareStatement("SELECT SUM(monto) \nFROM movimientos WHERE " +
                                         "idCuenta = ? AND tipo = ? AND fecha >= ? AND fecha <= ? AND estadoDeRegistro = 1");
 
             for(int i=0; i<cuentas.size(); i++){
@@ -2128,7 +2128,7 @@ public class MbdMovimientos extends Mbd {
 
 		getConexion();
 			ps = conn.prepareStatement(
-				"SELECT count(*) FROM movimientos WHERE " +
+				"SELECT count(*) \nFROM movimientos WHERE " +
 				"movimientos.idCuenta=? AND " +
 				"movimientos.tipo = ? " +
 				"AND estadoDeRegistro = 1");
@@ -2160,7 +2160,7 @@ public class MbdMovimientos extends Mbd {
 
             getConexion();
             ps = conn.prepareStatement(
-                    "SELECT SUM(movimientos.monto),movimientos.tipo FROM cuentas,participantes,movimientos WHERE "
+                    "SELECT SUM(movimientos.monto),movimientos.tipo \nFROM cuentas,participantes,movimientos WHERE "
                     + "participantes.estadoDeRegistro = 1 AND "
                     + "participantes.idParticipante = ? AND "
                     + "participantes.idGrupo = ? AND "
@@ -2324,7 +2324,7 @@ public class MbdMovimientos extends Mbd {
             stmt = conn.createStatement();
 
             ps = conn.prepareStatement(
-                    "SELECT SUM(m.monto),m.tipo FROM movimientos m JOIN cuentas c ON m.idCuenta=c.idCuenta "
+                    "SELECT SUM(m.monto),m.tipo \nFROM movimientos m JOIN cuentas c ON m.idCuenta=c.idCuenta "
                     + "JOIN participantes p ON c.idParticipante= p.idParticipante "
                     + "WHERE p.estadoDeRegistro = 1 AND "
                     + "p.idParticipante = ? AND "
@@ -2493,7 +2493,7 @@ public class MbdMovimientos extends Mbd {
 		getConexion();
 
 			ps = conn.prepareStatement(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.idParticipante = ? AND " +
 				"participantes.idGrupo = ? AND " +
 				"cuentas.idParticipante= participantes.idParticipante AND " +
@@ -2574,7 +2574,7 @@ public class MbdMovimientos extends Mbd {
 		getConexion();
 
 			ps = conn.prepareStatement(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante = ? AND " +
 				"participantes.idGrupo = ? AND " +
@@ -2659,7 +2659,7 @@ public class MbdMovimientos extends Mbd {
 		getConexion();
 
 			ps = conn.prepareStatement(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante = ? AND " +
 				"participantes.idGrupo = ? AND " +
@@ -2741,7 +2741,7 @@ public class MbdMovimientos extends Mbd {
 		String tipo = "";
 
 			ps = conn.prepareStatement(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante = ? AND " +
 				"participantes.idGrupo = ? AND " +
@@ -2754,8 +2754,8 @@ public class MbdMovimientos extends Mbd {
 				"movimientos.fecha >= ? AND movimientos.fecha <= ? " +
 				"AND movimientos.estadoDeRegistro = 1");
 
-			ps2 = conn.prepareStatement("SELECT saldo FROM movimientos WHERE tipo = ? " +
-				  " AND fecha = (SELECT MAX(fecha) FROM movimientos WHERE idCuenta = ? " +
+			ps2 = conn.prepareStatement("SELECT saldo \nFROM movimientos WHERE tipo = ? " +
+				  " AND fecha = (SELECT MAX(fecha) \nFROM movimientos WHERE idCuenta = ? " +
 				  " AND tipo = ? AND estadoDeRegistro = 1) AND estadoDeRegistro = 1");
 
 			objSaldosMovimientosFA.idCuenta = idCuenta;
@@ -2886,7 +2886,7 @@ public class MbdMovimientos extends Mbd {
             
             getConexion();
 			
-            ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+            ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante = ? AND " +
 				"participantes.idGrupo = ? AND " +
@@ -2985,7 +2985,7 @@ public class MbdMovimientos extends Mbd {
                         sePublicanExt = true;
                     }
 			getConexion();
-			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante = ? AND " +
 				"participantes.idGrupo = ? AND " +
@@ -3085,7 +3085,7 @@ public class MbdMovimientos extends Mbd {
                         sePublicanExt = true;
                     }
 			getConexion();
-			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante = ? AND " +
 				"participantes.idGrupo = ? AND " +
@@ -3188,7 +3188,7 @@ public class MbdMovimientos extends Mbd {
                         sePublicanExt = true;
                     }
 			getConexion();
-			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante = ? AND " +
 				"participantes.idGrupo = ? AND " +
@@ -3293,7 +3293,7 @@ public class MbdMovimientos extends Mbd {
                                 sePublicanExt = true;
                             }
 				getConexion();
-				ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+				ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 					"participantes.estadoDeRegistro = 1 AND " +
 					"participantes.idParticipante = ? AND " +
 					"participantes.idGrupo = ? AND " +
@@ -3404,7 +3404,7 @@ public class MbdMovimientos extends Mbd {
                                 sePublicanExt = true;
                             }
 				getConexion();
-				ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+				ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 					"participantes.estadoDeRegistro = 1 AND " +
 					"participantes.idParticipante = ? AND " +
 					"participantes.idGrupo = ? AND " +
@@ -3517,7 +3517,7 @@ public class MbdMovimientos extends Mbd {
                         sePublicanExt = true;
                     }
 			getConexion();
-			ps = conn.prepareStatement("SELECT SUM(movimientos.monto),tipo FROM movimientos WHERE " +
+			ps = conn.prepareStatement("SELECT SUM(movimientos.monto),tipo \nFROM movimientos WHERE " +
 				"idCuenta=? AND " +
 				"fecha >= ? AND movimientos.fecha <= ? AND " +
 				"estadoDeRegistro = 1 GROUP BY tipo ORDER BY tipo ");
@@ -3717,7 +3717,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
 			ps = conn.prepareStatement(
-				"SELECT SUM(monto) FROM movimientos WHERE " +
+				"SELECT SUM(monto) \nFROM movimientos WHERE " +
 				"idCuenta = ? AND tipo = ? AND fecha >= ? AND fecha <= ? AND estadoDeRegistro = 1");
 			ps2 = conn.prepareStatement(
 						 "SELECT  cuentas.idParticipante, " +
@@ -3727,7 +3727,7 @@ public class MbdMovimientos extends Mbd {
 						 " max(Decode(c.tipo, 4, c.descripcion, '-')) AS contrato, " +
 						 " max(Decode(c.tipo, 5, c.descripcion, '-')) AS participante, " +
 						 " max(Decode(c.tipo, 6, c.descripcion, '-')) AS puesto " +
-						 " FROM cuentas,participantes,clasificacionparticipante c " +
+						 " \nFROM cuentas,participantes,clasificacionparticipante c " +
 						 " WHERE " +
 						 " participantes.idGrupo = ? " +
 						 " AND participantes.idParticipante = ? " +
@@ -3841,7 +3841,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
 			ps = conn.prepareStatement(
-				"SELECT SUM(monto), tipo FROM movimientos WHERE " +
+				"SELECT SUM(monto), tipo \nFROM movimientos WHERE " +
 				"idCuenta = ? AND fecha >= ? AND fecha <= ? AND estadoDeRegistro = 1 GROUP BY tipo ORDER BY tipo");
 
 			ofa.identificador = idCuenta;
@@ -4028,7 +4028,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
 			ps = conn.prepareStatement(
-				"SELECT SUM(monto), tipo FROM movimientos WHERE " +
+				"SELECT SUM(monto), tipo \nFROM movimientos WHERE " +
 				"idCuenta = ? AND fecha >= ? AND fecha <= ? AND estadoDeRegistro = 3 GROUP BY tipo ORDER BY tipo");
 
 			ofa.identificador = idCuenta;
@@ -4215,7 +4215,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
 			ps = conn.prepareStatement(
-				"SELECT SUM(monto), tipo FROM movimientos WHERE " +
+				"SELECT SUM(monto), tipo \nFROM movimientos WHERE " +
 				"idCuenta = ? AND fecha >= ? AND fecha <= ? AND estadoDeRegistro = 1 GROUP BY tipo ORDER BY tipo");
 
             int idCuenta = 0;
@@ -4399,7 +4399,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
 			ps = conn.prepareStatement(
-				"SELECT SUM(monto), tipo FROM movimientos WHERE " +
+				"SELECT SUM(monto), tipo \nFROM movimientos WHERE " +
 				"idCuenta = ? AND fecha >= ? AND fecha <= ? AND estadoDeRegistro = 3 GROUP BY tipo ORDER BY tipo");
 
             int idCuenta = 0;
@@ -4592,7 +4592,7 @@ public class MbdMovimientos extends Mbd {
 						 " max(Decode(c.tipo, 4, c.descripcion, '-')) AS contrato, " +
 						 " max(Decode(c.tipo, 5, c.descripcion, '-')) AS participante, " +
 						 " max(Decode(c.tipo, 6, c.descripcion, '-')) AS puesto " +
-						 " FROM cuentas,participantes,clasificacionparticipante c " +
+						 " \nFROM cuentas,participantes,clasificacionparticipante c " +
 						 " WHERE " +
 						 " participantes.idGrupo = ? " +
 						 " AND participantes.idParticipante = ? " +
@@ -4641,7 +4641,7 @@ public class MbdMovimientos extends Mbd {
 			stmt = conn.createStatement();
 
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante=cuentas.idParticipante AND " +
 				"participantes.idGrupo=" + idGrupo +
@@ -4674,7 +4674,7 @@ public class MbdMovimientos extends Mbd {
 			stmt = conn.createStatement();
 
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante=cuentas.idParticipante AND " +
 				"participantes.idGrupo=" + idGrupo +
@@ -4708,7 +4708,7 @@ public class MbdMovimientos extends Mbd {
 			stmt = conn.createStatement();
 
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante=cuentas.idParticipante AND " +
 				"participantes.idGrupo=" + idGrupo + " AND " +
@@ -4740,12 +4740,12 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 
-                        String consulta = "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+                        String consulta = "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante=cuentas.idParticipante AND " +
 				"participantes.idGrupo=" + idGrupo + " AND " +
 				"cuentas.estadoDeRegistro = 1 AND " +
-                                "cuentas.idCuenta IN(SELECT cuentas.idcuenta FROM participantes,cuentas,movimientos WHERE " +
+                                "cuentas.idCuenta IN(SELECT cuentas.idcuenta \nFROM participantes,cuentas,movimientos WHERE " +
 " participantes.fechadeingreso <= " + fechaFin + " AND " +
 " participantes.idgrupo = " + idGrupo + " AND " +
 " participantes.estadoderegistro = 1 AND " +
@@ -4782,13 +4782,13 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 
-                        String consulta = "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+                        String consulta = "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"participantes.idParticipante=cuentas.idParticipante AND " +
 				"participantes.idGrupo=" + idGrupo + " AND " +
                                 "participantes.passwordoriginal LIKE '" + patronClasificacion + "%' AND"+
 				"cuentas.estadoDeRegistro = 1 AND " +
-                                "cuentas.idCuenta IN(SELECT cuentas.idcuenta FROM participantes,cuentas,movimientos WHERE " +
+                                "cuentas.idCuenta IN(SELECT cuentas.idcuenta \nFROM participantes,cuentas,movimientos WHERE " +
 " participantes.fechadeingreso <= " + fechaFin + " AND " +
 " participantes.idgrupo = " + idGrupo + " AND " +
 " participantes.passwordoriginal LIKE '" + patronClasificacion + "%' AND "+
@@ -4825,7 +4825,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT sum(monto) FROM movimientos WHERE " +
+				"SELECT sum(monto) \nFROM movimientos WHERE " +
 				"movimientos.idCuenta = " + idCuenta +
 				" AND movimientos.tipo= " + idTipoMovimiento +
 				" AND movimientos.estadoDeRegistro = 1");
@@ -4852,7 +4852,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT sum(monto) FROM movimientos WHERE " +
+				"SELECT sum(monto) \nFROM movimientos WHERE " +
 				"movimientos.idCuenta = " + idCuenta +
 				" AND movimientos.tipo= " + idTipoMovimiento +
 				" AND movimientos.estadoDeRegistro = 1 AND movimientos.saldo = " + idReferencia);
@@ -4879,7 +4879,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 
 			ps = conn.prepareStatement(
-				"SELECT SUM(monto) monto,tipo FROM movimientos WHERE " +
+				"SELECT SUM(monto) monto,tipo \nFROM movimientos WHERE " +
 				" idCuenta = ? AND estadoDeRegistro = 1 " +
                 " group by tipo");
             ps.setInt(1, idCuenta);
@@ -5003,7 +5003,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 
 			ps = conn.prepareStatement(
-				"SELECT SUM(monto) monto,tipo FROM movimientos WHERE " +
+				"SELECT SUM(monto) monto,tipo \nFROM movimientos WHERE " +
 				" idCuenta = ? AND estadoDeRegistro = 1 AND fecha <= ? " +
                 " group by tipo");
             ps.setInt(1, idCuenta);
@@ -5126,7 +5126,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 
 			ps = conn.prepareStatement(
-				"SELECT SUM(monto) monto,tipo FROM movimientos WHERE " +
+				"SELECT SUM(monto) monto,tipo \nFROM movimientos WHERE " +
 				" idCuenta = ? AND estadoDeRegistro = 1 AND fecha >= " + fechaInicio + " AND fecha <= " + fechaFin +
                 " group by tipo");
             ps.setInt(1, idCuenta);
@@ -5248,7 +5248,7 @@ public class MbdMovimientos extends Mbd {
 
             objSaldosMovimientosFA.identificador = idCuenta;
 
-            ps = conn.prepareStatement("SELECT SUM(monto) monto,tipo FROM movimientos WHERE " +
+            ps = conn.prepareStatement("SELECT SUM(monto) monto,tipo \nFROM movimientos WHERE " +
                                         " idCuenta = ? AND estadoDeRegistro = 1 AND saldo = ? AND fecha >= " + sis.neg.HerramientasFecha.obtenInicioDia(fechaInicio) + " AND fecha <=" + fechaFin  + 
                                         " group by tipo");
             ps.setInt(1, idCuenta);
@@ -5291,7 +5291,7 @@ public class MbdMovimientos extends Mbd {
 
             objSaldosMovimientosFA.identificador = idCuenta;
 
-            ps = conn.prepareStatement("SELECT SUM(monto) monto,tipo FROM movimientos WHERE " +
+            ps = conn.prepareStatement("SELECT SUM(monto) monto,tipo \nFROM movimientos WHERE " +
                                         " idCuenta = ? AND estadoDeRegistro = 1 AND saldo = ? " +
                                         " group by tipo");
             ps.setInt(1, idCuenta);
@@ -5332,7 +5332,7 @@ public class MbdMovimientos extends Mbd {
 
             objSaldosMovimientosFA.identificador = idCuenta;
 
-            ps = conn.prepareStatement("SELECT SUM(monto) monto,tipo FROM movimientos WHERE " +
+            ps = conn.prepareStatement("SELECT SUM(monto) monto,tipo \nFROM movimientos WHERE " +
                                         " idCuenta = ? AND estadoDeRegistro = 1 AND saldo = ? AND fecha <= ? " +
                                         " group by tipo");
             ps.setInt(1, idCuenta);
@@ -5375,7 +5375,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
 			ps = conn.prepareStatement(
-				"SELECT SUM(monto) monto,tipo FROM movimientos WHERE " +
+				"SELECT SUM(monto) monto,tipo \nFROM movimientos WHERE " +
 				" idCuenta = ? AND estadoDeRegistro = 1 " +
                 " group by tipo");
             ps.setInt(1, idCuenta);
@@ -5583,15 +5583,15 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT MAX(movimientos.fecha) FROM cuentas,participantes,movimientos WHERE " +
-				"participantes.estadoDeRegistro = 1 AND " +
-				"participantes.idParticipante=cuentas.idParticipante AND " +
-				"cuentas.plan=" + plan + " AND " +
-				"participantes.idGrupo=" + idGrupo + " AND " +
-				"cuentas.idCuenta=movimientos.idCuenta AND " +
-				"cuentas.estadoDeRegistro = 1 AND " +
+				"SELECT MAX(movimientos.fecha) \nFROM cuentas,participantes,movimientos \nWHERE " +
+				"participantes.estadoDeRegistro = 1 \nAND " +
+				"participantes.idParticipante=cuentas.idParticipante \nAND " +
+				"cuentas.plan=" + plan + " \nAND " +
+				"participantes.idGrupo=" + idGrupo + " \nAND " +
+				"cuentas.idCuenta=movimientos.idCuenta \nAND " +
+				"cuentas.estadoDeRegistro = 1 \nAND " +
 				"movimientos.fecha >= " + fechaInicio +
-				" AND movimientos.estadoDeRegistro = 1");
+				" \nAND movimientos.estadoDeRegistro = 1");
 
 			if (rst.next()) {
 				existe = true;
@@ -5616,13 +5616,13 @@ public class MbdMovimientos extends Mbd {
 
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ MAX(movimientos.fecha) FROM cuentas,participantes,movimientos WHERE " +
-				"participantes.estadoDeRegistro = 1 AND " +
-				"cuentas.idParticipante = participantes.idParticipante AND " +
-				"participantes.idGrupo=" + idGrupo + " AND cuentas.plan='" +
-				plan + "' AND " +
-				"cuentas.estadoDeRegistro = 1 AND " +
-				"movimientos.idCuenta=cuentas.idCuenta AND " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ MAX(movimientos.fecha) \nFROM cuentas,participantes,movimientos \nWHERE " +
+				"participantes.estadoDeRegistro = 1 \nAND " +
+				"cuentas.idParticipante = participantes.idParticipante \nAND " +
+				"participantes.idGrupo=" + idGrupo + " \nAND cuentas.plan='" +
+				plan + "' \nAND " +
+				"cuentas.estadoDeRegistro = 1 \nAND " +
+				"movimientos.idCuenta=cuentas.idCuenta \nAND " +
 				"movimientos.estadoDeRegistro = 1");
 
 			if (rst.next()) {
@@ -5647,7 +5647,7 @@ public class MbdMovimientos extends Mbd {
 
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ MIN(movimientos.fecha) FROM cuentas,participantes,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ MIN(movimientos.fecha) \nFROM cuentas,participantes,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND " +
 				"cuentas.idParticipante = participantes.idParticipante AND " +
 				"participantes.idGrupo=" + idGrupo + " AND cuentas.plan='" +
@@ -5678,30 +5678,30 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
-				"participantes.estadoDeRegistro = 1 AND" +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos \nWHERE " +
+				"participantes.estadoDeRegistro = 1 \nAND" +
 				" participantes.idGrupo = " + idGrupo +
-				" AND participantes.idParticipante = cuentas.idParticipante" +
-				" AND cuentas.idCuenta = movimientos.idCuenta" +
-				" AND (cuentas.estatus = '1' OR cuentas.estatus = '2' OR cuentas.estatus = '312' OR cuentas.estatus = '0')" +
-				" AND cuentas.estadoDeRegistro = 1" +
-				" AND (movimientos.tipo = 1001 OR movimientos.tipo = 1002 OR movimientos.tipo = 1003 OR movimientos.tipo = 1004 OR movimientos.tipo = 1005 OR movimientos.tipo = 1006 OR movimientos.tipo = 1018 OR movimientos.tipo = 1019 OR movimientos.tipo = 1011 OR movimientos.tipo = 1012 OR movimientos.tipo = 1020 OR movimientos.tipo = 1021 OR movimientos.tipo = 1022 OR movimientos.tipo = 1026 OR movimientos.tipo = 1027 OR movimientos.tipo = 1028 OR movimientos.tipo = 1025)" +
-				" AND movimientos.estadoDeRegistro = 1");
+				" \nAND participantes.idParticipante = cuentas.idParticipante" +
+				" \nAND cuentas.idCuenta = movimientos.idCuenta" +
+				" \nAND (cuentas.estatus = '1' OR cuentas.estatus = '2' OR cuentas.estatus = '312' OR cuentas.estatus = '0')" +
+				" \nAND cuentas.estadoDeRegistro = 1" +
+				" \nAND (movimientos.tipo = 1001 OR movimientos.tipo = 1002 OR movimientos.tipo = 1003 OR movimientos.tipo = 1004 OR movimientos.tipo = 1005 OR movimientos.tipo = 1006 OR movimientos.tipo = 1018 OR movimientos.tipo = 1019 OR movimientos.tipo = 1011 OR movimientos.tipo = 1012 OR movimientos.tipo = 1020 OR movimientos.tipo = 1021 OR movimientos.tipo = 1022 OR movimientos.tipo = 1026 OR movimientos.tipo = 1027 OR movimientos.tipo = 1028 OR movimientos.tipo = 1025)" +
+				" \nAND movimientos.estadoDeRegistro = 1");
 			if (rst.next()) {
 				monto = rst.getDouble(1);
 			}
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
-				" participantes.estadoDeRegistro = 1 AND" +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos \nWHERE" +
+				" participantes.estadoDeRegistro = 1 \nAND" +
 				" participantes.idGrupo = " + idGrupo +
-				" AND participantes.idParticipante = cuentas.idParticipante" +
-				" AND cuentas.idCuenta = movimientos.idCuenta" +
-				" AND (cuentas.estatus = '1' OR cuentas.estatus = '2')" +
-				" AND cuentas.estadoDeRegistro = 1" +
-				" AND (movimientos.tipo = 1007 OR movimientos.tipo = 1008 OR movimientos.tipo = 1009 OR movimientos.tipo = 1016 OR movimientos.tipo = 1017 OR movimientos.tipo = 1023 OR movimientos.tipo = 1024 OR movimientos.tipo = 1030 OR movimientos.tipo = 1031 OR movimientos.tipo = 1032 OR movimientos.tipo = 1034 OR movimientos.tipo=1029"
+				" \nAND participantes.idParticipante = cuentas.idParticipante" +
+				" \nAND cuentas.idCuenta = movimientos.idCuenta" +
+				" \nAND (cuentas.estatus = '1' OR cuentas.estatus = '2')" +
+				" \nAND cuentas.estadoDeRegistro = 1" +
+				" \nAND (movimientos.tipo = 1007 OR movimientos.tipo = 1008 OR movimientos.tipo = 1009 OR movimientos.tipo = 1016 OR movimientos.tipo = 1017 OR movimientos.tipo = 1023 OR movimientos.tipo = 1024 OR movimientos.tipo = 1030 OR movimientos.tipo = 1031 OR movimientos.tipo = 1032 OR movimientos.tipo = 1034 OR movimientos.tipo=1029"
                                 + " OR movimientos.tipo = 1035 OR movimientos.tipo = 1036 OR movimientos.tipo = 1037 OR movimientos.tipo = 1038 OR movimientos.tipo = 1039 OR movimientos.tipo = 1040 OR movimientos.tipo = 1041 OR movimientos.tipo = 1042 "
 				+ " OR movimientos.tipo = 1043 OR movimientos.tipo = 1044 OR movimientos.tipo = 1045 OR movimientos.tipo = 1046) " +
-				" AND movimientos.estadoDeRegistro = 1");
+				" \nAND movimientos.estadoDeRegistro = 1");
 
 			if (rst.next()) {
 				monto -= rst.getDouble(1);
@@ -5710,15 +5710,15 @@ public class MbdMovimientos extends Mbd {
 			//Para contar a los liquidados en Mov. en Transito
 
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
-				" participantes.estadoDeRegistro = 1 AND" +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos \nWHERE" +
+				" participantes.estadoDeRegistro = 1 \nAND" +
 				" participantes.idGrupo = " + idGrupo +
-				" AND participantes.idParticipante = cuentas.idParticipante" +
-				" AND cuentas.idCuenta = movimientos.idCuenta" +
-				" AND (cuentas.estatus='3' OR cuentas.estatus>300)" +
-				" AND cuentas.estadoDeRegistro = 1" +
-				" AND (movimientos.tipo = 1011 OR movimientos.tipo = 1012)" +
-				" AND movimientos.estadoDeRegistro = 1");
+				" \nAND participantes.idParticipante = cuentas.idParticipante" +
+				" \nAND cuentas.idCuenta = movimientos.idCuenta" +
+				" \nAND (cuentas.estatus='3' OR cuentas.estatus>300)" +
+				" \nAND cuentas.estadoDeRegistro = 1" +
+				" \nAND (movimientos.tipo = 1011 OR movimientos.tipo = 1012)" +
+				" \nAND movimientos.estadoDeRegistro = 1");
 
 			if (rst.next()) {
 				monto += rst.getDouble(1);
@@ -5742,7 +5742,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -5755,7 +5755,7 @@ public class MbdMovimientos extends Mbd {
 				monto = rst.getDouble(1);
 			}
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE" +
 				" participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -5789,14 +5789,14 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
 			stmt = conn.createStatement();
-			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
 				" AND cuentas.idCuenta = movimientos.idCuenta" +
 
                                 " AND cuentas.idCuenta NOT IN( " +
-                 " SELECT /*+ USE_NL(MOVIMIENTOS,PARTICIPANTES,CUENTAS) */ cuentas.idCuenta FROM participantes,cuentas,movimientos WHERE " +
+                 " SELECT /*+ USE_NL(MOVIMIENTOS,PARTICIPANTES,CUENTAS) */ cuentas.idCuenta \nFROM participantes,cuentas,movimientos WHERE " +
                  " participantes.idGrupo = " + idGrupo +
                  " AND participantes.estadoderegistro = 1 " +
                  " AND participantes.idParticipante = cuentas.idParticipante " +
@@ -5817,14 +5817,14 @@ public class MbdMovimientos extends Mbd {
 			if (rst.next()) {
 				monto = rst.getDouble(1);
 			}
-			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
+			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE" +
 				" participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
 				" AND cuentas.idCuenta = movimientos.idCuenta" +
 
                                                               " AND cuentas.idCuenta NOT IN( " +
-                 " SELECT /*+ USE_NL(MOVIMIENTOS,PARTICIPANTES,CUENTAS) */ cuentas.idCuenta FROM participantes,cuentas,movimientos WHERE " +
+                 " SELECT /*+ USE_NL(MOVIMIENTOS,PARTICIPANTES,CUENTAS) */ cuentas.idCuenta \nFROM participantes,cuentas,movimientos WHERE " +
                  " participantes.idGrupo = " + idGrupo +
                  " AND participantes.estadoderegistro = 1 " +
                  " AND participantes.idParticipante = cuentas.idParticipante " +
@@ -5868,7 +5868,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 			getConexion();
 			stmt = conn.createStatement();
-			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
                                 " AND participantes.passwordOriginal LIKE '" + patronClasificacion + "%' " +
@@ -5876,7 +5876,7 @@ public class MbdMovimientos extends Mbd {
 				" AND cuentas.idCuenta = movimientos.idCuenta" +
 
                                 " AND cuentas.idCuenta NOT IN( " +
-                 " SELECT /*+ USE_NL(MOVIMIENTOS,PARTICIPANTES,CUENTAS) */ cuentas.idCuenta FROM participantes,cuentas,movimientos WHERE " +
+                 " SELECT /*+ USE_NL(MOVIMIENTOS,PARTICIPANTES,CUENTAS) */ cuentas.idCuenta \nFROM participantes,cuentas,movimientos WHERE " +
                  " participantes.idGrupo = " + idGrupo +
                  " AND participantes.estadoderegistro = 1 " +
                  " AND participantes.passwordOriginal LIKE '" + patronClasificacion + "%' " +
@@ -5898,7 +5898,7 @@ public class MbdMovimientos extends Mbd {
 			if (rst.next()) {
 				monto = rst.getDouble(1);
 			}
-			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
+			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE" +
 				" participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
                                 " AND participantes.passwordOriginal LIKE '" + patronClasificacion + "%' " +
@@ -5906,7 +5906,7 @@ public class MbdMovimientos extends Mbd {
 				" AND cuentas.idCuenta = movimientos.idCuenta" +
 
                                                               " AND cuentas.idCuenta NOT IN( " +
-                 " SELECT /*+ USE_NL(MOVIMIENTOS,PARTICIPANTES,CUENTAS) */ cuentas.idCuenta FROM participantes,cuentas,movimientos WHERE " +
+                 " SELECT /*+ USE_NL(MOVIMIENTOS,PARTICIPANTES,CUENTAS) */ cuentas.idCuenta \nFROM participantes,cuentas,movimientos WHERE " +
                  " participantes.idGrupo = " + idGrupo +
                  " AND participantes.passwordOriginal LIKE '" + patronClasificacion + "%' " +
                  " AND participantes.estadoderegistro = 1 " +
@@ -5952,7 +5952,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
                                 " AND participantes.passwordOriginal LIKE '" + segmentacion + "%' "+
@@ -5966,7 +5966,7 @@ public class MbdMovimientos extends Mbd {
 				monto = rst.getDouble(1);
 			}
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE" +
 				" participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
                                 " AND participantes.passwordOriginal LIKE '" + segmentacion + "%' "+
@@ -5986,7 +5986,7 @@ public class MbdMovimientos extends Mbd {
 			//Para contar a los liquidados en Mov. en Transito
 
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE" +
 				" participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
                                 " AND participantes.passwordOriginal LIKE '" + segmentacion + "%' "+
@@ -6020,7 +6020,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -6036,7 +6036,7 @@ public class MbdMovimientos extends Mbd {
 
 
             rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -6053,7 +6053,7 @@ public class MbdMovimientos extends Mbd {
 			//Para contar a los liquidados en Mov. en Transito
 
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE" +
 				" participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -6083,7 +6083,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -6100,7 +6100,7 @@ public class MbdMovimientos extends Mbd {
 
 
             rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -6118,7 +6118,7 @@ public class MbdMovimientos extends Mbd {
 			//Para contar a los liquidados en Mov. en Transito
 
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE" +
 				" participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -6149,7 +6149,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -6167,7 +6167,7 @@ public class MbdMovimientos extends Mbd {
 
 
             rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE " +
 				"participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -6186,7 +6186,7 @@ public class MbdMovimientos extends Mbd {
 			//Para contar a los liquidados en Mov. en Transito
 
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE" +
 				" participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -6220,7 +6220,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 		getConexion();
 
-                    ps = conn.prepareStatement("SELECT SUM(m.monto),tipo FROM cuentas c "
+                    ps = conn.prepareStatement("SELECT SUM(m.monto),tipo \nFROM cuentas c "
                             + "JOIN participantes p ON p.idParticipante=c.idParticipante "
                             + "JOIN movimientos m ON m.idCuenta=c.idCuenta "
                             + "WHERE p.estadoDeRegistro = 1 AND "
@@ -6236,7 +6236,7 @@ public class MbdMovimientos extends Mbd {
 		double saldo = 0.0, saldoAcumulado = 0.0,saldoTemp = 0.0, saldoAportaciones = 0.0, saldoAcumuladoAportaciones = 0.0,saldoSoloAportaciones=0.0, saldoAcumuladoSoloAportaciones=0.0,saldoSinPrestamo=0.0;
 
 		    stmt = conn.createStatement();
-                    rst2 = stmt.executeQuery("SELECT c.idCuenta FROM participantes p "
+                    rst2 = stmt.executeQuery("SELECT c.idCuenta \nFROM participantes p "
                             + "JOIN cuentas c ON p.idParticipante=c.idParticipante "
                             + "WHERE c.estadoDeRegistro = 1 AND "
                             + "c.plan='" + plan + "' AND "
@@ -6548,7 +6548,7 @@ public class MbdMovimientos extends Mbd {
 
         try{
             getConexion();
-            ps = conn.prepareStatement("SELECT SUM(m.monto),tipo FROM cuentas c "
+            ps = conn.prepareStatement("SELECT SUM(m.monto),tipo \nFROM cuentas c "
                     + "JOIN participantes p ON p.idParticipante=c.idParticipante "
                     + "JOIN movimientos m ON m.idCuenta=c.idCuenta "
                     + "WHERE p.estadoDeRegistro = 1 AND "
@@ -6565,7 +6565,7 @@ public class MbdMovimientos extends Mbd {
             double saldoTemporal = 0;
 
             stmt = conn.createStatement();
-            rst2 = stmt.executeQuery("SELECT c.idCuenta FROM participantes p "
+            rst2 = stmt.executeQuery("SELECT c.idCuenta \nFROM participantes p "
                     + "JOIN cuentas c ON p.idParticipante=c.idParticipante "
                     + "WHERE c.estadoDeRegistro = 1 AND "
                     + "c.plan='" + plan + "' AND "
@@ -6700,7 +6700,7 @@ public class MbdMovimientos extends Mbd {
 
 		try {
 			getConexion();
-			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 									   "participantes.estadoDeRegistro = 1 AND " +
 									   "participantes.idParticipante=cuentas.idParticipante AND " +
 									   "(cuentas.estatus='1' OR cuentas.estatus='0' OR cuentas.estatus='312') AND " +
@@ -6719,7 +6719,7 @@ public class MbdMovimientos extends Mbd {
 
 
 			stmt = conn.createStatement();
-			rst2 = stmt.executeQuery("SELECT cuentas.idCuenta FROM participantes,cuentas WHERE " +
+			rst2 = stmt.executeQuery("SELECT cuentas.idCuenta \nFROM participantes,cuentas WHERE " +
 									 "cuentas.estadoDeRegistro = 1 AND " +
 									 "cuentas.plan='" + plan + "' AND " +
 									 "participantes.idGrupo='" + idGrupo + "' AND " +
@@ -6761,7 +6761,7 @@ public class MbdMovimientos extends Mbd {
 		try {
 
 			getConexion();
-			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),tipo FROM cuentas,participantes,movimientos WHERE " +
+			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),tipo \nFROM cuentas,participantes,movimientos WHERE " +
 									   "participantes.estadoDeRegistro = 1 AND " +
 									   "participantes.idParticipante=cuentas.idParticipante AND " +
 									   "(cuentas.estatus=1 OR cuentas.estatus=0 OR cuentas.estatus=312) AND " +
@@ -6778,7 +6778,7 @@ public class MbdMovimientos extends Mbd {
 
 
 			stmt = conn.createStatement();
-			rst2 = stmt.executeQuery("SELECT cuentas.idCuenta FROM participantes,cuentas WHERE " +
+			rst2 = stmt.executeQuery("SELECT cuentas.idCuenta \nFROM participantes,cuentas WHERE " +
 									 "cuentas.estadoDeRegistro = 1 AND " +
 									 "cuentas.plan='" + plan + "' AND " +
 									 "participantes.idGrupo='" + idGrupo + "' AND " +
@@ -6938,13 +6938,13 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ MAX(movimientos.fecha) FROM participantes,cuentas,movimientos WHERE " +
-				"participantes.estadoDeRegistro = 1 AND " +
-				"participantes.idParticipante=cuentas.idParticipante AND " +
-				"participantes.idGrupo=" + idGrupo + " AND " +
-				"cuentas.plan=" + plan + " AND " +
-				"cuentas.estadoDeRegistro = 1 AND " +
-				"cuentas.idCuenta=movimientos.idCuenta AND " +
+				"SELECT /*+ INDEX(movimientos ind01_movimientos)*/ MAX(movimientos.fecha) \nFROM participantes,cuentas,movimientos \nWHERE " +
+				"participantes.estadoDeRegistro = 1 \nAND " +
+				"participantes.idParticipante=cuentas.idParticipante \nAND " +
+				"participantes.idGrupo=" + idGrupo + " \nAND " +
+				//"cuentas.plan=" + plan + " \nAND " +
+				"cuentas.estadoDeRegistro = 1 \nAND " +
+				"cuentas.idCuenta=movimientos.idCuenta \nAND " +
 				"movimientos.estadoDeRegistro = 1");
 
 			if (rst.next()) {
@@ -6968,7 +6968,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT MAX(movimientos.fecha) FROM movimientos WHERE " +
+				"SELECT MAX(movimientos.fecha) \nFROM movimientos \nWHERE " +
 				"movimientos.estadoDeRegistro = 1");
 			if (rst.next()) {
 				fechaUltimaOperacion = rst.getLong(1);
@@ -6990,9 +6990,9 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT MAX(movimientos.fecha) FROM movimientos WHERE " +
+				"SELECT MAX(movimientos.fecha) \nFROM movimientos \nWHERE " +
 				" idCuenta = " + idCuenta +
-				" AND estadoDeRegistro = 1 ");
+				" \nAND estadoDeRegistro = 1 ");
 			if (rst.next()) {
 				fechaUltimaOperacion = rst.getLong(1);
 			}
@@ -7013,7 +7013,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 			rst = stmt.executeQuery(
-				"SELECT monto FROM movimientos WHERE " +
+				"SELECT monto \nFROM movimientos WHERE " +
 				" idCuenta = " + idCuenta +
                                 " AND tipo = " + tipo +
 				" AND estadoDeRegistro = 1 " +
@@ -7217,7 +7217,7 @@ public class MbdMovimientos extends Mbd {
 		Vector resultados = new Vector();
 		try {
 			getConexion();
-			ps = conn.prepareStatement("SELECT IDPARTICIPANTE, CANTIDADDEPOSITADA, BANCO, TIPODEPOSITO, FECHADEPOSITO, FECHAOPERACION, NOMBRECAJON, STATUS FROM DEPOSITOSEXTRAORDINARIOS WHERE estadoDeRegistro = 1");
+			ps = conn.prepareStatement("SELECT IDPARTICIPANTE, CANTIDADDEPOSITADA, BANCO, TIPODEPOSITO, FECHADEPOSITO, FECHAOPERACION, NOMBRECAJON, STATUS \nFROM DEPOSITOSEXTRAORDINARIOS WHERE estadoDeRegistro = 1");
 			rst = ps.executeQuery();
 			while (rst.next()) {
 				ObjDepositosExtraordinarios objDepositosExtraordinarios = new
@@ -7249,7 +7249,7 @@ public class MbdMovimientos extends Mbd {
 		Vector resultados = new Vector();
 		try {
 			getConexion();
-			ps = conn.prepareStatement("SELECT IDPARTICIPANTE, CANTIDADDEPOSITADA, BANCO, TIPODEPOSITO, FECHADEPOSITO, FECHAOPERACION, NOMBRECAJON, STATUS FROM DEPOSITOSEXTRAORDINARIOS where STATUS=2 AND estadoDeRegistro = 1");
+			ps = conn.prepareStatement("SELECT IDPARTICIPANTE, CANTIDADDEPOSITADA, BANCO, TIPODEPOSITO, FECHADEPOSITO, FECHAOPERACION, NOMBRECAJON, STATUS \nFROM DEPOSITOSEXTRAORDINARIOS where STATUS=2 AND estadoDeRegistro = 1");
 			rst = ps.executeQuery();
 			while (rst.next()) {
 				ObjDepositosExtraordinarios objDepositosExtraordinarios = new
@@ -7283,7 +7283,7 @@ public class MbdMovimientos extends Mbd {
 		{
 				getConexion();
 				stmt = conn.createStatement();
-				String query = "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE" +
+				String query = "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE" +
 				" participantes.estadoDeRegistro = 1 AND" +
 				" participantes.idGrupo = " + idGrupo +
 				" AND participantes.idParticipante = cuentas.idParticipante" +
@@ -7321,7 +7321,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 
-			String query = "SELECT * FROM participantes WHERE estadoDeRegistro = 1 AND idgrupo=" + idGrupo;
+			String query = "SELECT * \nFROM participantes WHERE estadoDeRegistro = 1 AND idgrupo=" + idGrupo;
 
 			rst = stmt.executeQuery(query);
 
@@ -7361,7 +7361,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 
-			String query = "SELECT * FROM movimientos WHERE estadoDeRegistro = 1 AND tipo=" + tipoMovimiento + " OR tipo="+ tipoMovimiento2;
+			String query = "SELECT * \nFROM movimientos WHERE estadoDeRegistro = 1 AND tipo=" + tipoMovimiento + " OR tipo="+ tipoMovimiento2;
 
 			rst = stmt.executeQuery(query);
 
@@ -7394,7 +7394,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 
-			String query = "SELECT UNIQUE participantes.* FROM cuentas,participantes,movimientos WHERE "+
+			String query = "SELECT UNIQUE participantes.* \nFROM cuentas,participantes,movimientos WHERE "+
 						   "participantes.estadoDeRegistro = 1 AND " +
 						   "participantes.idParticipante=cuentas.idParticipante AND " +
 						   "participantes.idGrupo="+ idGrupo +" AND " +
@@ -7546,7 +7546,7 @@ public class MbdMovimientos extends Mbd {
 	try{
             getConexion();
             stmt = conn.createStatement();
-            String query = "SELECT count(*) FROM movimientos WHERE estadoDeRegistro = 1 AND tipo=" + tipoMovimiento + " AND idCuenta = " + idCuenta + " AND monto > 0" ;
+            String query = "SELECT count(*) \nFROM movimientos WHERE estadoDeRegistro = 1 AND tipo=" + tipoMovimiento + " AND idCuenta = " + idCuenta + " AND monto > 0" ;
 
             rst = stmt.executeQuery(query);
 
@@ -7570,7 +7570,7 @@ public class MbdMovimientos extends Mbd {
 	try{
             getConexion();
             stmt = conn.createStatement();
-            String query = "SELECT count(*) AS cantidad,tipo FROM movimientos WHERE idCuenta = " + idCuenta + " AND monto > 0 " +
+            String query = "SELECT count(*) AS cantidad,tipo \nFROM movimientos WHERE idCuenta = " + idCuenta + " AND monto > 0 " +
                            " AND fecha >= " + sis.neg.HerramientasFecha.obtenInicioDia(fecha1) + " AND fecha <= " + sis.neg.HerramientasFecha.obtenInicioDia(fecha2) +
                            " GROUP BY tipo" ;
 
@@ -7690,7 +7690,7 @@ public class MbdMovimientos extends Mbd {
 			getConexion();
 			stmt = conn.createStatement();
 //TODO checar el tipo 1001-->1003
-			String query = "SELECT sum(monto) FROM movimientos WHERE estadoDeRegistro = 1 AND tipo=" + tipoMovimiento + " AND idCuenta = " + Long.parseLong(idCuentaBeneficiario);
+			String query = "SELECT sum(monto) \nFROM movimientos WHERE estadoDeRegistro = 1 AND tipo=" + tipoMovimiento + " AND idCuenta = " + Long.parseLong(idCuentaBeneficiario);
 
 			rst = stmt.executeQuery(query);
 
@@ -7718,7 +7718,7 @@ public class MbdMovimientos extends Mbd {
 			stmt = conn.createStatement();
 
 			//Obtiene los movimientos origen para una cuenta en particular
-			ps = conn.prepareStatement("SELECT movimientos.fecha, movimientos.monto, movimientos.saldo FROM MOVIMIENTOS WHERE movimientos.estadoDeRegistro=1 AND movimientos.idCuenta=? AND movimientos.tipo=? order by movimientos.fecha");
+			ps = conn.prepareStatement("SELECT movimientos.fecha, movimientos.monto, movimientos.saldo \nFROM MOVIMIENTOS WHERE movimientos.estadoDeRegistro=1 AND movimientos.idCuenta=? AND movimientos.tipo=? order by movimientos.fecha");
 			ps.setInt(1, idCuenta);
 			ps.setInt(2, tipoMovimientoOrigen);
 			rst = ps.executeQuery();
@@ -7733,7 +7733,7 @@ public class MbdMovimientos extends Mbd {
 
 			// Para cada elemento del vector verifica que los movimientos destino tengan valor para actualizar o insertar en cada caso
 			for(int i=0;i<vec.size();i++){
-				ps = conn.prepareStatement("SELECT * FROM MOVIMIENTOS WHERE movimientos.estadoDeRegistro=1 AND movimientos.idCuenta=? AND movimientos.tipo=? and movimientos.fecha=?");
+				ps = conn.prepareStatement("SELECT * \nFROM MOVIMIENTOS WHERE movimientos.estadoDeRegistro=1 AND movimientos.idCuenta=? AND movimientos.tipo=? and movimientos.fecha=?");
 
 				double[] arr = (double[])(vec.elementAt(i));
 				ps.setInt(1, idCuenta);
@@ -7778,14 +7778,14 @@ public class MbdMovimientos extends Mbd {
 			stmt = conn.createStatement();
 
 			//Obtiene los movimientos origen para una cuenta en particular
-			ps = conn.prepareStatement("SELECT sum(movimientos.monto) FROM MOVIMIENTOS WHERE movimientos.estadoDeRegistro=1 AND movimientos.idCuenta=? AND movimientos.tipo=?");
+			ps = conn.prepareStatement("SELECT sum(movimientos.monto) \nFROM MOVIMIENTOS WHERE movimientos.estadoDeRegistro=1 AND movimientos.idCuenta=? AND movimientos.tipo=?");
 			ps.setInt(1, idCuenta);
 			ps.setInt(2, tipoMovimientoOrigen);
 			rst = ps.executeQuery();
 			if (rst.next()) {
 				saldoATransferir= rst.getDouble(1);
 			}
-			ps = conn.prepareStatement("SELECT * FROM MOVIMIENTOS WHERE movimientos.estadoDeRegistro=1 AND movimientos.idCuenta=? AND movimientos.tipo=? and movimientos.fecha=?");
+			ps = conn.prepareStatement("SELECT * \nFROM MOVIMIENTOS WHERE movimientos.estadoDeRegistro=1 AND movimientos.idCuenta=? AND movimientos.tipo=? and movimientos.fecha=?");
 			ps.setInt(1, idCuenta);
 			ps.setInt(2, tipoMovimientoDestino);
 			ps.setLong(3, fecha);
@@ -7809,9 +7809,9 @@ public class MbdMovimientos extends Mbd {
 				ps.executeUpdate();
 			}
 			// Borra los elementos originales
-//			stmt.executeUpdate("DELETE FROM movimientos where movimientos.idCuenta="+idCuenta+" AND movimientos.tipo="+tipoMovimientoOrigen);
+//			stmt.executeUpdate("DELETE \nFROM movimientos where movimientos.idCuenta="+idCuenta+" AND movimientos.tipo="+tipoMovimientoOrigen);
 			// Coloca una cantidad negativa con el mismo saldo que se transfirio pero con signo negativo para no alterar nada
-			ps = conn.prepareStatement("SELECT * FROM MOVIMIENTOS WHERE movimientos.estadoDeRegistro=1 AND movimientos.idCuenta=? AND movimientos.tipo=? and movimientos.fecha=?");
+			ps = conn.prepareStatement("SELECT * \nFROM MOVIMIENTOS WHERE movimientos.estadoDeRegistro=1 AND movimientos.idCuenta=? AND movimientos.tipo=? and movimientos.fecha=?");
 			ps.setInt(1, idCuenta);
 			ps.setInt(2, tipoMovimientoOrigen);
 			ps.setLong(3, fecha);
@@ -7911,7 +7911,7 @@ public class MbdMovimientos extends Mbd {
 			  int idCuentaOrigen = new sis.ejb.AccesoEJB().inicializaEjbCuentas().obtieneIdCuenta(idParticipanteOrigen, plan);
 			  int idCuentaDestino = new sis.ejb.AccesoEJB().inicializaEjbCuentas().obtieneIdCuenta(idParticipanteDestino, plan);
 
-			  String consultaSaldoRetiro = "SELECT sum (monto) FROM movimientos WHERE idcuenta=? AND tipo=? AND estadoDeRegistro = 1";
+			  String consultaSaldoRetiro = "SELECT sum (monto) \nFROM movimientos WHERE idcuenta=? AND tipo=? AND estadoDeRegistro = 1";
 
 			  PreparedStatement psSaldoRetiro = conn.prepareStatement(consultaSaldoRetiro);
 			  psSaldoRetiro.setInt(1, idCuentaOrigen);
@@ -7969,7 +7969,7 @@ public class MbdMovimientos extends Mbd {
 			  int idCuenta = new sis.ejb.AccesoEJB().inicializaEjbCuentas().obtieneIdCuenta(idParticipanteOrigen, plan);
 			  participantesActivos = new AccesoEJB().inicializaEjbParticipantes().traerListaParticipantesActivos(idGrupo,plan);
 
-			  String consultaSaldoRetiro = "SELECT sum (monto) FROM movimientos WHERE idcuenta=? AND tipo=? AND estadoDeRegistro = 1";
+			  String consultaSaldoRetiro = "SELECT sum (monto) \nFROM movimientos WHERE idcuenta=? AND tipo=? AND estadoDeRegistro = 1";
 
 			  PreparedStatement psSaldoRetiro = conn.prepareStatement(consultaSaldoRetiro);
 			  psSaldoRetiro.setInt(1, idCuenta);
@@ -8056,7 +8056,7 @@ public class MbdMovimientos extends Mbd {
 			  String consultaMovimientos = "INSERT INTO movimientos (fecha, idCuenta, tipo, monto, saldo,estadoDeRegistro,fechaAplicacion) VALUES (?,?,?,?,?,1,?)";
 			  String consultaCuentaEmpresa = "INSERT INTO cuentaEmpresa (idGrupo, fecha, tipo, monto, descripcion,estadoDeRegistro) VALUES(?,?,?,?,?,1)";
 
-			  String consultaSaldoRetiro = "SELECT sum (monto) FROM movimientos WHERE idcuenta=? AND tipo=? AND estadoDeRegistro=1";
+			  String consultaSaldoRetiro = "SELECT sum (monto) \nFROM movimientos WHERE idcuenta=? AND tipo=? AND estadoDeRegistro=1";
 
 			  PreparedStatement psSaldoRetiro = conn.prepareStatement(consultaSaldoRetiro);
 			  psSaldoRetiro.setInt(1, idCuenta);
@@ -8112,7 +8112,7 @@ public class MbdMovimientos extends Mbd {
 
 			  int idCuenta = new sis.ejb.AccesoEJB().inicializaEjbCuentas().obtieneIdCuenta(idParticipanteDestino, plan);
 
-			  String consultaSaldoRetiro = "select /*+ INDEX(movimientos ind01_movimientos)*/ sum (movimientos.monto) FROM participantes, movimientos, cuentas WHERE participantes.idgrupo=? AND "+
+			  String consultaSaldoRetiro = "select /*+ INDEX(movimientos ind01_movimientos)*/ sum (movimientos.monto) \nFROM participantes, movimientos, cuentas WHERE participantes.idgrupo=? AND "+
 										   " participantes.estadoDeRegistro = 1 AND " +
 										   " cuentas.estadoDeRegistro = 1 AND " +
 										   " movimientos.estadoDeRegistro = 1 AND " +
@@ -8186,7 +8186,7 @@ public class MbdMovimientos extends Mbd {
 		  {
 			  getConexion();
 
-			  String consultaSaldoRetiro = "select /*+ INDEX(movimientos ind01_movimientos)*/ sum (movimientos.monto) FROM participantes, movimientos, cuentas WHERE participantes.idgrupo=? AND "+
+			  String consultaSaldoRetiro = "select /*+ INDEX(movimientos ind01_movimientos)*/ sum (movimientos.monto) \nFROM participantes, movimientos, cuentas WHERE participantes.idgrupo=? AND "+
 										   "cuentas.idparticipante=participantes.idparticipante AND movimientos.idcuenta=cuentas.idcuenta AND " +
 										   " participantes.estadoDeRegistro = 1 AND " +
 										   " cuentas.estadoDeRegistro = 1 AND " +
@@ -8252,7 +8252,7 @@ public class MbdMovimientos extends Mbd {
 		  {
 			  getConexion();
 
-			  String consultaSaldoRetiro = "select /*+ INDEX(movimientos ind01_movimientos)*/ sum (movimientos.monto) FROM participantes, movimientos, cuentas WHERE participantes.idgrupo=? AND "+
+			  String consultaSaldoRetiro = "select /*+ INDEX(movimientos ind01_movimientos)*/ sum (movimientos.monto) \nFROM participantes, movimientos, cuentas WHERE participantes.idgrupo=? AND "+
 										   "cuentas.idparticipante=participantes.idparticipante AND movimientos.idcuenta=cuentas.idcuenta AND " +
 										   " participantes.estadoDeRegistro = 1 AND " +
 										   " cuentas.estadoDeRegistro = 1 AND " +
@@ -8343,7 +8343,7 @@ public class MbdMovimientos extends Mbd {
 
               //System.out.println("participantesActivos: " + participantesActivos.size());
 
-			  String consultaSaldoRetiro = "SELECT sum (monto) FROM cuentaEmpresa WHERE idGrupo=? AND tipo=? AND estadoDeRegistro = 1";
+			  String consultaSaldoRetiro = "SELECT sum (monto) \nFROM cuentaEmpresa WHERE idGrupo=? AND tipo=? AND estadoDeRegistro = 1";
 
 			  PreparedStatement psSaldoRetiro = conn.prepareStatement(consultaSaldoRetiro);
 			  psSaldoRetiro.setInt(1, idGrupo);
@@ -8412,7 +8412,7 @@ public class MbdMovimientos extends Mbd {
 		  {
 			  getConexion();
 
-			  String consultaSaldoRetiro = "SELECT sum (monto) FROM cuentaEmpresa WHERE idGrupo=? AND tipo=? AND estadoDeRegistro = 1";
+			  String consultaSaldoRetiro = "SELECT sum (monto) \nFROM cuentaEmpresa WHERE idGrupo=? AND tipo=? AND estadoDeRegistro = 1";
 
 			  PreparedStatement psSaldoRetiro = conn.prepareStatement(consultaSaldoRetiro);
 			  psSaldoRetiro.setInt(1, idGrupo);
@@ -8471,7 +8471,7 @@ public class MbdMovimientos extends Mbd {
 		  {
 			  getConexion();
 
-			  String consultaSaldoRetiro = "SELECT sum (monto) FROM cuentaEmpresa WHERE idGrupo=? AND tipo=? AND estadoDeRegistro = 1";
+			  String consultaSaldoRetiro = "SELECT sum (monto) \nFROM cuentaEmpresa WHERE idGrupo=? AND tipo=? AND estadoDeRegistro = 1";
 
 			  PreparedStatement psSaldoRetiro = conn.prepareStatement(consultaSaldoRetiro);
 			  psSaldoRetiro.setInt(1, idGrupo);
@@ -8545,7 +8545,7 @@ public class MbdMovimientos extends Mbd {
 	try {
 			getConexion();
 			stmt = conn.createStatement();
-			rst = stmt.executeQuery("SELECT DISTINCT movimientos.tipo FROM participantes,cuentas,movimientos " +
+			rst = stmt.executeQuery("SELECT DISTINCT movimientos.tipo \nFROM participantes,cuentas,movimientos " +
 									"WHERE participantes.idgrupo = " + idGrupo +
 									" AND participantes.estadoderegistro = 1 " +
 									" AND participantes.idparticipante = cuentas.idparticipante " +
@@ -8576,7 +8576,7 @@ public int obtenCantidadDeVecesOcurridoMovimiento(int idCuenta, int tipoMovimien
 		getConexion();
 		stmt = conn.createStatement();
 
-		String query = "SELECT count(*) FROM movimientos WHERE estadoDeRegistro = 1 AND tipo=" + tipoMovimiento + " AND idCuenta = " + idCuenta + " AND monto > 0 AND fecha >= " + fechaInicio + " AND fecha <= " + fechaFinal;
+		String query = "SELECT count(*) \nFROM movimientos WHERE estadoDeRegistro = 1 AND tipo=" + tipoMovimiento + " AND idCuenta = " + idCuenta + " AND monto > 0 AND fecha >= " + fechaInicio + " AND fecha <= " + fechaFinal;
 
 		rst = stmt.executeQuery(query);
 
@@ -8637,7 +8637,7 @@ public int traerNumeroDePaginasDepositosExtraordinarios(int tamanioDePagina, int
 	try {
 		getConexion();
 		stmt = conn.createStatement();
-		String query = "SELECT COUNT(*) FROM participantes,cuentas,movimientos WHERE participantes.estadoDeRegistro = 1 AND participantes.idGrupo = " + idGrupo + "AND participantes.idParticipante = cuentas.idParticipante AND cuentas.estadoDeRegistro = 1 AND cuentas.plan = '" + plan + "' AND movimientos.tipo = 1026 AND movimientos.idcuenta = cuentas.idcuenta AND movimientos.estadoderegistro = 1";
+		String query = "SELECT COUNT(*) \nFROM participantes,cuentas,movimientos WHERE participantes.estadoDeRegistro = 1 AND participantes.idGrupo = " + idGrupo + "AND participantes.idParticipante = cuentas.idParticipante AND cuentas.estadoDeRegistro = 1 AND cuentas.plan = '" + plan + "' AND movimientos.tipo = 1026 AND movimientos.idcuenta = cuentas.idcuenta AND movimientos.estadoderegistro = 1";
 
 			rst = stmt.executeQuery(query);
 			if (rst.next()) {
@@ -8670,9 +8670,9 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 			stmt = conn.createStatement();
 
 			ObjListaParticipantes objListaParticipantes = null;
-			String query = "SELECT * FROM( SELECT idParticipante, nombreParticipante, claveParticipante, idStatus, idCuenta, estatus, rownum rn"+
-					" FROM(SELECT participantes.idParticipante, participantes.nombreParticipante, participantes.claveParticipante, participantes.idStatus, cuentas.idCuenta, cuentas.estatus"+
-					" FROM participantes,cuentas WHERE participantes.estadoDeRegistro = 1 AND participantes.idGrupo = " + idGrupo +
+			String query = "SELECT * \nFROM( SELECT idParticipante, nombreParticipante, claveParticipante, idStatus, idCuenta, estatus, rownum rn"+
+					" \nFROM(SELECT participantes.idParticipante, participantes.nombreParticipante, participantes.claveParticipante, participantes.idStatus, cuentas.idCuenta, cuentas.estatus"+
+					" \nFROM participantes,cuentas WHERE participantes.estadoDeRegistro = 1 AND participantes.idGrupo = " + idGrupo +
 					" AND participantes.idParticipante = cuentas.idParticipante AND cuentas.plan = "+ plan + " AND cuentas.estadoDeRegistro = 1 ORDER BY participantes." + orden + "))";
 
 
@@ -8794,7 +8794,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
 		Hashtable resultado = new Hashtable();
 		try {
-			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ movimientos.idcuenta, SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ movimientos.idcuenta, SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 									" participantes.estadoDeRegistro = 1 AND " +
 									" participantes.idgrupo = " + idGrupo + " AND " +
 									" participantes.idParticipante=cuentas.idParticipante AND " +
@@ -8822,7 +8822,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
 		double resultado = 0;
 		try {
-			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM cuentas,participantes,movimientos WHERE " +
+			rst = stmt.executeQuery("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM cuentas,participantes,movimientos WHERE " +
 									" participantes.estadoDeRegistro = 1 AND " +
 									" participantes.idParticipante = " + idParticipante + " AND " +
 									" participantes.idParticipante=cuentas.idParticipante AND " +
@@ -8864,7 +8864,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
         try {
             query = "SELECT cuentas.idCuenta, participantes.nombreParticipante, participantes.claveParticipante, SUM (movimientos.monto) " +
-                    "FROM participantes,cuentas,movimientos WHERE " +
+                    "\nFROM participantes,cuentas,movimientos WHERE " +
                     "participantes.idGrupo ='" + idGrupo + "'" +
                     " AND participantes.estadoDeRegistro = 1 " +
                     " AND participantes.idParticipante = cuentas.idParticipante" +
@@ -8898,7 +8898,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
                 double totalFila = 0;
                 for (int j = 0; j < tiposMovimiento.length; j++) {
                     query = "SELECT sum(movimientos.monto)  " +
-                            "FROM cuentas,movimientos WHERE " +
+                            "\nFROM cuentas,movimientos WHERE " +
                             " cuentas.plan = '" + plan + "'" +
                             " AND cuentas.estadoDeRegistro = 1 " +
                             " AND cuentas.idCuenta = movimientos.idCuenta" +
@@ -8954,7 +8954,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
         try {
             query = "SELECT cuentas.idCuenta, participantes.nombreParticipante, participantes.claveParticipante " +
-                    "FROM participantes,cuentas WHERE" +
+                    "\nFROM participantes,cuentas WHERE" +
                     " participantes.idGrupo ='" + idGrupo + "'" +
                     " AND cuentas.estadoDeRegistro = 1 " +
                     " AND participantes.idParticipante = cuentas.idParticipante" +
@@ -8973,7 +8973,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
             double totalFila = 0;
             for (int j = 0; j < tiposMovimiento.length; j++) {
                 query = "SELECT sum(movimientos.monto)  " +
-                        "FROM cuentas,movimientos WHERE " +
+                        "\nFROM cuentas,movimientos WHERE " +
                         " cuentas.plan = '" + plan + "'" +
                         " AND cuentas.estadoDeRegistro = 1 " +
                         " AND cuentas.idCuenta = movimientos.idCuenta" +
@@ -9276,7 +9276,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 	try{
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT DISTINCT movimientos.fecha FROM participantes,cuentas,movimientos " +
+            rst = stmt.executeQuery("SELECT DISTINCT movimientos.fecha \nFROM participantes,cuentas,movimientos " +
 				    " WHERE participantes.idgrupo = " + idGrupo +
 				    " AND participantes.estadoderegistro = 1 " +
                                     " AND participantes.idparticipante = cuentas.idparticipante " +
@@ -9294,7 +9294,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
             Iterator it = fechasDiferentes.entrySet().iterator();
             while (it.hasNext()) {
                 Map.Entry e = (Map.Entry)it.next();
-                rst = stmt.executeQuery("SELECT SUM(monto),tipo FROM participantes,cuentas,movimientos " +
+                rst = stmt.executeQuery("SELECT SUM(monto),tipo \nFROM participantes,cuentas,movimientos " +
 				    " WHERE participantes.idgrupo = " + idGrupo +
 				    " AND participantes.estadoderegistro = 1 " +
                                     " AND participantes.idparticipante = cuentas.idparticipante " +
@@ -9348,7 +9348,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 				DatComisiones datComisiones = (DatComisiones)elementoComisionesTemp.elementAt(i);
 
 				if(numeroEmpleado.equals("idParticipante")){
-					consultaSQL = "SELECT cuentas.idCuenta FROM participantes,cuentas" +
+					consultaSQL = "SELECT cuentas.idCuenta \nFROM participantes,cuentas" +
 								  " WHERE participantes.estadoDeRegistro = 1" +
 								  " AND participantes.idParticipante = '" + datComisiones.getIdParticipante() + "'" +
 								  " AND participantes.idGrupo = " + idGrupo +
@@ -9358,7 +9358,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 								  " AND cuentas.estadoDeRegistro = 1" +
 								  " AND cuentas.plan = '" + plan + "'";
 				}else{
-					consultaSQL = "SELECT cuentas.idCuenta FROM participantes,cuentas" +
+					consultaSQL = "SELECT cuentas.idCuenta \nFROM participantes,cuentas" +
 								  " WHERE participantes.estadoDeRegistro = 1" +
 								  " AND participantes.claveParticipante = '" + datComisiones.getIdParticipante() + "'" +
 								  " AND participantes.idGrupo = " + idGrupo +
@@ -9443,7 +9443,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
            // String consulta =
 
-            ps = conn.prepareStatement("SELECT movimientos.monto,movimientos.tipo,movimientos.fecha FROM participantes,cuentas, movimientos " +
+            ps = conn.prepareStatement("SELECT movimientos.monto,movimientos.tipo,movimientos.fecha \nFROM participantes,cuentas, movimientos " +
                                        " WHERE participantes.idParticipante = ? AND " +
                                        " participantes.idGrupo = ? AND " +
                                        " participantes.estadoDeRegistro = 1 AND " +
@@ -9587,7 +9587,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
             long inicioFechaNueva = HerramientasFecha.obtenInicioDia(fechaNueva);
             long finFechaNueva = HerramientasFecha.obtenInicioDia(fechaNueva);
             
-           String consulta = "SELECT movimientos.monto FROM participantes,cuentas,movimientos WHERE " +
+           String consulta = "SELECT movimientos.monto \nFROM participantes,cuentas,movimientos WHERE " +
                             " participantes.idParticipante = " + idParticipante + " AND " +
                             " participantes.idGrupo = " + idGrupo + " AND " +
                             " participantes.estadoDeRegistro = 1 AND " +
@@ -9606,7 +9606,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
                 fechas.add(""+fechaNueva);
             }
 
-           consulta = "SELECT movimientos.* FROM participantes,cuentas,movimientos WHERE " +
+           consulta = "SELECT movimientos.* \nFROM participantes,cuentas,movimientos WHERE " +
                             " participantes.idParticipante = " + idParticipante + " AND " +
                             " participantes.idGrupo = " + idGrupo + " AND " +
                             " participantes.estadoDeRegistro = 1 AND " +
@@ -9697,7 +9697,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
                 }
 
 
-          String consulta = "SELECT movimientos.* FROM movimientos WHERE " +
+          String consulta = "SELECT movimientos.* \nFROM movimientos WHERE " +
                             " movimientos.idCuenta = " + objPrepago.getIdCuenta() + " AND " +
                             " movimientos.estadoDeRegistro = 1 AND " +
                             " movimientos.monto <> 0 AND " +
@@ -9753,7 +9753,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
        }
 //System.out.print("inicioTemp: " + inicioTemp);
-        String consulta = "SELECT movimientos.* FROM participantes,cuentas, movimientos WHERE " +
+        String consulta = "SELECT movimientos.* \nFROM participantes,cuentas, movimientos WHERE " +
                           " participantes.idGrupo = " + idGrupo +
                           " AND participantes.estadoDeRegistro = 1 " +
                           " AND participantes.idParticipante = cuentas.idParticipante " +
@@ -9807,7 +9807,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
             //Consulta para obtener los historicos a respaldar
             rst = stmt.executeQuery("" +
-                    "SELECT m.fecha,m.idCuenta,m.monto,m.saldo FROM participantes p, cuentas c, movimientos m WHERE " +
+                    "SELECT m.fecha,m.idCuenta,m.monto,m.saldo \nFROM participantes p, cuentas c, movimientos m WHERE " +
                     " p.idGrupo = " + idGrupo +
                     " AND p.estadoDeRegistro = 1 " +
                     " AND p.idParticipante = c.idParticipante " +
@@ -9860,7 +9860,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
         try{
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT SUM(movimientos.monto) monto FROM participantes,cuentas,movimientos " +
+            rst = stmt.executeQuery("SELECT SUM(movimientos.monto) monto \nFROM participantes,cuentas,movimientos " +
                     " WHERE participantes.idGrupo = " + idGrupo +
                     " AND participantes.idParticipante = " + idParticipante +
                     " AND participantes.estadoDeRegistro = 1 " +
@@ -9892,7 +9892,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
         try{
             getConexion();
             stmt = conn.createStatement();
-            ps = conn.prepareStatement("SELECT sum(movimientos.monto) monto FROM participantes,cuentas,movimientos WHERE " +
+            ps = conn.prepareStatement("SELECT sum(movimientos.monto) monto \nFROM participantes,cuentas,movimientos WHERE " +
                     " participantes.idParticipante = ? AND " +
                     " participantes.idGrupo = ? AND " +
                     " participantes.estadoDeRegistro = 1 AND " +
@@ -9903,7 +9903,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
                     " movimientos.tipo = 1008 AND " +
                     " movimientos.fecha >= ? AND movimientos.fecha <= ?");
             
-            rst = stmt.executeQuery("SELECT DISTINCT(fecha) FROM participantes,cuentas,movimientos " +
+            rst = stmt.executeQuery("SELECT DISTINCT(fecha) \nFROM participantes,cuentas,movimientos " +
                     " WHERE participantes.idGrupo = " + idGrupo +
                     " AND participantes.idParticipante = " + idParticipante +
                     " AND participantes.estadoDeRegistro = 1 " +
@@ -9950,7 +9950,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
         try{
             getConexion();
             stmt = conn.createStatement();
-            ps = conn.prepareStatement("SELECT sum(movimientos.monto) monto FROM participantes,cuentas,movimientos WHERE " +
+            ps = conn.prepareStatement("SELECT sum(movimientos.monto) monto \nFROM participantes,cuentas,movimientos WHERE " +
                     " participantes.idGrupo = ? AND " +
                     " participantes.estadoDeRegistro = 1 AND " +
                     " participantes.idParticipante = cuentas.idParticipante AND " +
@@ -9986,7 +9986,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
             stmt = conn.createStatement();
 
             if(estatus == 4){//Se obtienen los historicos
-                    ps = conn.prepareStatement("SELECT sum(movimientos.monto) monto FROM participantes,cuentas,movimientos WHERE " +
+                    ps = conn.prepareStatement("SELECT sum(movimientos.monto) monto \nFROM participantes,cuentas,movimientos WHERE " +
                     " participantes.idGrupo = ? AND " +
                     " participantes.estadoDeRegistro = 1 AND " +
                     " participantes.idParticipante = cuentas.idParticipante AND " +
@@ -10003,7 +10003,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
                         resultado = rst.getDouble("monto");
                     }
             }else if(estatus == 1){
-                ps = conn.prepareStatement("SELECT sum(movimientos.monto) monto FROM participantes,cuentas,movimientos WHERE " +
+                ps = conn.prepareStatement("SELECT sum(movimientos.monto) monto \nFROM participantes,cuentas,movimientos WHERE " +
                     " participantes.idGrupo = ? AND " +
                     " participantes.estadoDeRegistro = 1 AND " +
                     " participantes.idParticipante = cuentas.idParticipante AND " +
@@ -10012,7 +10012,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
                     " movimientos.estadoDeRegistro = 1 AND " +
                     " movimientos.tipo = 1008 AND " +
                     " movimientos.fecha >= ? AND movimientos.fecha <= ? AND " +
-                    " movimientos.idCuenta IN(SELECT DISTINCT(movimientos.idCuenta) FROM participantes,cuentas,movimientos WHERE " +
+                    " movimientos.idCuenta IN(SELECT DISTINCT(movimientos.idCuenta) \nFROM participantes,cuentas,movimientos WHERE " +
                     " participantes.idGrupo = ? AND " +
                     " participantes.estadoDeRegistro = 1 AND " +
                     " participantes.idParticipante = cuentas.idParticipante AND " +
@@ -10049,7 +10049,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
             getConexion();
             stmt = conn.createStatement();
 
-            String consulta = "SELECT movimientos.fecha FROM participantes,cuentas, movimientos WHERE " +
+            String consulta = "SELECT movimientos.fecha \nFROM participantes,cuentas, movimientos WHERE " +
                     " participantes.idGrupo = " + idGrupo +
                     " AND participantes.estadoDeRegistro = 1 " +
                     " AND participantes.idParticipante = " + idParticipante +
@@ -10081,7 +10081,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
             getConexion();
             stmt = conn.createStatement();
 
-            String consulta = "SELECT movimientos.fecha FROM participantes,cuentas, movimientos WHERE " +
+            String consulta = "SELECT movimientos.fecha \nFROM participantes,cuentas, movimientos WHERE " +
                     " participantes.idGrupo = " + idGrupo +
                     " AND participantes.estadoDeRegistro = 1 " +
                     " AND participantes.idParticipante = " + idParticipante +
@@ -10113,7 +10113,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
             getConexion();
             stmt = conn.createStatement();
 
-            String consulta = "SELECT movimientos.fecha FROM participantes,cuentas, movimientos WHERE " +
+            String consulta = "SELECT movimientos.fecha \nFROM participantes,cuentas, movimientos WHERE " +
                     " participantes.idGrupo = " + idGrupo +
                     " AND participantes.estadoDeRegistro = 1 " +
                     " AND participantes.idParticipante = " + idParticipante +
@@ -10145,7 +10145,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 		try {
 		getConexion();
 
-			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),tipo FROM cuentas,participantes,movimientos WHERE " +
+			ps = conn.prepareStatement("SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto),tipo \nFROM cuentas,participantes,movimientos WHERE " +
 									   "participantes.estadoDeRegistro = 1 AND " +
 									   "participantes.idParticipante=cuentas.idParticipante AND " +
 									   "(cuentas.estatus=1 OR cuentas.estatus=0 OR cuentas.estatus=312) AND " +
@@ -10161,7 +10161,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 		double saldo = 0.0, saldoAcumulado = 0.0, saldoAportaciones = 0.0, saldoAcumuladoAportaciones = 0.0,saldoSoloAportaciones=0.0, saldoAcumuladoSoloAportaciones=0.0,saldoSinPrestamo=0.0;
 
 			stmt = conn.createStatement();
-			rst2 = stmt.executeQuery("SELECT cuentas.idCuenta FROM participantes,cuentas WHERE " +
+			rst2 = stmt.executeQuery("SELECT cuentas.idCuenta \nFROM participantes,cuentas WHERE " +
 									 "cuentas.estadoDeRegistro = 1 AND " +
 									 "cuentas.plan='" + plan + "' AND " +
 									 "participantes.idGrupo='" + idGrupo + "' AND " +
@@ -10271,7 +10271,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT movimientos.fecha FROM movimientos WHERE "
+            rst = stmt.executeQuery("SELECT movimientos.fecha \nFROM movimientos WHERE "
                     + " movimientos.idCuenta = " + idCuenta
                     + " AND movimientos.saldo = " + idPrestamo 
                     + " AND movimientos.tipo = 1007" // 1007 = Préstamo
@@ -10302,7 +10302,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT movimientos.monto FROM movimientos WHERE "
+            rst = stmt.executeQuery("SELECT movimientos.monto \nFROM movimientos WHERE "
                     + " movimientos.idCuenta = " + idCuenta
                     + " AND movimientos.saldo = " + idPrestamo 
                     + " AND movimientos.tipo = 1007" // 1007 = Préstamo
@@ -10333,7 +10333,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT SUM(movimientos.monto) FROM movimientos WHERE "
+            rst = stmt.executeQuery("SELECT SUM(movimientos.monto) \nFROM movimientos WHERE "
                     + " movimientos.idCuenta = " + idCuenta
                     + " AND movimientos.saldo = " + idPrestamo 
                     + " AND movimientos.tipo = 1008" // 1008 = Interés de Préstamo
@@ -10363,7 +10363,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 		ObjParticipante objParticipante = null;
 		try {
 			rst = stmt.executeQuery("SELECT p.idGrupo,p.idParticipante,p.claveParticipante,p.nombreParticipante,p.rfc,p.loginParticipante,p.passwordParticipante,p.fechaDeIngreso,p.idStatus,p.salarioBruto,p.salarioNeto,p.passwordOriginal,p.clabe,p.spei, c.idCuenta " +
-									"FROM participantes p, cuentas c WHERE p.estadoDeRegistro = 1 AND p.idParticipante = " + idParticipante + " AND c.idParticipante=p.idParticipante");///*Cesar 270607*/
+									"\nFROM participantes p, cuentas c WHERE p.estadoDeRegistro = 1 AND p.idParticipante = " + idParticipante + " AND c.idParticipante=p.idParticipante");///*Cesar 270607*/
 			if (rst.next()) {
 				objParticipante = new ObjParticipante();
 				objParticipante.setIdGrupo(rst.getInt(1));
@@ -10399,7 +10399,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
         {
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT * FROM movimientos WHERE "
+            rst = stmt.executeQuery("SELECT * \nFROM movimientos WHERE "
                     + " idCuenta = " + idCuenta
                     + " AND saldo = " + idPrestamo 
                     + " AND estadoDeRegistro = 1"
@@ -10441,7 +10441,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
         {
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT sum(m.monto) AS monto FROM movimientos m, participantes p, cuentas c WHERE "
+            rst = stmt.executeQuery("SELECT sum(m.monto) AS monto \nFROM movimientos m, participantes p, cuentas c WHERE "
                     + " p.idGrupo = " + idGrupo
                     + " AND p.idParticipante = " + idParticipante 
                     + " AND p.estadoDeRegistro = 1 AND p.idParticipante = c.idParticipante AND c.estadoDeRegistro = 1"
@@ -10471,7 +10471,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT m.* FROM movimientosDispersion m, cuentas c, participantes p " +
+            rst = stmt.executeQuery("SELECT m.* \nFROM movimientosDispersion m, cuentas c, participantes p " +
                             "WHERE p.idparticipante="+idParticipante+" AND p.idparticipante=c.idparticipante " +
                             "AND c.idcuenta=m.idcuenta AND m.saldo=11 AND m.estadoDeRegistro=1 " +
                             "AND m.fecha>="+HerramientasFecha.obtenInicioDia(hoy)+" AND m.fecha<="+HerramientasFecha.obtenFinDia(hoy)); 
@@ -10502,7 +10502,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT m.* FROM movimientosDispersion m, cuentas c, participantes p " +
+            rst = stmt.executeQuery("SELECT m.* \nFROM movimientosDispersion m, cuentas c, participantes p " +
                             "WHERE p.idparticipante="+idParticipante+" AND p.idparticipante=c.idparticipante " +
                             "AND c.idcuenta=m.idcuenta AND m.saldo=10 AND m.estadoDeRegistro=1 "); 
                             //saldo=10 debido a que es el tipo de liquidación que se dio de alta en la dispersión
@@ -10533,7 +10533,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
             getConexion();
             stmt = conn.createStatement();
-            rst = stmt.executeQuery("SELECT count(m.idCuenta) AS PAGOS, m.saldo AS IDPRESTAMO FROM participantes p, cuentas c, movimientos m WHERE " +
+            rst = stmt.executeQuery("SELECT count(m.idCuenta) AS PAGOS, m.saldo AS IDPRESTAMO \nFROM participantes p, cuentas c, movimientos m WHERE " +
                                     " p.idgrupo = " + idGrupo +
                                     " AND p.estadoderegistro = 1 AND p.idparticipante = c.idparticipante AND " +
                                     " c.estadoderegistro = 1 AND c.plan = " + plan +
@@ -10564,8 +10564,8 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
             stmt = conn.createStatement();
 
             ArrayList grupos = new ArrayList();
-            rst = stmt.executeQuery("SELECT DISTINCT(grupos.idGrupo) FROM grupos,permisosGrupos,usuarios WHERE " +
-                                        "                        grupos.idgrupo IN(SELECT DISTINCT(parametroscomerciales.idGrupo) FROM grupos,parametroscomerciales,permisosGrupos WHERE " +
+            rst = stmt.executeQuery("SELECT DISTINCT(grupos.idGrupo) \nFROM grupos,permisosGrupos,usuarios WHERE " +
+                                        "                        grupos.idgrupo IN(SELECT DISTINCT(parametroscomerciales.idGrupo) \nFROM grupos,parametroscomerciales,permisosGrupos WHERE " +
                                         "                        parametroscomerciales.idtipoparametrocomercial = 163 AND " +
                                         "                        parametroscomerciales.estadoDeRegistro = 1 AND " +
                                         "                        parametroscomerciales.valor = 'No' AND " +
@@ -10590,7 +10590,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
                 double monto = 0;
                 String idGrupo = (String) grupos.get(i);
                 rst = stmt.executeQuery(
-                        "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE "
+                        "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE "
                         + "participantes.estadoDeRegistro = 1 AND"
                         + " participantes.idGrupo = " + idGrupo
                         + " AND participantes.idParticipante = cuentas.idParticipante"
@@ -10603,7 +10603,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
                     monto = rst.getDouble(1);
                 }
                 rst = stmt.executeQuery(
-                        "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE"
+                        "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE"
                         + " participantes.estadoDeRegistro = 1 AND"
                         + " participantes.idGrupo = " + idGrupo
                         + " AND participantes.idParticipante = cuentas.idParticipante"
@@ -10621,7 +10621,7 @@ public Vector traerTodosParticipantesGrupoPaginado(int idGrupo, String plan, Str
 
                 //Para contar a los liquidados en Mov. en Transito
                 rst = stmt.executeQuery(
-                        "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) FROM participantes,cuentas,movimientos WHERE"
+                        "SELECT /*+ INDEX(movimientos ind01_movimientos)*/ SUM(movimientos.monto) \nFROM participantes,cuentas,movimientos WHERE"
                         + " participantes.estadoDeRegistro = 1 AND"
                         + " participantes.idGrupo = " + idGrupo
                         + " AND participantes.idParticipante = cuentas.idParticipante"

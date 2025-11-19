@@ -115,6 +115,12 @@ String genera_HTML_TD(String valor,int rowspan){
 
 	String valoresReporte = (String)parametros.get("11");
 	while(valoresReporte.length()<=sis.neg.NegConstantes.COLUMNAS_REPORTE) valoresReporte+="0";
+                // Hecho por Ariel
+        valoresReporte = "1111111111011111011111111111111111111100111111111111110000111";
+        valoresReporte = "1111111111011111011111111111111111111100111111111111110000111111";
+        valoresReporte = "1111111111011111011111111111111111111100111111111111110000111";
+        valoresReporte = "111111111111110111111111111111110001100111111000000000000000000";
+
 	long fechaSeleccionada=0;
 
     String ifparticipante=(String)request.getParameter("esParticipante");
@@ -188,7 +194,9 @@ String genera_HTML_TD(String valor,int rowspan){
 		} else if(est==313){
 			estatus = "Baja Obligatoria";
 		}
-		int numeroMeses = HerramientasFecha.calculaNumeroMeses(fechaInicioFondoDate,new Date(fechaSeleccionada));
+		System.out.println("fecha seleccionada -- "+new Date(fechaSeleccionada));
+                 fechaSeleccionada = new Date().getTime();
+                int numeroMeses = HerramientasFecha.calculaNumeroMeses(fechaInicioFondoDate,new Date(fechaSeleccionada));
 
 		Vector periodos = new Vector();
                 Vector periodos2 = new Vector();

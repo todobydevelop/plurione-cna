@@ -1,7 +1,7 @@
 <html>
 <link rel="stylesheet" href="general.css">
 <head>
-<title>Sistema</title>
+<title>Sistema Grande</title>
 </head>
 <body bgcolor="#FFFFFF">
 
@@ -11,7 +11,7 @@
 		<CENTER>
 			<TABLE>
 				<TR>
-					<TD><IMG SRC="logo.jpg" border="0"></TD>
+					<TD><IMG SRC="<%= request.getContextPath() %>/logo.jpg" border="0"></TD>
 				</TR>
 				<TR>
 					<TD>&nbsp;</TD>
@@ -19,13 +19,13 @@
 			</TABLE>
 			<TABLE>
 				<TR>
-					<TD><A HREF="operacion/entradaUsuario.jsp"></A> <A HREF="clientes/entradaUsuario.jsp"><IMG SRC="boton2.jpg" WIDTH="235" HEIGHT="24" BORDER="0" ALT=""></A> <A HREF="participantes/index.jsp"><IMG SRC="boton3.jpg" WIDTH="235" HEIGHT="24" BORDER="0" ALT=""></A></TD>
+					<TD><A HREF="operacion/entradaUsuario.jsp"></A> <A HREF="clientes/entradaUsuario.jsp"><IMG SRC="<%= request.getContextPath() %>/boton2.jpg" WIDTH="235" HEIGHT="24" BORDER="0" ALT=""></A> <A HREF="participantes/index.jsp"><IMG SRC="<%= request.getContextPath() %>/boton3.jpg" WIDTH="235" HEIGHT="24" BORDER="0" ALT=""></A></TD>
 				</TR>
 				<TR>
 					<TD>&nbsp;</TD>
 				</TR>
 				<TR>
-					<TD><CENTER><A HREF="operacion/entradaUsuario.jsp"><IMG SRC="boton5.jpg" WIDTH="235" HEIGHT="24" BORDER="0" ALT=""></A></CENTER></TD>
+					<TD><CENTER><A HREF="operacion/entradaUsuario.jsp"><IMG SRC="<%= request.getContextPath() %>/boton5.jpg" WIDTH="235" HEIGHT="24" BORDER="0" ALT=""></A></CENTER></TD>
 				</TR>
 				<TR>
 					<TD>&nbsp;</TD>

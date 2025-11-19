@@ -7,8 +7,9 @@ if(objUsuario != null){
 	ObjGrupo objGrupo = new sis.ejb.AccesoEJB().inicializaEjbGrupos().buscaGrupo(idGrupo);
 	session.setAttribute("ObjGrupo", objGrupo);
         session.removeAttribute("reporteDeRendimientos");
-
+        System.out.println("selecccionando ini");
         new sis.neg.NegDatosDeEncabezadoMenuAdministrador().actualizaDatos(objGrupo,1, plan, objUsuario, session);
+        System.out.println("selecccionando fin");
 %>
 <jsp:forward page="../operacion/entrada.jsp?ran=<%=java.lang.Math.random()%>" ></jsp:forward>
 <%}else{

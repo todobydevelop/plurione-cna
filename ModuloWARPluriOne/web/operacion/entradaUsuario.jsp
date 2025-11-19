@@ -50,14 +50,14 @@ input[type="text"],input[type="password"]{height:45px;width:100%;padding:10px;ba
   <meta http-equiv="Content-Language" content="es-MX" />
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 
-  <meta name="title" content="MONEX Grupo Financiero" /> 
-  <meta name="author" content="MONEX Grupo Financiero" />
-  <meta name="copyright" content="MONEX Grupo Financiero" />
+  <meta name="title" content="Corporativo de Negocios y Administracion" /> 
+  <meta name="author" content="Corporativo de Negocios y Administracion" />
+  <meta name="copyright" content="Corporativo de Negocios y Administracion" />
   <meta name="Language" content="Spanish" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="robots" content="all | index | follow" />
 
-  <title>MONEX Grupo Financiero - Servicios y Productos Financieros</title>
+  <title>Corporativo de Negocios y Administracion - Servicios y Productos Financieros</title>
   
  
 

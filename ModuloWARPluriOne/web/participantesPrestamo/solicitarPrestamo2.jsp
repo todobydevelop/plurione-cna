@@ -3,7 +3,7 @@
 <%@page import="sis.ejb.EjbPrestamosRemote"%>
 <%@page import="sis.ejb.EjbInteresesRemote"%>
 <%@page import="sis.ejb.EjbMovimientosRemote"%>
-<%@ page contentType="text/html" language="java" import="sis.obj.*,sis.mbd.*,java.util.*,java.text.*,sis.neg.*" session="true"%>
+<%@ page contentType="text/html" language="java" import="sis.obj.*,sis.mbd.*,java.util.*,java.text.*,java.math.*,sis.neg.*" session="true"%>
 <SCRIPT LANGUAGE='JavaScript' type="">
 <!--
 var InternetExplorer = navigator.appName.indexOf("Microsoft") != -1;

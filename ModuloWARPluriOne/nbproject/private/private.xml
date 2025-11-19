@@ -36,5 +36,22 @@
         <group name="Monex">
             <file>file:/C:/Users/Cesar/Documents/NetBeansProjects/PluriOne/Monex/trunk/ModuloWARPluriOne/web/operacionReportes/pagDatosParticipantesIndividual.jsp</file>
         </group>
+        <group name="MonexLocal">
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/participantesReportes/pagResumenEstadoDeCuentaFASource.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/participantesReportes/pagReporteFiniquitoSource.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/src/java/sis/neg/NegInformacionMail.java</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/operacionReportes/resumenEstadoDeCuentaEmpresaFA.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/participantes/entrada.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/clientesReportes/pagResumenEstadoDeCuentaFA.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/participantes/menu.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/chat.html</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/participantes/accesar.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/participantesReportes/pagReporteFiniquito.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/participantesReportes/pagResumenEstadoDeCuentaFA.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/operacionCambios/definirNivelClasificacionConfirmado.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/participantes/index.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/web/participantesReportes/pagReporteDeMovimientosFA.jsp</file>
+            <file>file:/D:/OneDrive1/OneDrive/Mis%20Archivos/Escritorio/PluriOne%202024/2023%20PluriOne/Nuevas%20Instalaciones%20BD/InstallMonex/Pry/pluriOneMx8/ModuloWARPluriOne/src/java/sis/neg/NegGrupos.java</file>
+        </group>
     </open-files>
 </project-private>

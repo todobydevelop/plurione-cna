@@ -2465,7 +2465,7 @@ public class MbdGrupos extends Mbd {
 
         ObjGrupo objGrupo = this.buscaGrupo(idGrupo);
         objUsuario.setNombre("Usuario de " + objGrupo.getNombre());
-        objUsuario.setDireccionCorreo("sincorreo@monex.com.mx");
+        objUsuario.setDireccionCorreo("sincorreo@corporativo-ag.com.mx");
         objUsuario.setTelefono("55");
         objUsuario.setTipo(NegConstantes.TIPO_USUARIO_SEGMENTACION_REGION);
 

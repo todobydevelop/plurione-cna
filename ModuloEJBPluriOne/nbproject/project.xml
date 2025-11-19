@@ -5,7 +5,6 @@
         <data xmlns="http://www.netbeans.org/ns/j2ee-ejbjarproject/3">
             <name>ModuloEJBPluriOne</name>
             <minimum-ant-version>1.6.5</minimum-ant-version>
-            <explicit-platform explicit-source-supported="true"/>
             <included-library dirs="200">file.reference.serverclasses.jar</included-library>
             <included-library dirs="200">file.reference.log4j-1.2.8.jar</included-library>
             <source-roots>

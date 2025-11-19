@@ -17,7 +17,7 @@
 <%} else {%>
 <html>
     <head>
-        <title>MONEX Grupo Financiero - Servicios y Productos Financieros</title>
+        <title>Corporativo de Negocios y Administracion - Servicios y Productos Financieros</title>
         <link rel="stylesheet" href="../general.css">
         <style type="text/css">
             .fondo{

@@ -182,6 +182,7 @@ descripXMLExcel += "<!--[if gte mso 9]>"+
 
     String valoresReporte  = (String)parametros.get("11");
 	while(valoresReporte.length()<=sis.neg.NegConstantes.COLUMNAS_REPORTE) valoresReporte+="0";
+        valoresReporte = "11111111111111111111111111111111111111111111111111111111111111111";
 	String movimientosExistentes = "";
     int numeroFilas = 0;
 
@@ -328,6 +329,217 @@ if(objParticipante != null)
                 <TR><%lineasBrake++;%>
 					<TD COLSPAN="5" class="texto">&nbsp;</TD>
 				</TR>
+                                
+                                
+                                <% // ESTILO DE NÚMEROS CORREGIDO
+                   // Esta sección reemplaza el bucle for(int i=0; i<numeroFilas; i++) del Archivo 1 original
+                   // para el caso NO FONAC.
+                   // Asegúrate que las variables 'osmfa', 'df', 'parametros', 'parametrosEtiquetas', 'plan', y 'valoresReporte'
+                   // estén disponibles y correctamente inicializadas ANTES de este bloque.
+                   // 'osmfa' es el ObjSaldosMovimientosFA del participante actual.
+                
+                    String ap1_ind="Aportaci&oacute;n Empresa";
+                    String ap2_ind="Aportaci&oacute;n Empleado";
+                    String ap3_ind="Aportaci&oacute;n Voluntaria";
+                    String tipoArchivoAportacion_ind = (String)parametros.get("59");
+
+                    if((((String) plan).equals("3") && tipoArchivoAportacion_ind.equals("3")) || (((String) plan).equals("4"))){
+                        if (parametrosEtiquetas != null) { 
+                            String etq1001 = (String)parametrosEtiquetas.get("1001");
+                            String etq1002 = (String)parametrosEtiquetas.get("1002");
+                            String etq1003 = (String)parametrosEtiquetas.get("1003");
+                            if (etq1001 != null) ap1_ind=ap1_ind.replaceAll("Empresa",etq1001);
+                            if (etq1002 != null) ap2_ind=ap2_ind.replaceAll("Empleado",etq1002);
+                            if (etq1003 != null) ap3_ind=ap3_ind.replaceAll("Voluntaria",etq1003);
+                        }
+                    }
+                %>
+                <% if(valoresReporte.charAt(0)=='1'){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto"><b><%=ap1_ind%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.apoEmpresa)%></TD> 
+                    <TD class="texto">&nbsp;</TD>
+                    <% if(valoresReporte.charAt(8)=='1'){ %>
+                    <TD class="texto"><b>Pr&eacute;stamos:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.prestamo)%></TD> 
+                    <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                </TR>
+                <% } %>
+                <% if(valoresReporte.charAt(1)=='1'){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto"><b>Inter&eacute;s <%=ap1_ind%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.intApoEmpresa)%></TD> 
+                    <TD class="texto">&nbsp;</TD>
+                    <% if(valoresReporte.charAt(9)=='1'){ %>
+                    <TD class="texto"><b>Inter&eacute;s s/Pr&eacute;stamos:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.intPrestamo)%></TD> 
+                    <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                </TR>
+                <% } %>
+                <% if(valoresReporte.charAt(2)=='1'){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto"><b><%=ap2_ind%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.apoEmpleado)%></TD> 
+                    <TD class="texto">&nbsp;</TD>
+                    <% if(valoresReporte.charAt(10)=='1'){ %>
+                    <TD class="texto"><b>Comisi&oacute;n:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.comision)%></TD> 
+                    <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                </TR>
+                <% } %>
+                <% if(valoresReporte.charAt(3)=='1'){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto"><b>Inter&eacute;s <%=ap2_ind%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.intApoEmpleado)%></TD> 
+                    <TD class="texto">&nbsp;</TD>
+                     <% if(valoresReporte.charAt(13)=='1'){ %>
+                    <TD class="texto"><b>Recup. Pr&eacute;stamo:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.getSaldoPrepago())%></TD> 
+                    <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                </TR>
+                <% } %>
+                <% if(valoresReporte.charAt(4)=='1'){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto"><b><%=ap3_ind%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.apoVoluntaria)%></TD> 
+                    <TD class="texto">&nbsp;</TD>
+                    <% if(valoresReporte.charAt(21)=='1'){ %>
+                    <TD class="texto"><b>Int. Rec. x Pr&eacute;stamos:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.intRecibidosPorPrestamo)%></TD> 
+                    <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                </TR>
+                <% } %>
+                <% if(valoresReporte.charAt(5)=='1'){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto"><b>Inter&eacute;s <%=ap3_ind%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.intApoVoluntaria)%></TD> 
+                    <TD class="texto">&nbsp;</TD>
+                     <% if(valoresReporte.charAt(26)=='1'){ %>
+                    <TD class="texto"><b>Int. Rec. x Dif. Liq.:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.intRecPorDifLiquidacion)%></TD> 
+                     <% } else if (tipoArchivoAportacion_ind.equals("3") || tipoArchivoAportacion_ind.equals("6")) {
+                         if(valoresReporte.charAt(34)=='1'){ %>
+                    <TD class="texto"><b>Prima Seguro Vida:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.comisionSeguro)%></TD> 
+                        <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                     <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                </TR>
+                <% } %>
+                <% 
+                String etiqueta1026_ind = (parametrosEtiquetas != null && parametrosEtiquetas.get("1026") != null) ? (String)parametrosEtiquetas.get("1026") : "Extraordinaria";
+                if(tipoArchivoAportacion_ind.equals("3") || tipoArchivoAportacion_ind.equals("6")){
+                %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto"><b>Aport. <%=etiqueta1026_ind%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.aportacionExtraordinaria)%></TD> 
+                    <TD class="texto">&nbsp;</TD>
+                    <% if(valoresReporte.charAt(25)=='1'){ %>
+                    <TD class="texto"><b>Total Pr&eacute;stamos:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.getSaldoPrestamos())%></TD> 
+                    <% } else { 
+                         String etiquetaComDepExtra_ind = "Com. Dep. " + etiqueta1026_ind; 
+                    %>
+                    <TD class="texto"><b><%=etiquetaComDepExtra_ind%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.comisionDepositosExtr)%></TD> 
+                    <% } %>
+                </TR>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto"><b>Int. Aport. <%=etiqueta1026_ind%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.intAportacionExtraordinaria)%></TD> 
+                    <TD class="texto">&nbsp;</TD>
+                    <% if(valoresReporte.charAt(16)=='1'){ %>
+                    <TD class="texto"><b>Retiros:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.getSaldoRetiro())%></TD> 
+                    <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                </TR>
+                <% } else { 
+                %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD>
+                    <TD class="texto">&nbsp;</TD>
+                    <% if(valoresReporte.charAt(25)=='1'){ %>
+                    <TD class="texto"><b>Total Pr&eacute;stamos:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.getSaldoPrestamos())%></TD> 
+                    <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                </TR>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD>
+                    <TD class="texto">&nbsp;</TD>
+                    <% if(valoresReporte.charAt(16)=='1'){ %>
+                    <TD class="texto"><b>Retiros:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.getSaldoRetiro())%></TD> 
+                    <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                </TR>
+                <% } %>
+
+                <% if(valoresReporte.charAt(39)=='1'){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD>
+                    <TD class="texto">&nbsp;</TD>
+                    <TD class="texto"><b>Comisiones x Retiros:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.comisionRetiro)%></TD> 
+                </TR>
+                <% } %>
+                <% if(valoresReporte.charAt(37)=='1' && parametros.get("206") != null){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD>
+                    <TD class="texto">&nbsp;</TD>
+                    <TD class="texto"><b><%=(String)parametros.get("206")%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.comisionAdministracion)%></TD> 
+                </TR>
+                <% } %>
+                 <% if(valoresReporte.charAt(54)=='1' && parametros.get("207") != null){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD>
+                    <TD class="texto">&nbsp;</TD>
+                    <TD class="texto"><b><%=(String)parametros.get("207")%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.comision2)%></TD> 
+                </TR>
+                <% } %>
+                 <% if(valoresReporte.charAt(55)=='1' && parametros.get("208") != null){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD>
+                    <TD class="texto">&nbsp;</TD>
+                    <TD class="texto"><b><%=(String)parametros.get("208")%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.comision3)%></TD> 
+                </TR>
+                <% } %>
+                 <% if(valoresReporte.charAt(56)=='1' && parametros.get("209") != null){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD>
+                    <TD class="texto">&nbsp;</TD>
+                    <TD class="texto"><b><%=(String)parametros.get("209")%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.comision4)%></TD> 
+                </TR>
+                <% } %>
+                 <% if(valoresReporte.charAt(57)=='1' && parametros.get("210") != null){ %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD>
+                    <TD class="texto">&nbsp;</TD>
+                    <TD class="texto"><b><%=(String)parametros.get("210")%>:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.comision5)%></TD> 
+                </TR>
+                <% } %>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD>
+                    <TD class="texto">&nbsp;</TD>
+                    <% if(valoresReporte.charAt(19)=='1'){ %>
+                    <TD class="texto"><b>Pago Excedido:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.pagoExcedido)%></TD> 
+                    <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                </TR>
+                <TR><%lineasBrake++;%>
+                    <TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD>
+                    <TD class="texto">&nbsp;</TD>
+                     <% if(valoresReporte.charAt(20)=='1'){ %>
+                    <TD class="texto"><b>Inter&eacute;s Pago Excedido:</b></TD>
+                    <TD class="texto" ALIGN="right"><%=df.format(osmfa.intPagoExcedido)%></TD> 
+                    <% } else { %><TD class="texto">&nbsp;</TD><TD class="texto" ALIGN="right">&nbsp;</TD><% } %>
+                </TR>
+                <TR><%lineasBrake++;%>
+                    <TD COLSPAN="5" class="texto" style="height:10px;">&nbsp;</TD>
+                </TR>
+                                
                 <TR><%lineasBrake++;%>
 					<TD COLSPAN="5" class="texto">&nbsp;</TD>
 				</TR>

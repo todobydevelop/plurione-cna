@@ -5,6 +5,7 @@
 %>
 <%@ include file="../operacion/menu.jsp" %>
 <%
+    long timeInit=System.currentTimeMillis();
 	if(objGrupo != null){
 		long hi=new Date().getTime();
 		String parametroMensajeMin=null;
@@ -180,6 +181,7 @@ if(mensaje == null)mensaje = "";
 	long hf=new Date().getTime();
 	sis.neg.NegBitacora.insertaBitacora(objUsuario.getIdUsuario(), 6, 1, objGrupo.getIdGrupo(),new Date().getTime(),montoEscrito,descripcion,-999,-999,plan);
         new sis.neg.NegDatosDeEncabezadoMenuAdministrador().actualizaDatos(objGrupo,1, plan, objUsuario, session);
+        System.out.println("Calculo de intereses terminado en:"+(System.currentTimeMillis()-timeInit)/1000+" seg");
 %>
 			<link href="../general.css" rel="stylesheet" type="text/css" />
 

@@ -1,96 +1,94 @@
 <%@page import="sis.neg.HerramientasFecha"%>
 <table  class="tabla_borde" width="100%" border="0" cellspacing="0">
 <%
-/*APORTACIONES*/
+// APORTACIONES
 if(valoresReporte.charAt(0)=='1') colSpanApo++;
 if(valoresReporte.charAt(2)=='1') colSpanApo++;
 if(valoresReporte.charAt(4)=='1') colSpanApo++;
-if(((tipoArchivoAportacion).equals("3") && valoresReporte.charAt(23)=='1')|((tipoArchivoAportacion).equals("6")&&valoresReporte.charAt(23)=='1')) colSpanApo++;
+if( (("3".equals(tipoArchivoAportacion) || "6".equals(tipoArchivoAportacion)) && valoresReporte.length() > 23 && valoresReporte.charAt(23)=='1') ) colSpanApo++;
 if(valoresReporte.charAt(6)=='1') colSpanApo++;
 
-/*INTERESES*/
-if(valoresReporte.charAt(1)=='1') colSpanInt++;
-if(valoresReporte.charAt(3)=='1') colSpanInt++;
-if(valoresReporte.charAt(5)=='1') colSpanInt++;
-if(((tipoArchivoAportacion).equals("3") && valoresReporte.charAt(24)=='1')|((tipoArchivoAportacion).equals("6")&&valoresReporte.charAt(24)=='1')) colSpanInt++;
-if(valoresReporte.charAt(7)=='1') colSpanInt++;
-if(valoresReporte.charAt(31)=='1') colSpanInt++;
-// para solectron
-int resultSolectron=nombreSolectron.indexOf("SOLECTRON");
-if(resultSolectron >= 0){ colSpanInt=1; isSolectron=true; }
+// INTERESES
+isSolectron = (nombreSolectron != null && nombreSolectron.indexOf("SOLECTRON") >= 0);
+if (isSolectron) {
+    colSpanInt = 1; // Columna "Total"
+    if (valoresReporte.length() > 31 && valoresReporte.charAt(31) == '1') { // Columna adicional "Total: P.A.L."
+        colSpanInt++;
+    }
+} else {
+    if(valoresReporte.charAt(1)=='1') colSpanInt++;
+    if(valoresReporte.charAt(3)=='1') colSpanInt++;
+    if(valoresReporte.charAt(5)=='1') colSpanInt++;
+    if( (("3".equals(tipoArchivoAportacion) || "6".equals(tipoArchivoAportacion)) && valoresReporte.length() > 24 && valoresReporte.charAt(24)=='1') ) colSpanInt++;
+    if(valoresReporte.charAt(7)=='1') colSpanInt++;
+    if(valoresReporte.length() > 31 && valoresReporte.charAt(31)=='1') colSpanInt++; // "Total: P.A.L." para no Solectron
+}
 
-/*TOTAL RECIBIDO*/
-if(valoresReporte.charAt(21)=='1') colSpanTotalRecibido++;//Intereses recibidos por prestamos
-if(valoresReporte.charAt(19)=='1') colSpanTotalRecibido++;
-if(valoresReporte.charAt(20)=='1') colSpanTotalRecibido++;
-if(valoresReporte.charAt(26)=='1') colSpanTotalRecibido++;
-if(valoresReporte.charAt(27)=='1') colSpanTotalRecibido++;
-if(valoresReporte.charAt(38)=='1') colSpanTotalRecibido++;//Premio al Ahorro
 
-/*PRESTAMOS*/
+// TOTAL RECIBIDO
+if(valoresReporte.length() > 21 && valoresReporte.charAt(21)=='1') colSpanTotalRecibido++;
+if(valoresReporte.length() > 19 && valoresReporte.charAt(19)=='1') colSpanTotalRecibido++;
+if(valoresReporte.length() > 20 && valoresReporte.charAt(20)=='1') colSpanTotalRecibido++;
+if(valoresReporte.length() > 26 && valoresReporte.charAt(26)=='1') colSpanTotalRecibido++;
+if(valoresReporte.length() > 38 && valoresReporte.charAt(38)=='1') colSpanTotalRecibido++;
+if(valoresReporte.length() > 27 && valoresReporte.charAt(27)=='1') colSpanTotalRecibido++;
+
+
+// PRESTAMOS (cálculo base)
 if(valoresReporte.charAt(8)=='1') colSpanPre++;
 if(valoresReporte.charAt(9)=='1') colSpanPre++;
-if(valoresReporte.charAt(10)=='1') colSpanPre++;
+if(valoresReporte.charAt(10)=='1') colSpanPre++; // Comisión de Préstamo (potencialmente se mueve)
 if(valoresReporte.charAt(11)=='1') colSpanPre++;
 if(valoresReporte.charAt(12)=='1') colSpanPre++;
 if(valoresReporte.charAt(13)=='1') colSpanPre++;
-if(valoresReporte.charAt(25)=='1') colSpanPre++;
+if(valoresReporte.length() > 25 && valoresReporte.charAt(25)=='1') colSpanPre++;
 
-/*PRIMA*/
-if(valoresReporte.charAt(34)=='1') colSpanPrimas++;
+// PRIMA
+if(valoresReporte.length() > 34 && valoresReporte.charAt(34)=='1' && (tipoArchivoAportacion.equals("3") || tipoArchivoAportacion.equals("6"))) colSpanPrimas++;
 
-/*COMISIONES*/
-if(valoresReporte.charAt(33)=='1'){
-    //System.out.println("33");
-    colSpanComisiones++;//Comisión por Depósitos Extraordinarios
-}
-if(valoresReporte.charAt(37)=='1'){
-    //System.out.println("37");
-    colSpanComisiones++;//Comisión por Administración
-}
-if(valoresReporte.charAt(54)=='1'){
-    colSpanComisiones++;//Comisión 2
-}
-if(valoresReporte.charAt(55)=='1'){
-    colSpanComisiones++;//Comisión 3
-}
-if(valoresReporte.charAt(56)=='1'){
-    colSpanComisiones++;//Comisión 4
-}
-if(valoresReporte.charAt(57)=='1'){
-    colSpanComisiones++;//Comisión 5
-}
-if(valoresReporte.charAt(35)=='1'){
-    //System.out.println("35");
-    colSpanComisiones++;//Total Comisiones
-}
-if(valoresReporte.charAt(39)=='1'){
-    //System.out.println("39");
-    colSpanComisiones++;//Comisión por Retiro
-}
-//System.out.println("colSpanComisionescolSpanComisiones: " + colSpanComisiones);
 
-/*RETIROS*/
+// COMISIONES (cálculo base)
+String param199 = (String)parametros.get("199");
+if (param199 == null) param199 = "No"; // Valor por defecto
+
+if(valoresReporte.length() > 33 && valoresReporte.charAt(33)=='1' && (tipoArchivoAportacion.equals("3") || tipoArchivoAportacion.equals("6"))) colSpanComisiones++;
+if(valoresReporte.length() > 37 && valoresReporte.charAt(37)=='1') colSpanComisiones++;
+if(valoresReporte.length() > 54 && valoresReporte.charAt(54)=='1') colSpanComisiones++;
+if(valoresReporte.length() > 55 && valoresReporte.charAt(55)=='1') colSpanComisiones++;
+if(valoresReporte.length() > 56 && valoresReporte.charAt(56)=='1') colSpanComisiones++;
+if(valoresReporte.length() > 57 && valoresReporte.charAt(57)=='1') colSpanComisiones++;
+if(valoresReporte.length() > 35 && valoresReporte.charAt(35)=='1') colSpanComisiones++;
+if(valoresReporte.length() > 39 && valoresReporte.charAt(39)=='1') colSpanComisiones++;
+
+// Ajustar colSpanPre y colSpanComisiones para la primera fila de encabezados
+int finalColSpanPre = colSpanPre;
+int finalColSpanComisiones = colSpanComisiones;
+boolean comisionPrestamoColVisible = (valoresReporte.length() > 10 && valoresReporte.charAt(10)=='1');
+
+if (comisionPrestamoColVisible && "Si".equals(param199)) {
+    finalColSpanPre = colSpanPre - 1; 
+    finalColSpanComisiones = colSpanComisiones + 1; 
+}
+
+
+// RETIROS
 if(valoresReporte.charAt(14)=='1') colSpanRet++;
 if(valoresReporte.charAt(15)=='1') colSpanRet++;
-if(valoresReporte.charAt(22)=='1') colSpanRet++;
-if(valoresReporte.charAt(43)=='1') colSpanRet++;
-if(((tipoArchivoAportacion).equals("3") & valoresReporte.charAt(32)=='1')|((tipoArchivoAportacion).equals("6")&&valoresReporte.charAt(32)=='1')) colSpanRet++;
+if(valoresReporte.length() > 22 && valoresReporte.charAt(22)=='1') colSpanRet++;
+if(valoresReporte.length() > 43 && valoresReporte.charAt(43)=='1') colSpanRet++;
+if( (("3".equals(tipoArchivoAportacion) || "6".equals(tipoArchivoAportacion)) && valoresReporte.length() > 32 && valoresReporte.charAt(32)=='1') ) colSpanRet++;
 if(valoresReporte.charAt(16)=='1') colSpanRet++;
+if(valoresReporte.length() > 47 && valoresReporte.charAt(47)=='1') colSpanRet++;
+if(valoresReporte.length() > 48 && valoresReporte.charAt(48)=='1') colSpanRet++;
+if(valoresReporte.length() > 49 && valoresReporte.charAt(49)=='1') colSpanRet++;
+if(valoresReporte.length() > 50 && valoresReporte.charAt(50)=='1') colSpanRet++;
+if(valoresReporte.length() > 51 && valoresReporte.charAt(51)=='1') colSpanRet++;
+if(valoresReporte.length() > 52 && valoresReporte.charAt(52)=='1') colSpanRet++;
+if(valoresReporte.length() > 53 && valoresReporte.charAt(53)=='1') colSpanRet++;
 
-if(valoresReporte.charAt(47)=='1') colSpanRet++;
-if(valoresReporte.charAt(48)=='1') colSpanRet++;
-if(valoresReporte.charAt(49)=='1') colSpanRet++;
-if(valoresReporte.charAt(50)=='1') colSpanRet++;
-if(valoresReporte.charAt(51)=='1') colSpanRet++;
-if(valoresReporte.charAt(52)=='1') colSpanRet++;
-if(valoresReporte.charAt(53)=='1') colSpanRet++;
-
-/*TRANSITO*/
-if(valoresReporte.charAt(17)=='1') colSpanMovs++;//
-if(valoresReporte.charAt(18)=='1') colSpanMovs++;//
-
-
+// TRANSITO
+if(valoresReporte.charAt(17)=='1') colSpanMovs++;
+if(valoresReporte.charAt(18)=='1') colSpanMovs++;
 %>
 	<tr>
 		<td rowspan="2" class="imprimir_titulos"  bgcolor="#1369A2" align="center" >PERIODO</td>
@@ -1156,8 +1154,31 @@ if(valoresReporte.charAt(18)=='1') colSpanMovs++;//
         <%}%>
 
 </table>
-<%valorColspan++;valorColspan++;valorColspan++;%>
+<%valorColspan++;valorColspan++;valorColspan++;
+
+System.out.println("colSpanApo = " + colSpanApo);
+System.out.println("colSpanInt = " + colSpanInt);
+System.out.println("isSolectron = " + isSolectron);
+System.out.println("colSpanTotalRecibido = " + colSpanTotalRecibido);
+System.out.println("colSpanPre = " + colSpanPre);
+System.out.println("colSpanComisiones = " + colSpanComisiones);
+System.out.println("colSpanPrimas = " + colSpanPrimas);
+System.out.println("colSpanRet = " + colSpanRet);
+System.out.println("colSpanMovs = " + colSpanMovs);
+System.out.println("valorColspan = " + valorColspan);
+System.out.println("fechaSeleccionada = " + fechaSeleccionada);
+System.out.println("fechaFinFondo = " + fechaFinFondo);
+System.out.println("ap1 = " + ap1);
+System.out.println("ap2 = " + ap2);
+System.out.println("ap3 = " + ap3);
+System.out.println("ap4 = " + ap4);
+System.out.println("cadFechaInicio = " + cadFechaInicio);
+System.out.println("cadFechaFin = " + cadFechaFin);
+System.out.println("op = " + op);
+System.out.println("origenFecha = " + verif);
+%>
 <br><br><br>
+
 
 <jsp:include page="../operacionReportes/estadoDeCuentaEmpresaFA_2_FA_1.jsp" flush="true">
     <jsp:param name="colSpanApo" value="<%=colSpanApo%>" />
@@ -1180,6 +1201,7 @@ if(valoresReporte.charAt(18)=='1') colSpanMovs++;//
     <jsp:param name="cadFechaFin" value="<%=cadFechaFin%>" />
     <jsp:param name="op" value="<%=op%>" />
     <jsp:param name="origenFecha" value="<%=verif%>" />
+    <jsp:param name="tipoArchivoAportacion" value="<%=tipoArchivoAportacion%>" />
     
 </jsp:include>
 <% if(request.getParameter("descarga")==null){ %>

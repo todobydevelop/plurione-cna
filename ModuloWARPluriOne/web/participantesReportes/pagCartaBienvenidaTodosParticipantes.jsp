@@ -144,12 +144,12 @@ if(!(((objParticipante.getClave() == "999999999") | (objParticipante.getNombre()
                   <%= ((String) parametros.get("121")).replaceAll("\n","<br/>") %><br />
                 </span>
                 <%} else {%>
-				<span class="text1">Por medio de la presente le damos la más cordial bienvenida y al mismo tiempo le damos a conocer las características de los nuevos servicios que Monex Grupo Financiero le ofrecerá a usted a partir de hoy. Las principales ventajas dentro de este nuevo esquema de administración integral de <%=textoPlan%> con las que usted contar&aacute; son las siguientes:</span><BR>
+				<span class="text1">Por medio de la presente le damos la más cordial bienvenida y al mismo tiempo le damos a conocer las características de los nuevos servicios que Corporativo de Negocios y Administracion le ofrecerá a usted a partir de hoy. Las principales ventajas dentro de este nuevo esquema de administración integral de <%=textoPlan%> con las que usted contar&aacute; son las siguientes:</span><BR>
 
 		  <UL>
 						<LI><P align="justify"><span class="text1">Administración de su <%=textoPlan%> de forma individualizada y personalizada.</span>
 						<LI><P align="justify"><span class="text1">Consulta permanente al estatus que guarda su <%=textoPlan%>,  aportaciones, rendimientos, intereses, comisiones etc.</span><BR>
-						<LI><P align="justify"><span class="text1">Para acceder a su cuenta en Internet, usted necesitará entrar a nuestro sitio <B><a href="http://www.monex.com.mx">www.monex.com.mx</a></B> e ingresar su nombre de usuario (LOGIN) y su contraseña (PASSWORD), mismos que encontrará al pie de esta hoja.</span><BR>
+						<LI><P align="justify"><span class="text1">Para acceder a su cuenta en Internet, usted necesitará entrar a nuestro sitio <B><a href="https://corporativo-ag.com.mx">corporativo-ag.com.mx</a></B> e ingresar su nombre de usuario (LOGIN) y su contraseña (PASSWORD), mismos que encontrará al pie de esta hoja.</span><BR>
 		  </UL>
 		  <P align="justify">
 				<span class="text1">Quedamos a sus órdenes para cualquier duda o comentario al respecto sobre el manejo de su <%=textoPlan%> en el teléfono <%=ou.getTelefono()%> o al 01-800-746-6639 (opción 2) sin costo desde el interior del país.</span><BR><BR>

@@ -181,13 +181,13 @@ public class MbdAportacion extends Mbd {
         stmt = conn.createStatement();
 
         //En esta consulta eliminamos el segundo PS que solamente incluía el caso de que el participante estuviera liquidado y la comparación se hace durante la comparación
-        ps = conn.prepareStatement("SELECT cuentas.idParticipante,cuentas.estatus FROM participantes,cuentas WHERE"
+        ps = conn.prepareStatement("SELECT cuentas.idParticipante,cuentas.estatus \nFROM participantes,cuentas \nWHERE"
                 + " participantes.idGrupo = ?"
-                + " AND participantes.claveParticipante = ?"
-                + " AND participantes.estadoDeRegistro = 1 "
-                + " AND participantes.idParticipante = cuentas.idParticipante"
-                + " AND (cuentas.estatus='1' OR cuentas.estatus='0' OR cuentas.estatus='312' OR cuentas.estatus='3') AND cuentas.plan = ?"
-                + " AND cuentas.estadoDeRegistro = 1  order by cuentas.fechaIngreso desc");
+                + " \nAND participantes.claveParticipante = ?"
+                + " \nAND participantes.estadoDeRegistro = 1 "
+                + " \nAND participantes.idParticipante = cuentas.idParticipante"
+                + " \nAND (cuentas.estatus='1' OR cuentas.estatus='0' OR cuentas.estatus='312' OR cuentas.estatus='3') AND cuentas.plan = ?"
+                + " \nAND cuentas.estadoDeRegistro = 1  order by cuentas.fechaIngreso desc");
 
         Vector elementoAportacion = null;
         Vector elementoClasificacion = null;
@@ -226,7 +226,9 @@ public class MbdAportacion extends Mbd {
             long t2 = System.currentTimeMillis();
             t1 = t2;
             if (plan.equals("1") || plan.equals("3") || plan.equals("4")) {
+                conta=0;
                 for (int i = 0; i < elementoAportacion.size(); i++) {
+                    imprimePRocentae(elementoAportacion.size(), i);
                     DatAportacionFA datAportacionFA = (DatAportacionFA) elementoAportacion.elementAt(i);
                     DatClasificacionParticipante datClasificacionParticipante = (DatClasificacionParticipante) elementoClasificacion.elementAt(i);
                     ps.setString(2, datAportacionFA.getClave());
@@ -1131,9 +1133,26 @@ public class MbdAportacion extends Mbd {
         }
         return mensaje;
     }
+    private long tiempo=System.currentTimeMillis();
+    private int conta=0;
+    private void imprimeSI(boolean valor){
+        if(valor){
+            System.out.println("OK"+(++conta)+" Se tardo:::"+(System.currentTimeMillis()-tiempo)/1000+" seg");
+            tiempo=System.currentTimeMillis();
+        }
+    }
+    private int porcentaje=-1;
+    private void imprimePRocentae(int total,int valorActual){
+        int porcentajeAux=(int)(((double)valorActual/total)*100);
+        //System.out.println("porcentajeAux::"+porcentajeAux+" porcentaje::"+porcentaje+" valorActual::"+valorActual);
+        if(porcentaje !=porcentajeAux){
+            System.out.println("Porc: "+porcentajeAux+"%\t"+valorActual+"/"+total);
+            porcentaje=porcentajeAux;
+        }
+    }
 
     public void aportarNormal(int idGrupo, Vector normales, Vector reingresos, Vector nuevosTodo, java.util.Date fecha, String plan, String actualizarNombres) throws SQLException, NamingException, RemoteException {
-
+        System.out.println("Ok1 INICIO aportarNormal");
         PreparedStatement psInsertarParticipante = null;
         PreparedStatement ps2Clasif = null;
         PreparedStatement psUpdateClasif = null;
@@ -1165,8 +1184,8 @@ public class MbdAportacion extends Mbd {
             getConexion();
             parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(idGrupo);
             double apartadoFonac = 0.0;
-
-            ps = conn.prepareStatement("SELECT cuentas.idCuenta FROM participantes,cuentas WHERE "
+System.out.println("Ok2");
+            ps = conn.prepareStatement("SELECT cuentas.idCuenta \nFROM participantes,cuentas WHERE "
                     + " participantes.idGrupo = ? "
                     + " AND participantes.claveParticipante = ? "
                     + " AND participantes.estadoDeRegistro = 1 "
@@ -1177,15 +1196,15 @@ public class MbdAportacion extends Mbd {
             ps2Clasif = conn.prepareStatement("INSERT INTO clasificacionParticipante (idParticipante,idGrupo,tipo,subTipo,descripcion,estadoDeRegistro) VALUES(?,?,?,?,?,1)");
             psUpdateClasif = conn.prepareStatement("update clasificacionParticipante set subtipo = ?, descripcion = ? where idParticipante = ? and idGrupo = ? and tipo = ?");
             if (plan.equals("2")) {
-                ps3 = conn.prepareStatement("SELECT idParticipante FROM participantes WHERE idGrupo = ? AND rfc = ? AND estadoDeRegistro = 1 ORDER BY idParticipante DESC");
+                ps3 = conn.prepareStatement("SELECT idParticipante \nFROM participantes WHERE idGrupo = ? AND rfc = ? AND estadoDeRegistro = 1 ORDER BY idParticipante DESC");
             } else {
-                ps3 = conn.prepareStatement("SELECT idParticipante FROM participantes WHERE idGrupo = ? AND claveParticipante = ? AND fechaDeIngreso = " + fecha.getTime() + " AND estadoDeRegistro = 1 ORDER BY idParticipante DESC");
+                ps3 = conn.prepareStatement("SELECT idParticipante \nFROM participantes WHERE idGrupo = ? AND claveParticipante = ? AND fechaDeIngreso = " + fecha.getTime() + " AND estadoDeRegistro = 1 ORDER BY idParticipante DESC");
             }
             psInsertCuentas = conn.prepareStatement("INSERT INTO cuentas (idCuenta,idParticipante,fechaIngreso,estatus,plan,estadoDeRegistro) VALUES ('',?,?,?,?,1)");
-            ps5 = conn.prepareStatement("SELECT idCuenta FROM cuentas WHERE idParticipante = ? AND plan = ? AND estatus = '1' AND estadoDeRegistro = 1");
+            ps5 = conn.prepareStatement("SELECT idCuenta \nFROM cuentas WHERE idParticipante = ? AND plan = ? AND estatus = '1' AND estadoDeRegistro = 1");
             ps6 = conn.prepareStatement("INSERT INTO movimientos (fecha, idCuenta, tipo, monto, saldo, estadoDeRegistro,fechaAplicacion) VALUES (?,?,?,?,?,1,?)");
             ps7 = conn.prepareStatement("INSERT INTO digitosVerificadores (idCuenta, idParticipante, digito, estadoDeRegistro) VALUES(?,?,?,1)");
-            ps8 = conn.prepareStatement("SELECT participantes.idParticipante,participantes.rfc FROM participantes,cuentas WHERE cuentas.idCuenta = ? AND cuentas.plan = ? AND cuentas.estadoDeRegistro = 1 AND participantes.idParticipante = cuentas.idParticipante AND participantes.idGrupo = ? AND participantes.estadoDeRegistro = 1");
+            ps8 = conn.prepareStatement("SELECT participantes.idParticipante,participantes.rfc \nFROM participantes,cuentas WHERE cuentas.idCuenta = ? AND cuentas.plan = ? AND cuentas.estadoDeRegistro = 1 AND participantes.idParticipante = cuentas.idParticipante AND participantes.idGrupo = ? AND participantes.estadoDeRegistro = 1");
             ps9 = conn.prepareStatement("UPDATE participantes SET rfc = ? WHERE participantes.idParticipante = ? AND participantes.idGrupo = ? AND participantes.estadoDeRegistro = 1");
 
             /*Para Cajas de Ahorro Flexibles*/
@@ -1210,18 +1229,23 @@ public class MbdAportacion extends Mbd {
             sis.ejb.EjbParametrosCuentasRemote ejbParamCuentas = new sis.ejb.AccesoEJB().inicializaEjbParametrosCuentas();
             sis.ejb.EjbBeneficiariosRemote ejbBeneficiarios = new sis.ejb.AccesoEJB().inicializaEjbBeneficiarios();
             sis.ejb.EjbCuentasRemote ejbCuentas = new sis.ejb.AccesoEJB().inicializaEjbCuentas();
-
+System.out.println("Ok3");
             if (((String) parametros.get("40")).equals("10")) {
                 informacionPensionadas = ejbParamCuentas.getParticipantesConBeneficiarios(idGrupo, 5, 1);
             }
 
             if (plan.equals("1") || plan.equals("3") || plan.equals("4")) {
-
+System.out.println("Ok4 normales::"+normales.size());
+tiempo=System.currentTimeMillis();
                 for (int i = 0; i < normales.size(); i++) {
+                    conta=0;
+                    System.out.println("Indice::"+i+"::");
+                    imprimePRocentae(normales.size(), i);
+                   imprimeSI(i==1);
                     DatAportacionFA datAportacionFA = (DatAportacionFA) normales.elementAt(i);
                     int idCuenta = -1;
                     String rfc = null;
-
+imprimeSI(i==1);
                     ps.setString(2, datAportacionFA.getClave());
                     rst = ps.executeQuery();
                     if (rst.next()) {
@@ -1233,7 +1257,7 @@ public class MbdAportacion extends Mbd {
                     ps8.setString(2, plan);
                     ps8.setInt(3, idGrupo);
                     rst = ps8.executeQuery();
-
+imprimeSI(i==1);
                     if (rst.next()) {
                         idParticipante2 = rst.getInt(1);
                         rfc = rst.getString(2);
@@ -1244,19 +1268,20 @@ public class MbdAportacion extends Mbd {
                         ps9.setInt(3, idGrupo);
                         ps9.execute();
                     }
-
+imprimeSI(i==1);
                     DatClasificacionParticipante datClasificacionParticipante = (DatClasificacionParticipante) normalesClasif.elementAt(i);
 
                     if (!datClasificacionParticipante.getRegion().equals("0") | !datClasificacionParticipante.getSucursal().equals("0")) {//Faltan las otras cuatro regiones
                         actualizaClasificacion(psUpdateClasif, idParticipante2, idGrupo, datClasificacionParticipante);
                     }
-
+imprimeSI(i==1);
                     //EY Mancera Nuevo - Normales
                     if (((String) parametros.get("40")).equals("10")) {
                         double descuentoPensionadas = 0;
                         if (informacionPensionadas.get("" + idParticipante2) != null) {
                             //Obtener Pensionadas
                             Vector listaObjPC = ejbParamCuentas.traerParametrosDeCuenta(idParticipante2, plan, "Pensionada");
+                            imprimeSI(i==1);
                             for (int j = 0; j < listaObjPC.size(); j++) {
                                 int idBeneficiario = Integer.parseInt(((ObjParametroCuenta) listaObjPC.get(j)).getValor());
                                 ObjBeneficiario objBeneficiario = ejbBeneficiarios.traerBeneficiario(idBeneficiario);
@@ -1278,6 +1303,7 @@ public class MbdAportacion extends Mbd {
                             }
 
                         }
+                        imprimeSI(i==1);
                         //APORTACION DE LA EMPRESA
                         if (datAportacionFA.getEmpresa() != 0.0) {
                             insertaMovimiento(ps6, fecha.getTime(), idCuenta, 1001, (datAportacionFA.getEmpresa() * ((100 - descuentoPensionadas) / 100)), 0);
@@ -1326,7 +1352,7 @@ public class MbdAportacion extends Mbd {
                         }
 
                     }
-
+imprimeSI(i==1);
                     if (actualizarNombres != null) {
                         if (((String) parametros.get("59")).equals("3") | ((String) parametros.get("59")).equals("6")) {
                             actualizarNombresParticipantes(ps10, idGrupo, idParticipante2, datAportacionFA.getNombre(), datAportacionFA.getRfc(), datAportacionFA.getNumeroDeCuenta(), datAportacionFA.getClaveSpei());
@@ -1334,12 +1360,12 @@ public class MbdAportacion extends Mbd {
                             actualizarNombresParticipantes2(ps10a, idGrupo, idParticipante2, datAportacionFA.getNombre(), datAportacionFA.getRfc());
                         }
                     }
-
+imprimeSI(i==1);
                     if (((String) parametros.get("185")).equals("Si")) {
                         actualizarPasswordOriginal(ps11, idGrupo, idParticipante2, datClasificacionParticipante.getRegion() + "." + datClasificacionParticipante.getSucursal() + "." + datClasificacionParticipante.getTipoNomina() + "." + datClasificacionParticipante.getTipoContrato() + "." + datClasificacionParticipante.getTipoParticipante() + "." + datClasificacionParticipante.getTipoPuesto() + ".");
                     }
                 }
-
+System.out.println("Ok5 nuevos>"+nuevos.size());
                 for (int i = 0; i < nuevos.size(); i++) {
                     try {
                         DatAportacionFA datAportacionFA = (DatAportacionFA) nuevos.elementAt(i);
@@ -1509,7 +1535,7 @@ public class MbdAportacion extends Mbd {
                         e.printStackTrace();
                     }
                 }
-
+System.out.println("Ok6 reingresos::"+reingresos.size());
                 for (int i = 0; i < reingresos.size(); i++) {
                     DatAportacionFA datAportacionFA = (DatAportacionFA) reingresos.elementAt(i);
                     int idParticipante = -1, idCuenta = -1;
@@ -1843,7 +1869,7 @@ public class MbdAportacion extends Mbd {
                     }
                 }
             }
-             
+             System.out.println("Ok7 finalizando");
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -1864,6 +1890,7 @@ public class MbdAportacion extends Mbd {
             returnConexion(conn, ps12, rst, stmt);
              returnConexion(conn, psCambiarEstatusAportacionNormal, rst, stmt);
         }
+        System.out.println("Ok8 FINAL");
     }
 
     public void aportarNormalArrayList(int idGrupo, ArrayList normales, ArrayList reingresos, ArrayList nuevosTodo, java.util.Date fecha, String plan, String actualizarNombres) throws SQLException, NamingException, RemoteException {

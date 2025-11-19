@@ -724,7 +724,6 @@ public class NegVerificadorAportacion {
                 if(errroresDatos.size()>20){break;}
                     for(StringTokenizer stringtokenizer = new StringTokenizer(s4,","); stringtokenizer.hasMoreTokens();){
                         String s2 = stringtokenizer.nextToken();
-
 			if (!reglasCumplidas1(s2, j,idGrupo,plan)) {
 			try {
 							errroresDatos.addElement("> " + abcArray[j + 1] + ", " + (i + 1) + "\t" +

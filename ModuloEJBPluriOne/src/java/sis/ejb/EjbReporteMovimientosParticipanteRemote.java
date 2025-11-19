@@ -19,12 +19,11 @@ import javax.naming.NamingException;
 public interface EjbReporteMovimientosParticipanteRemote extends EJBObject {
 
 
-	public Vector obtenMovimientosParticipante(int idParticipante, long fecha,
-											   String plan) throws SQLException,
-		NamingException, RemoteException;
+	public Vector obtenMovimientosParticipante(int idParticipante, long fecha, String plan) throws SQLException, NamingException, RemoteException;
 
-	public Vector obtenMovimientosParticipante(int idParticipante,
-											   long fechaInicio, long fechaFin,
-											   String plan, String esParticipante,int estatus, int idGrupo) throws SQLException,
+	public Vector obtenMovimientosParticipante(int idParticipante, long fechaInicio, long fechaFin, 										   String plan, String esParticipante,int estatus, int idGrupo) throws SQLException,
+		NamingException, RemoteException;
+        
+        public Vector obtenMovimientosParticipante(int idParticipante, long fechaInicio, long fechaFin, 										   String plan, String esParticipante) throws SQLException,
 		NamingException, RemoteException;
 }

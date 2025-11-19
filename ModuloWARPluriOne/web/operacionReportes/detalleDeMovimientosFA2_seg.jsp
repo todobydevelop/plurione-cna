@@ -151,8 +151,8 @@ if(objUsuario != null){
                     <form name="detalleDeMovimientosFA2" action="detalleDeMovimientosFA2_seg.jsp" method="POST">
                     <%if(request.getParameter("descarga")==null){%>
                     <tr align = "center">
-                        <td class="lista" align="center" colspan="2">Inicio:
-                            <input size="10" value="<%=HerramientasFecha.fechaDiaMesAnio(new Date(fechaSeleccionada))%>" name="fechaSeleccionada" readonly="readonly" />
+                        <td class="lista" align="center" colspan="2">Inicio:1
+                            <input size="10" value="<%=HerramientasFecha.fechaDiaMesAnio(new Date(new Date(fechaSeleccionada).getYear(), 0, 1))%>" name="fechaSeleccionada" readonly="readonly" />
                             <script> <!--
                                 if(!document.layers){
                                     document.write("<img src='../imagenes/botoncito.gif' onclick='popUpCalendar(this, detalleDeMovimientosFA2.fechaSeleccionada,  \"dd/mm/yyyy\")' value='Selecciona Fecha' style='font-size:11px' />")
@@ -171,7 +171,7 @@ if(objUsuario != null){
                     <%}else{%>
                     <TR>
                         <td CLASS="lista" align="center">
-                            Inicio: <%=HerramientasFecha.fechaDiaMesAnio(new Date(fechaSeleccionada))%>
+                            Inicio:1 <%=HerramientasFecha.fechaDiaMesAnio(new Date(new Date(fechaSeleccionada).getYear(), 0, 1))%>
 			</td>
 			<TD CLASS="lista" align="center">
                             Fin: <%=HerramientasFecha.fechaDiaMesAnio(new Date(fechaSeleccionada2))%>

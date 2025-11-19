@@ -148,7 +148,7 @@ if(null != (ObjUsuario)session.getAttribute("ObjUsuario")){
 <head>
   <link rel="icon" href="../favicon.ico" type="image/vnd.microsoft.icon" /> 
   <link rel="shortcut icon" href="../favicon.ico" type="image/vnd.microsoft.icon" /> 
-  <title>MONEX Grupo Financiero - Servicios y Productos Financieros</title>
+  <title>Corporativo de Negocios y Administracion - Servicios y Productos Financieros</title>
 <script src="https://code.jquery.com/jquery-1.9.1.js"></script>
 <link rel="stylesheet" href="../general.css">
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>

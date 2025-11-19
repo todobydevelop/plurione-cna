@@ -31,7 +31,12 @@
 	Hashtable nombresImagenes = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerNombresImagenes();
 	Hashtable parametros		= new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(objGrupo.getIdGrupo());
 	String valoresReporte  = (String)parametros.get("11");
+        System.out.println("valoresReporte = " + valoresReporte);
 	while(valoresReporte.length()<=sis.neg.NegConstantes.COLUMNAS_REPORTE) valoresReporte+="0";
+        System.out.println("valoresReporte = " + valoresReporte);
+        valoresReporte = "00000000000000000000000000000000000000000000000000000000000000000";
+        // Hecho por Ariel
+        valoresReporte = "1111111111011111011111111111111111111100111111111111110000111111";
 	ResourceBundle texto 	  = ResourceBundle.getBundle("sis.pro.rutas");
 	String dirWeb 			  = texto.getString("dirWeb");
 	String dirInterno 			= texto.getString("dirInterno");
@@ -162,7 +167,6 @@
                 String ap4="Aportaci&oacute;n Extraordinaria";
                 String tipoArchivoAportacion = (String)parametros.get("59");
                 if((((String) session.getAttribute("plan")).equals("3") & tipoArchivoAportacion.equals("3")) | ((String) session.getAttribute("plan")).equals("4")){
-
                   
                   parametrosEtiquetas = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosEtiquetas(objGrupo.getIdGrupo());
 
@@ -171,6 +175,7 @@
                   ap3=ap3.replaceAll("Voluntaria",(String)parametrosEtiquetas.get("1003"));
                   ap4=ap4.replaceAll("Extraordinaria",(String)parametrosEtiquetas.get("1026"));
                 }
+                 System.out.println("valoresReporte = " + valoresReporte);
 
 				String text = "";
 				String value = "";

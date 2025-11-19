@@ -33,7 +33,7 @@
         objUsuarioClasificacion.setLogin(tempLogin);
         objUsuarioClasificacion.setPassword(tempPassword);
         objUsuarioClasificacion.setNombre("Usuario de "+objGrupo.getNombre());
-        objUsuarioClasificacion.setDireccionCorreo("sincorreo@monex.com.mx");
+        objUsuarioClasificacion.setDireccionCorreo("sincorreo@corporativo-ag.com.mx");
         objUsuarioClasificacion.setTelefono("55");
         objUsuarioClasificacion.setTipo(NegConstantes.TIPO_USUARIO_SEGMENTACION_REGION);
         objUsuarioClasificacion.setPasswordEliminarEmpresa(Integer.toString(objGrupo.getIdGrupo()));

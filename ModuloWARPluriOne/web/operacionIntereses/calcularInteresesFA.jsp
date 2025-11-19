@@ -5,6 +5,7 @@
 %>
 <%@ include file="../operacion/menu.jsp" %>
 <%
+    long timeInit=System.currentTimeMillis();
 if(objGrupo != null){
     String estatus = "No se habian calculado Intereses<BR>";
     String mensajeIntereses = request.getParameter("mensajeIntereses");
@@ -50,7 +51,7 @@ if(objGrupo != null){
     double fondoDeContingencia = new sis.ejb.AccesoEJB().inicializaEjbCuentas().consultarCuentaEmpresa(objGrupo.getIdGrupo(),4);
     double premioAlAhorro = new sis.ejb.AccesoEJB().inicializaEjbCuentas().consultarCuentaEmpresa(objGrupo.getIdGrupo(),5);
     Hashtable parametros = new sis.ejb.AccesoEJB().inicializaEjbParametros().obtenerParametrosDeGrupo(objGrupo.getIdGrupo());
-
+System.out.println("Validacion terminado en:"+(System.currentTimeMillis()-timeInit)/1000+" seg");
 %>
 <script src="../popcalendar.js"></script>
 <script type="text/javascript">

@@ -141,7 +141,7 @@
         </tr>
         <tr>
             <td><p><strong>MONEX CASA DE BOLSA, S.A. DE C.V.,</strong><br>
-                <strong>MONEX GRUPO FINANCIERO</strong><br>
+                <strong>Corporativo de Negocios y Administracion</strong><br>
                 <strong>Av. Paseo de la Reforma 284, Piso 15</strong><br>
                 <strong>Colonia Ju&aacute;rez</strong><br>
                 <strong>Delegaci&oacute;n Cuauht&eacute;moc</strong><br>
@@ -383,7 +383,7 @@
                     <td colspan="2">&nbsp;</td>
                 </tr>
                 <tr>
-                    <td colspan="2"><p style="text-align:justify">Las instrucciones aqu&iacute; contenidas se otorgan bajo la responsabilidad y riesgo de mi representada por lo que, en nombre de mi mandante, en este acto libero a Monex Casa de Bolsa, S.A. de C.V., Monex Grupo Financiero, sus funcionarios y empleados de cualquier responsabilidad derivada o por derivar de los actos realizados en acato a las instrucciones del suscrito.</p></td>
+                    <td colspan="2"><p style="text-align:justify">Las instrucciones aqu&iacute; contenidas se otorgan bajo la responsabilidad y riesgo de mi representada por lo que, en nombre de mi mandante, en este acto libero a Monex Casa de Bolsa, S.A. de C.V., Corporativo de Negocios y Administracion, sus funcionarios y empleados de cualquier responsabilidad derivada o por derivar de los actos realizados en acato a las instrucciones del suscrito.</p></td>
                 </tr>
                 <tr>
                     <td colspan="2">Atentamente</td>

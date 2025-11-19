@@ -638,7 +638,7 @@ public Hashtable traerPlanesDeParticipante(String rfc, int idGrupo,String nombre
 		stmt = conn.createStatement();
 
 		try {
-			rst = stmt.executeQuery("SELECT SUM(monto) FROM cuentaEmpresa WHERE idGrupo = " + idGrupo + " AND monto " + tipoMovimiento + " AND tipo = " + tipoCuenta + " AND fecha >= " + fechaInicio + " AND fecha <= " + fechaFin + " AND estadoDeRegistro = 1");
+			rst = stmt.executeQuery("SELECT SUM(monto) \nFROM cuentaEmpresa WHERE idGrupo = " + idGrupo + " AND monto " + tipoMovimiento + " AND tipo = " + tipoCuenta + " AND fecha >= " + fechaInicio + " AND fecha <= " + fechaFin + " AND estadoDeRegistro = 1");
 
             if(rst.next()){
                monto = rst.getInt(1);

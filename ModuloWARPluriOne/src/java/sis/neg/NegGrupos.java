@@ -58,7 +58,7 @@ public class NegGrupos {
 			objUsuarioAux.setLogin(objGrupoAux.getLogin());
 			objUsuarioAux.setPassword(objGrupoAux.getPassword());
 			objUsuarioAux.setNombre(objGrupoAux.getNombre());
-			objUsuarioAux.setDireccionCorreo("sincorreo@monex.com.mx");
+			objUsuarioAux.setDireccionCorreo("sincorreo@corporativo-ag.com.mx");
 			objUsuarioAux.setTelefono("55");
 			objUsuarioAux.setTipo(3);
 			int idUsuarioInsertado = new sis.ejb.AccesoEJB().inicializaEjbUsuarios().
@@ -340,7 +340,7 @@ public class NegGrupos {
         objUsuarioClasificacion.setLogin(tempLogin);
         objUsuarioClasificacion.setPassword(tempPassword);
         objUsuarioClasificacion.setNombre("Usuario de "+objGrupoN.getNombre());
-        objUsuarioClasificacion.setDireccionCorreo("sincorreo@monex.com.mx");
+        objUsuarioClasificacion.setDireccionCorreo("sincorreo@corporativo-ag.com.mx");
         objUsuarioClasificacion.setTelefono("55");
         objUsuarioClasificacion.setTipo(NegConstantes.TIPO_USUARIO_SEGMENTACION_REGION);
         objUsuarioClasificacion.setPasswordEliminarEmpresa(Integer.toString(objGrupoN.getIdGrupo()));
